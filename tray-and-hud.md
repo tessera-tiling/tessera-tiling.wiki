@@ -1,0 +1,110 @@
+# Tray and HUD
+
+[[Home]] · [[Preferences|preferences]] · [[Shortcuts|shortcuts]] · [[Configuration reference|configuration]]
+
+Tessera shows an icon in the tray. On macOS, the tray is the menu bar. On Windows, the tray is the notification area. Tessera also shows short notices when the layout or the workspace changes. This page describes the tray menu and the notices.
+
+## The tray menu
+
+![Tray menu on macOS, light theme](images/screenshots/macos/light/tray-menu.png)
+
+*Tray menu. Profile: macOS. Theme: light.*
+
+The tray menu and the notices are free core features. Three menu items show [[Tessera Pro|tessera-pro]] features: custom layouts, **Profile** and **Restore session**. Without a license, the **Profile** and **Restore session** submenus show **Requires Pro**.
+
+Click the icon to open the menu. The menu shows these items, in this order:
+
+1. **State line**: the organization state and the current layout, for example "Organization active · Main on left". When organization is off, the line starts with "Organization disabled".
+2. **Arrange windows**: a check box. It turns window organization on or off.
+3. **Layout: *layout***: a submenu with the layouts of your cycle and your custom layouts. Click a layout to use it. When Tessera knows the current workspace or monitor, the title is "Layout in *place*". Without a Pro license, a custom layout shows "Requires Pro".
+4. **Profile**: a submenu with **Automatic** and the names of your [[context profiles|context-profiles]]. Tessera shows this submenu only when context profiles are available.
+5. **Reorganize windows now**: arranges all windows again.
+6. **Restore session**: a submenu with your saved [[window sessions|window-sessions]]. Tessera shows this submenu only when the system supports window sessions.
+7. **Preferences…**: opens [[Preferences|preferences]].
+8. **Help**: a submenu with these items:
+   - **About & Diagnostics**: opens the About & Diagnostics page in Preferences.
+   - **Copy report**: copies the diagnostic report to the clipboard.
+   - **Restore layouts from config…**: asks "Restore layouts?". Then it replaces the layouts in use with the layouts in `tessera.yml`.
+   - **Restart Tessera**: starts Tessera again.
+9. **Quit Tessera**: stops Tessera. Before it stops, Tessera puts windows back to their frames and decorations from before Tessera.
+
+The tooltip of the icon shows the same state, for example "Tessera: Organization active, layout Main on left".
+
+### Accessibility permission on macOS
+
+Tessera cannot move windows without the Accessibility permission. When the permission is missing:
+
+- The state line shows "Organizing paused: Accessibility permission missing".
+- The **Arrange windows** item changes to **Open Accessibility permission…**. Click it to open the permission settings.
+
+See [[macOS|profile-macos]].
+
+### Hide the icon
+
+To hide the icon, turn off **Show icon in the tray** on the **Application** page of [[Preferences|preferences]]. On macOS, the label is **Show icon in the menu bar**. The configuration key is `hide-menu-bar-icon: true`.
+
+Without the icon, use [[shortcuts|shortcuts]], or run `tessera --preferences` to open Preferences.
+
+### The menu on Linux
+
+On Linux, the panel shows the icon through the StatusNotifierItem service. On GNOME, the Tessera Shell extension shows the indicator in the top bar. See [[GNOME (Wayland)|profile-gnome-wayland]].
+
+![Tray menu on XFCE, light theme](images/screenshots/xfce-x11/light/tray-menu.png)
+
+*Tray menu. Profile: XFCE (X11). Theme: light.*
+
+![Tray menu on GNOME, light theme](images/screenshots/gnome-wayland/light/tray-menu.png)
+
+*Tray menu. Profile: GNOME (Wayland). Theme: light.*
+
+![Tray menu on KDE Plasma, light theme](images/screenshots/kde-plasma-wayland/light/tray-menu.png)
+
+*Tray menu. Profile: KDE Plasma (Wayland). Theme: light.*
+
+## Notices
+
+A notice is a short message about a change. Tessera shows a notice in one of two places:
+
+- **System notifications**: the notification center of the system. The label names the system, for example **macOS notifications**, **Windows notifications**, **GNOME notifications**, **Plasma notifications** or **Xfce notifications**. This is the default.
+- **Heads-up display (HUD)**: a brief card in the middle of the monitor, with the drawing of the layout.
+
+![On-screen notice on macOS, light theme](images/screenshots/macos/light/on-screen-notice.png)
+
+*HUD after a layout change. Profile: macOS. Theme: light.*
+
+### Notice settings
+
+Open the **Application** page of [[Preferences|preferences]]. Go to the **Notices** section.
+
+| Setting | Default | What it does | Key |
+|---|---|---|---|
+| **Show notices in** | System notifications | Selects system notifications or the HUD. | `notification-style` (`system` or `hud`) |
+| **Time on screen** | 1200 ms | Sets how long the HUD stays on screen. The range is 600 to 5000 ms. | `hud-duration-ms` |
+| **On layout change** | On | Shows the name of the new layout. | `enables-layout-hud` |
+| **On workspace change** | On | Shows the name of the workspace when you change workspaces. | `enables-layout-hud-on-space-change` |
+| **Include window count** | Off | Adds the number of organized windows. | `enables-window-count-hud` |
+| **Test notice** | | Shows a sample notice now, in the place you selected. | |
+
+### Other notices
+
+Tessera also shows a notice for these events:
+
+- The window manager adjusts or rejects the size that Tessera requests.
+- Tessera cannot place a window.
+- A workspace reaches its window limit (`window-max-count`). See [[Layouts|layouts]].
+- A window cannot fit its size limits and floats.
+- The number of connected [[AI agents|ai-agents]] changes.
+- The [[context profile|context-profiles]] changes.
+- A [[window session|window-sessions]] is restored.
+- A [[layout suggestion|layout-suggestions]] is ready.
+- On macOS, the Accessibility permission is removed or granted.
+
+![On-screen notice on GNOME, light theme](images/screenshots/gnome-wayland/light/on-screen-notice.png)
+
+*HUD after a layout change. Profile: GNOME (Wayland). Theme: light.*
+
+On Wayland, the compositor controls where the HUD appears. Tessera cannot set its position there.
+
+### Notification permission on macOS
+
+macOS can block notifications from Tessera. The **Notices** section then shows the state of the permission and an **Open System Settings** button. On macOS, system notifications work only when Tessera runs as an installed application.

@@ -1,0 +1,215 @@
+# Installation and channels
+
+[[Home]] · [[Platform support|Support]] · [[Start at login|start-at-login]] · [[FAQ|faq]]
+
+Tessera arranges the windows of the window manager or operating system that you use. It does not replace that window manager. Find your system below and install Tessera. Then read the page for your system.
+
+Each release package has the free core and the [[Tessera Pro|tessera-pro]] features. The Pro features stay locked until you activate a license key. You do not need a different package for Pro.
+
+| System | Profile page |
+|---|---|
+| Linux, XFCE on X11 | [[XFCE (X11)|profile-xfce-x11]] |
+| Linux, GNOME on Wayland | [[GNOME (Wayland)|profile-gnome-wayland]] |
+| Linux, KDE Plasma on Wayland | [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]] |
+| macOS | [[macOS|profile-macos]] |
+| Windows 11 | [[Windows|profile-windows]] |
+
+XFCE on X11, macOS and Windows 11 are verified. GNOME and KDE Plasma on Wayland are experimental. See [[Platform support|Support]].
+
+## Where the downloads come from
+
+Download Tessera from [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). That page lists all install methods and all files of the current release, with `SHA256SUMS` and its signature. The same files are on each GitHub release of `tessera-tiling/tessera-tiling`. Tessera is in alpha. The current version is 0.1.0-alpha.3.
+
+| Channel | Status |
+|---|---|
+| APT repository for Debian and Ubuntu (`amd64`, `arm64`) | published on pkg.tesseratiling.app |
+| RPM repository for Fedora (`x86_64`, `aarch64`) | published on pkg.tesseratiling.app |
+| AUR (`tessera-tiling-bin`) | published |
+| Homebrew tap (`tessera-tiling/homebrew-tessera-tiling`) | published |
+| Flatpak, AppImage, tarball, `.dmg`, `.zip`, `.msi` | release files on pkg.tesseratiling.app |
+| Flathub | Not published. Use the `.flatpak` release file. |
+| winget (`TesseraTiling.Tessera`) | Not published. Use the `.msi`. |
+
+## Linux
+
+### Package repositories
+
+Add the repository one time. Later releases then come with your system updates. On XFCE and GNOME, install `tessera-ui-gtk`. On KDE Plasma, install `tessera-ui-qt`. See [Which interface package](#which-interface-package).
+
+Debian and Ubuntu (APT):
+
+```sh
+curl -fsSL https://pkg.tesseratiling.app/tessera.gpg \
+  | sudo tee /usr/share/keyrings/tessera.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/tessera.gpg] https://pkg.tesseratiling.app/apt stable main" \
+  | sudo tee /etc/apt/sources.list.d/tessera.list
+sudo apt update
+sudo apt install tessera tessera-ui-gtk
+```
+
+Fedora (DNF):
+
+```sh
+sudo curl -fsSL https://pkg.tesseratiling.app/tessera.repo \
+  -o /etc/yum.repos.d/tessera.repo
+sudo dnf install tessera tessera-ui-gtk
+```
+
+Arch Linux (AUR): the package base `tessera-tiling-bin` makes three packages from the release files. They are `tessera-tiling-bin`, `tessera-tiling-ui-gtk-bin` and `tessera-tiling-ui-qt-bin`.
+
+```sh
+git clone https://aur.archlinux.org/tessera-tiling-bin.git
+cd tessera-tiling-bin
+makepkg -si
+```
+
+### Release files
+
+Each Linux release has native packages and three portable files for each architecture (`x86_64`, `aarch64`). Download them from [pkg.tesseratiling.app](https://pkg.tesseratiling.app/):
+
+| File | Install |
+|---|---|
+| `tessera_<version>_<arch>.deb`, `tessera-ui-gtk_*.deb`, `tessera-ui-qt_*.deb` | `sudo apt install ./tessera_*.deb ./tessera-ui-gtk_*.deb` |
+| `tessera-<version>-*.rpm` set | `sudo dnf install ./tessera-*.rpm ./tessera-ui-gtk-*.rpm` |
+| `tessera-<version>-linux-<arch>.tar.gz` | unpack, then run `./tessera-<version>-linux-<arch>/tessera` |
+| `tessera-<version>-linux-<arch>.AppImage` | `chmod +x` the file and run it |
+| `tessera-<version>-linux-<arch>.flatpak` | `flatpak install --user ./tessera-<version>-linux-<arch>.flatpak`, then `flatpak run app.tesseratiling.Tessera` |
+
+### Which interface package
+
+The `tessera` package has the program and the layout worker. It has no interface. The interface is a plugin in a different package:
+
+- `tessera-ui-gtk` is the GTK 4 and libadwaita interface. Use it on XFCE and GNOME.
+- `tessera-ui-qt` is the Qt 6 and Kirigami interface. Use it on KDE Plasma. Install only `tessera` and `tessera-ui-qt`. Then your package manager installs no GTK packages.
+
+On KDE Plasma (Wayland), run `tessera kwin-script install` one time as your user after the install. Then log out and log in again. The package cannot do this step, because the script goes in your home folder.
+
+Minimum versions:
+
+- The GTK interface needs GTK 4.18 and libadwaita 1.5.
+- The Qt interface needs Qt 6.11.2.
+
+Ubuntu 24.04 has GTK 4.14. Tessera does not support it. Debian 13 (trixie) has Qt 6.8, so `tessera-ui-qt` does not install there.
+
+The two plugin packages do not need each other. On Qt desktops (KDE, LXQt), Tessera uses the Qt plugin. On other desktops, it uses the GTK plugin. Tessera uses the other plugin only when it is the only plugin, or when you set `TESSERA_UI=qt` or `ui-style: qt`. If no plugin is installed, Tessera tells you which plugin library is missing.
+
+### Portable files and the Flatpak
+
+The tarball and the AppImage have the program, the layout worker and the two interface plugins. They need GTK 4.18 or newer and libadwaita 1.5 or newer on your system. The AppImage also needs FUSE 2 (`libfuse2`). Without FUSE 2, run it with `--appimage-extract-and-run`. These files do not install the desktop entry, the systemd user unit or the autostart entry.
+
+The Flatpak runs in a sandbox. It has only the GTK plugin. In the Flatpak:
+
+- The KWin and GNOME Shell integrations are unavailable.
+- **Start at login** is not available. Preferences tells you why.
+- The sandbox blocks access to files, devices and the network.
+- X11 is the only window connection. On Wayland, Tessera can arrange only XWayland windows.
+- `xfconf-query` is not in the Flatpak. Tessera cannot find shortcut conflicts with XFCE.
+
+The Flatpak needs the `org.gnome.Platform//51` runtime from Flathub. If you need these functions, use a native package or the tarball.
+
+## macOS
+
+> **Read this before you install.** The macOS release has an ad-hoc signature. Apple does not notarize it, unless the release notes say so. The first time you open Tessera, macOS blocks it. This applies to the `.dmg`, the `.zip` and the Homebrew cask.
+>
+> 1. Open Tessera one time. macOS refuses it.
+> 2. Open **System Settings > Privacy & Security**. In **Security**, click **Open Anyway** for Tessera. See Apple's guide [Open a Mac app from an unknown developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
+> 3. Allow Tessera in **Privacy & Security > Accessibility**. Without this permission, Tessera cannot move windows. See [Allow accessibility apps to access your Mac](https://support.apple.com/guide/mac-help/allow-accessibility-apps-to-access-your-mac-mh43185/mac).
+> 4. After each update, give the Accessibility permission again. The ad-hoc signature changes with each version, so macOS ignores the old permission. Remove Tessera from the Accessibility list, or run `tccutil reset Accessibility app.tesseratiling.Tessera`. Then add Tessera again.
+
+Install with Homebrew:
+
+```sh
+brew install --cask tessera-tiling/tessera-tiling/tessera
+```
+
+Or download a release file from [pkg.tesseratiling.app](https://pkg.tesseratiling.app/):
+
+| File | Install |
+|---|---|
+| `tessera-<version>-macos-universal.dmg` | Open it. Drag `Tessera.app` to `/Applications`. |
+| `tessera-<version>-macos-universal.zip` | Unzip it. Move `Tessera.app` to `/Applications`. |
+
+Do not run Tessera from the disk image or from Downloads. If you do, Tessera shows "Move Tessera to the Applications folder". In those places, the Accessibility permission and the login item point to a temporary, read-only copy.
+
+See [[macOS|profile-macos]] for the files and the uninstall steps.
+
+## Windows
+
+Download the `.msi` or the portable `.zip` from [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). `<arch>` is `x86_64` or `aarch64`.
+
+| File | Install |
+|---|---|
+| `tessera-<version>-windows-<arch>.msi` | Double-click it, or run `msiexec /i tessera-<version>-windows-<arch>.msi`. |
+| `tessera-<version>-windows-<arch>.zip` | Right-click the file. Click **Properties > Unblock**. Then extract it. |
+
+The Windows files have no Authenticode signature. On the first start, Windows SmartScreen shows "Windows protected your PC". Check the download as described below. Then click **More info > Run anyway**.
+
+See [[Windows|profile-windows]].
+
+## Check a download
+
+Each release has `SHA256SUMS` and `SHA256SUMS.asc`. `SHA256SUMS.asc` is a GPG signature of `SHA256SUMS`, made with the Tessera release key. The checksum shows that the file has no damage. The signature shows who published the checksums.
+
+1. Download your file, `SHA256SUMS` and `SHA256SUMS.asc` of the same release into one folder.
+2. Import the release key and check the signature:
+
+   ```sh
+   curl -fsSL https://pkg.tesseratiling.app/tessera.gpg | gpg --import
+   gpg --verify SHA256SUMS.asc SHA256SUMS
+   ```
+
+   If `gpg` does not report a good signature from the Tessera release key, stop. Do not install the file. Compare the key fingerprint with the fingerprint on [pkg.tesseratiling.app](https://pkg.tesseratiling.app/).
+3. Check your file:
+
+   ```sh
+   sha256sum -c --ignore-missing SHA256SUMS
+   ```
+
+   On macOS, use `shasum -a 256 -c SHA256SUMS`.
+
+## Build from source
+
+The source repository is `tessera-tiling/tessera-tiling`. You need Rust 1.100 or newer. On Linux, you need the GTK 4.18 development files.
+
+```sh
+git clone https://github.com/tessera-tiling/tessera-tiling.git
+cd tessera-tiling
+cargo build -p tessera-app -p tessera-ui-plugin-gtk
+TESSERA_UI_PLUGIN_DIR="$PWD/target/debug" target/debug/tessera
+```
+
+The GTK interface is a plugin file, `libtessera_ui_plugin_gtk.so`. The `tessera` program has no interface of its own. If you build only `tessera`, it reports that no interface is available. Tessera looks for the plugin in `TESSERA_UI_PLUGIN_DIR`. Without this variable, it looks in `/usr/lib/tessera`. Tessera refuses a plugin folder that other users or the group can write.
+
+This build has no layout worker. The layout worker runs [[custom JavaScript layouts|custom-layouts]], a [[Tessera Pro|tessera-pro]] feature. The release packages have it. See [[Development|development]].
+
+## Before the first start
+
+Some systems need one more step:
+
+- **GNOME (Wayland)**: run `tessera gnome-extension install`. Then turn on the GNOME Shell extension. See [[GNOME (Wayland)|profile-gnome-wayland]].
+- **KDE Plasma (Wayland)**: run `tessera kwin-script install`. Then turn on the KWin script. See [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]].
+- **macOS**: give Tessera the Accessibility permission. See [[macOS|profile-macos]].
+- **XFCE (X11)** and **Windows 11**: no step is necessary.
+
+## The first start
+
+```sh
+tessera --preferences   # opens Preferences
+tessera --autostart     # runs Tessera in the background, with no window
+tessera --debug-info    # shows what Tessera sees. It changes nothing.
+```
+
+Only one Tessera runs in a session. If you start `tessera` again, Tessera does not start a second copy. To start Tessera at login, see [[Start at login|start-at-login]]. For problems, see [[FAQ|faq]].
+
+## Uninstall
+
+Quit Tessera. Stop the user service if you use one. Then remove Tessera:
+
+- **Debian or Ubuntu**: `sudo apt remove tessera tessera-ui-gtk tessera-ui-qt`
+- **Fedora**: `sudo dnf remove tessera tessera-ui-gtk tessera-ui-qt`
+- **Arch Linux**: `sudo pacman -Rns tessera-tiling-bin tessera-tiling-ui-gtk-bin tessera-tiling-ui-qt-bin`. Name only the packages that you installed.
+- **Flatpak**: `flatpak uninstall app.tesseratiling.Tessera`
+- **macOS**: turn off **Start at login** and quit Tessera. For Homebrew, run `brew uninstall --cask tessera`. Otherwise, move `Tessera.app` to the Trash. See [[macOS|profile-macos]].
+- **Windows**: remove Tessera in **Settings > Apps > Installed apps**. For the portable `.zip`, delete the extracted folder. See [[Windows|profile-windows]].
+
+Your configuration and your [[Tessera Pro|tessera-pro]] key stay on the computer. To release a seat, run `tessera license deactivate` before you uninstall.

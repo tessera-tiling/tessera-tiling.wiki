@@ -1,0 +1,1 @@
+Tessera is free to use under the [Tessera EULA](https://tesseratiling.app/license/) · [Report an issue](https://github.com/tessera-tiling/tessera-tiling/issues) · [tesseratiling.app](https://tesseratiling.app)

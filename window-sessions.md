@@ -1,0 +1,95 @@
+# Window sessions
+
+[[Home]] · [[Preferences|preferences]] · [[Tray and HUD|tray-and-hud]] · [[Tessera Pro|tessera-pro]] · [[CLI and diagnostics|cli-and-diagnostics]]
+
+A window session is a saved list of your open windows. For each window, it keeps the application, the monitor, the workspace, the position and the size. You can restore the session later. Window sessions are a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows.
+
+A session does not keep the content of an application. Open documents, tabs and unsaved work are not in the session.
+
+Without Pro, you can list, show and delete sessions. To save, restore or rename a session, you need Pro. When Pro stops, Tessera deletes no session.
+
+## Save and restore a session
+
+1. Open the **Window sessions** page of [[Preferences|preferences]].
+2. Under **Save current session**, type a name and click **Save**.
+3. To restore a session, click **Restore** next to it.
+
+The page lists each session with its number of windows and its date. It also has **Rename** and **Delete**. Before Tessera deletes a session, it asks you to confirm.
+
+The [[tray menu|tray-and-hud]] has a **Restore session** submenu with all sessions. Without Pro, the submenu shows **Requires Pro**.
+
+## Command line
+
+```sh
+tessera session save work
+tessera session save work --replace
+tessera session restore work
+tessera session restore work --no-launch
+tessera session list
+tessera session show work
+tessera session rename work office
+tessera session delete office
+tessera session delete office --force
+```
+
+- `--replace` replaces a session with the same name.
+- `--no-launch` places only the windows that are open. It starts no application.
+- `--force` deletes a session file that Tessera cannot read.
+- `--json` gives JSON output.
+
+Only one restore can run at a time.
+
+## What a session keeps
+
+For each managed window, a session keeps:
+
+- The identity of the application. This is the `WM_CLASS` on X11, the `app_id` on Wayland and the bundle ID on macOS.
+- The monitor and the workspace.
+- The position of the window in the layout. For a floating window, its frame in the work area.
+- If the window was maximized, fullscreen or on all workspaces.
+
+A session does not keep window titles, process IDs, command lines or file paths. Tessera does not save its own windows. It also does not save dialogs and windows without an application identity.
+
+## Session files
+
+Each session is one JSON file that only you can read.
+
+| System | Folder |
+|---|---|
+| Linux | `$XDG_STATE_HOME/tessera/sessions/`. Usually this is `~/.local/state/tessera/sessions/`. |
+| macOS | `~/Library/Application Support/Tessera/sessions/` |
+| Windows | `%LOCALAPPDATA%\Tessera\sessions\` |
+
+A session file can have a maximum of 256 KiB and 512 windows. Tessera does not replace a file that it cannot read. Tessera refuses a file from a newer version of Tessera. [[Sync|sync]] does not copy sessions.
+
+## How a restore works
+
+1. Tessera compares the open windows with the session. A window matches when its application identity is the same. Tessera uses each window one time. It does not move windows that are not in the session.
+2. If an application has no open window, Tessera starts it. To prevent this, clear **Launch missing applications**, or use `--no-launch`.
+3. Tessera moves each window to its monitor, workspace and position.
+4. Tessera waits a maximum of 20 seconds for each application that it starts. The full restore stops after 60 seconds. A window that opens later gets your usual rules.
+
+At the end, the notice shows "Session restored: *name*". The page shows the result of each window under **Last restore**.
+
+### Which applications Tessera starts
+
+Tessera starts only applications that are installed. It never runs a command from a session file.
+
+| System | How Tessera starts an application |
+|---|---|
+| Linux | From an installed desktop entry. The `StartupWMClass` must be the same as the window class, or the entry ID must be the same as the `app_id`. |
+| macOS | `open -b <bundle ID>`. |
+| Windows | Tessera does not start applications. The result is **Not found to launch**. |
+
+## Results
+
+| Result | Meaning |
+|---|---|
+| **Placed** | Tessera moved the window to its position. |
+| **Already in place** | The window was already in its position. |
+| **Launched and placed** | Tessera started the application and moved its window. |
+| **Not found to launch** | Tessera cannot find or start the application. |
+| **Did not appear in time** | The window did not open before the time limit. |
+| **Monitor missing; placed on the main monitor** | The monitor is not connected. |
+| **Workspace not supported on this system** | The system cannot move windows between workspaces. Tessera put the window on the current workspace. |
+| **Could not be placed** | Tessera could not move the window. |

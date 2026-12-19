@@ -1,0 +1,73 @@
+# FAQ
+
+[[Home]] · [[User guide|user-guide]] · [[Preferences|preferences]] · [[CLI and diagnostics|cli-and-diagnostics]] · [[Platform support|Support]]
+
+Short answers to frequent questions. Each answer links to the page with the full data.
+
+## General
+
+**Does Tessera replace my window manager?**
+No. Tessera calculates where the windows go. Your window manager or desktop moves them. See [[User guide|user-guide]] and [[Comparison|comparison]].
+
+**On which systems does Tessera work?**
+On XFCE (X11), macOS and Windows 11. GNOME (Wayland) and KDE Plasma (Wayland) are experimental. See [[Platform support|Support]].
+
+**Is Tessera free?**
+The core is free. It has the layouts, rules, shortcuts, the tray menu and Preferences. [[Tessera Pro|tessera-pro]] adds custom JavaScript layouts, layout presets, AI agents, context profiles, window sessions and sync. You pay one time.
+
+**Do I need a different download for Pro?**
+No. Each release package has the Pro features. Activate a license key to unlock them. See [[Tessera Pro|tessera-pro]].
+
+## Installation
+
+**Where do I download Tessera?**
+From [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). See [[Installation and channels|install]].
+
+**How do I know that a download is correct?**
+Check the signature of `SHA256SUMS`, then check your file against `SHA256SUMS`. See "Check a download" on [[Installation and channels|install]].
+
+**macOS does not open Tessera.**
+The release has no Apple notarization. Click **Open Anyway** in **System Settings > Privacy & Security**. See [[Installation and channels|install]] and [[macOS|profile-macos]].
+
+**After an update on macOS, Tessera does not move windows.**
+Give the Accessibility permission again after each update. See [[macOS|profile-macos]] and [[Upgrading|upgrading]].
+
+**Windows SmartScreen shows a warning.**
+The Windows files have no code signature. Check the download, then click **More info > Run anyway**. See [[Windows|profile-windows]].
+
+**Tessera does nothing on GNOME or KDE Plasma.**
+Install the integration first. Run `tessera gnome-extension install` on GNOME, or `tessera kwin-script install` on KDE Plasma. See [[GNOME (Wayland)|profile-gnome-wayland]] and [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]].
+
+**How do I start Tessera at login?**
+Turn on **Start at login** on the **Application** page of Preferences. See [[Start at login|start-at-login]].
+
+## Daily use
+
+**Where is the configuration file?**
+See [[Configuration reference|configuration]].
+
+**A shortcut does nothing.**
+Another application can use the same keys. The **Shortcuts** page of Preferences shows conflicts. See [[Shortcuts|shortcuts]].
+
+**How do I stop Tessera from arranging one application?**
+Make a rule with **Keep floating**. See [[Rules|rules]].
+
+**How do I add my own layout?**
+Write a JavaScript layout. This needs Tessera Pro. See [[Custom JavaScript layouts|custom-layouts]].
+
+**Can an AI agent move my windows?**
+Only if you allow it. The MCP server is a Tessera Pro feature on Linux and macOS. It is off by default. See [[AI agents|ai-agents]].
+
+**I lost my license key.**
+See "Recover a lost key" on [[Tessera Pro|tessera-pro]].
+
+## Problems
+
+**What do I put in a problem report?**
+See "Report a problem" on [[Platform support|Support]].
+
+**How do I see what Tessera sees?**
+Run `tessera --debug-info`, `tessera debug windows` or `tessera debug apps`. See [[CLI and diagnostics|cli-and-diagnostics]].
+
+**How can I help with the code?**
+See [[Development|development]] and [[Architecture|architecture]].
