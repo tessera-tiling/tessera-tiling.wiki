@@ -4,7 +4,7 @@
 
 This page describes the `plasma-wayland` profile: Linux with KDE Plasma on Wayland and the KWin compositor.
 
-> **Experimental.** The KWin backend is opt-in and experimental. The verified profiles are [[XFCE (X11)|profile-xfce-x11]], [[macOS|profile-macos]] and [[Windows|profile-windows]].
+> **Verified.** The KWin backend is verified. It needs the Tessera KWin script, which you install yourself.
 
 ## What you need
 

@@ -6,7 +6,7 @@ Tessera has a Model Context Protocol (MCP) server. An AI agent that you configur
 
 The MCP server is a [[Tessera Pro|tessera-pro]] feature on Linux and macOS. Windows has no MCP server. On Windows, Preferences shows no **AI agents** page, and `tessera mcp` stops with "the MCP bridge is not available on this operating system yet".
 
-On Linux, the GNOME and KDE Plasma backends are experimental and you must turn them on. Without a backend that serves the session, the MCP server does not work.
+On GNOME and KDE Plasma, install the Shell extension or the KWin script first. Without a backend that serves the session, the MCP server does not work.
 
 ## Turn on the server
 
@@ -102,7 +102,7 @@ On macOS, applications that you start from the Dock or Finder do not read the `P
 | Condition | Message |
 |---|---|
 | The server is off. | "the MCP server is off. Set mcp-enabled: true in the configuration" |
-| No backend serves the session. | "the MCP server needs a window-manager backend that serves this session. The GNOME and KDE Plasma backends are experimental and opt-in" |
+| No backend serves the session. | "the MCP server needs a window-manager backend that serves this session" |
 | The system has no MCP bridge. | "the MCP bridge is not available on this operating system yet" |
 | Tessera does not run, or the server did not start. | "the Tessera daemon is not running or its MCP listener did not start, so there is nothing to connect to" |
 | Tessera closed the connection. For example, 4 agents are already connected. | "the Tessera daemon closed the connection without answering. It may already serve its maximum number of MCP agents" |

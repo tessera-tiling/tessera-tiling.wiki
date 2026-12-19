@@ -14,7 +14,7 @@ Each release package has the free core and the [[Tessera Pro|tessera-pro]] featu
 | macOS | [[macOS|profile-macos]] |
 | Windows 11 | [[Windows|profile-windows]] |
 
-XFCE on X11, macOS and Windows 11 are verified. GNOME and KDE Plasma on Wayland are experimental. See [[Platform support|Support]].
+XFCE on X11, GNOME and KDE Plasma on Wayland, macOS and Windows 11 are verified. See [[Platform support|Support]].
 
 ## Where the downloads come from
 

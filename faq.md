@@ -10,7 +10,7 @@ Short answers to frequent questions. Each answer links to the page with the full
 No. Tessera calculates where the windows go. Your window manager or desktop moves them. See [[User guide|user-guide]] and [[Comparison|comparison]].
 
 **On which systems does Tessera work?**
-On XFCE (X11), macOS and Windows 11. GNOME (Wayland) and KDE Plasma (Wayland) are experimental. See [[Platform support|Support]].
+On XFCE (X11), GNOME (Wayland), KDE Plasma (Wayland), macOS and Windows 11. See [[Platform support|Support]].
 
 **Is Tessera free?**
 The core is free. It has the layouts, rules, shortcuts, the tray menu and Preferences. [[Tessera Pro|tessera-pro]] adds custom JavaScript layouts, layout presets, AI agents, context profiles, window sessions and sync. You pay one time.

@@ -8,7 +8,7 @@
 
 Tessera arranges your windows in layouts. It works with the window manager that you use. It does not replace it. Tessera calculates where each window goes. Then it tells your window manager or desktop to move and resize the windows.
 
-Tessera has a tray icon and a Preferences window. It works on XFCE (X11), macOS and Windows 11. GNOME (Wayland) and KDE Plasma (Wayland) are experimental. See [[Platform support|Support]].
+Tessera has a tray icon and a Preferences window. It works on XFCE (X11), GNOME (Wayland), KDE Plasma (Wayland), macOS and Windows 11. See [[Platform support|Support]].
 
 ## Free core and Tessera Pro
 

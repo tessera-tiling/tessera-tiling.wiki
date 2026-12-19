@@ -4,7 +4,7 @@
 
 This page describes the `gnome-wayland` profile: Linux with GNOME Shell on Wayland.
 
-> **Experimental.** The GNOME backend is opt-in and experimental. The verified profiles are [[XFCE (X11)|profile-xfce-x11]], [[macOS|profile-macos]] and [[Windows|profile-windows]].
+> **Verified.** The GNOME backend is verified. It needs the Tessera GNOME Shell extension, which you install yourself.
 
 ## What you need
 

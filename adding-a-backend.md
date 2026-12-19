@@ -47,7 +47,7 @@ flowchart LR
 |---|---|
 | `id()` | Return the `BackendSlug` of the adapter. The xfwm4 adapter returns `BackendSlug::new("xfwm4")`. |
 | `aliases()` | Return the other names that the configuration accepts. The default is no alias. |
-| `support_tier()` | Return `SupportTier::Verified` or `SupportTier::Experimental`. The default is `Verified`. The KWin and GNOME adapters return `Experimental`. |
+| `support_tier()` | Return `SupportTier::Verified` or `SupportTier::Experimental`. The default is `Verified`. Every shipped adapter uses `Verified`. |
 | `primary_identity_field()` | Return the `IdentityField` that holds the application id: `WmClass`, `BundleId`, `ProcessName`, `AppUserModelId` or `AppId`. The default is `WmClass`. |
 | `serves(&SessionFacts)` | Tell which sessions the adapter is for. |
 | `probe()` | Examine the session. Do not take the role of the window manager. Return `Probe::available(OperationSet)`, `Probe::available_degraded(…)` or `Probe::unavailable(UnavailableReason)`. Declare only the operations that you implement. |

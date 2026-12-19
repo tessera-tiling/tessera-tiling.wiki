@@ -11,14 +11,12 @@ The free core works on all five profiles. Some [[Tessera Pro|tessera-pro]] featu
 | Profile | System and session | Integration | State | Page |
 |---|---|---|---|---|
 | `xfce-x11` | Linux, XFCE on X11 with Xfwm4 | X11 and EWMH. GTK 4 interface. | Verified | [[XFCE (X11)|profile-xfce-x11]] |
-| `gnome-wayland` | Linux, GNOME Shell on Wayland | A GNOME Shell extension that you install. GTK 4 interface. | Experimental, opt-in | [[GNOME (Wayland)|profile-gnome-wayland]] |
-| `plasma-wayland` | Linux, KDE Plasma on Wayland with KWin | A KWin script that you install. Qt 6 and Kirigami interface. | Experimental, opt-in | [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]] |
+| `gnome-wayland` | Linux, GNOME Shell on Wayland | A GNOME Shell extension that you install. GTK 4 interface. | Verified | [[GNOME (Wayland)|profile-gnome-wayland]] |
+| `plasma-wayland` | Linux, KDE Plasma on Wayland with KWin | A KWin script that you install. Qt 6 and Kirigami interface. | Verified | [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]] |
 | `macos` | macOS | The Accessibility permission. AppKit interface. | Verified | [[macOS|profile-macos]] |
 | `windows-11` | Windows 11 (`x86_64`, `aarch64`) | Win32. WinUI 3 interface. | Verified | [[Windows|profile-windows]] |
 
-**Experimental** means that the backend works, but it is not fully supported. When Tessera uses an experimental backend, the log shows "this window-management backend is experimental and not yet supported".
-
-**Opt-in** means that you install the integration yourself. Tessera never installs a desktop extension automatically:
+On GNOME and KDE Plasma you install the integration yourself. Tessera never installs a desktop extension automatically:
 
 - GNOME: run `tessera gnome-extension install`.
 - KDE Plasma: run `tessera kwin-script install`.
