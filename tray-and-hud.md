@@ -21,13 +21,14 @@ Click the icon to open the menu. The menu shows these items, in this order:
 5. **Reorganize windows now**: arranges all windows again.
 6. **Put my windows back**: puts each window that Tessera moved back to its position and size from before Tessera, and turns organization off. See [Put your windows back](#put-your-windows-back).
 7. **Restore session**: a submenu with your saved [[window sessions|window-sessions]]. Tessera shows this submenu only when the system supports window sessions.
-8. **Preferences…**: opens [[Preferences|preferences]].
-9. **Help**: a submenu with these items:
+8. **Shortcuts on screen**: shows your shortcuts on top of your windows. See [[Shortcuts|shortcuts]].
+9. **Preferences…**: opens [[Preferences|preferences]].
+10. **Help**: a submenu with these items:
    - **About & Diagnostics**: opens the **About and diagnostics** page in Preferences.
    - **Copy report**: copies the diagnostic report to the clipboard.
    - **Restore layouts from config…**: asks "Restore layouts?". Then it replaces the layouts in use with the layouts in `tessera.yml`.
    - **Restart Tessera**: starts Tessera again.
-10. **Quit Tessera**: stops Tessera. Before it stops, Tessera puts the windows back in the same way. Organization is on again at the next start, if it was on.
+11. **Quit Tessera**: stops Tessera. Before it stops, Tessera puts the windows back in the same way. Organization is on again at the next start, if it was on.
 
 The tooltip of the icon shows the same state, for example "Tessera: Organization active, layout Main on left".
 

@@ -10,6 +10,20 @@ Shortcuts are a free core feature. The actions for custom layouts (`command1` to
 
 *The Shortcuts page of Preferences on XFCE (X11), light theme.*
 
+## See your shortcuts on the screen
+
+Press mod1+/ to show your shortcuts on top of your windows. This is Alt+Shift+/ on Linux and Windows, and Option+Shift+/ on macOS. No window moves. You can also use one of these ways:
+
+- Select **Shortcuts on screen** in the [[tray menu|tray-and-hud]].
+- Click **Shortcut guide** on the **Shortcuts** page of Preferences.
+- Run `tessera do show-shortcuts`.
+
+The panel puts the main actions in groups by the keys that you hold. It shows only actions that have a shortcut. The layout in use has a mark.
+
+To close the panel, press Esc, press mod1+/ again or click outside the panel. Another Tessera shortcut also closes it and does its action. Click **Change shortcuts…** to open the **Shortcuts** page.
+
+To copy the full list, click **Copy Markdown** on the **Shortcuts** page.
+
 ## Base combinations
 
 A shortcut is a base combination plus one key. Tessera has four base combinations. The configuration file calls them `mod1` to `mod4`.
@@ -55,6 +69,7 @@ A change to a base changes each shortcut that uses that base.
 | `toggle-tiling` | Enable or disable window organization | mod2+T |
 | `reevaluate-windows` | Reorganize windows now | mod1+Z |
 | `display-current-layout` | Show current layout | mod1+I |
+| `show-shortcuts` | Show the shortcuts on screen | mod1+/ |
 | `toggle-focus-follows-mouse` | Toggle “activate the window under the pointer” | mod2+X |
 | `relaunch-controller` | Relaunch Tessera | mod2+Z |
 | `focus-screen-1` to `focus-screen-5` | Focus monitor 1 to 5 | mod1+W, E, R, Q, G |
