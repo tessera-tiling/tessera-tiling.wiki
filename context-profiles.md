@@ -67,6 +67,8 @@ If a profile has an error, Tessera reports it and ignores the profile. The other
 | `focused-app` | The window in focus matches `pattern` (a glob) in `field`. |
 | `network` | `ssid`: the name of the Wi-Fi network matches the glob. `interface`: the name of the network interface matches the glob, for example `"enp*"`. |
 
+In `connected-all` and `connected-any`, you can use a port, such as `DP-1`, or the name of a monitor, such as `del-a0b1-0012ab34`. A port matches each monitor that you connect to it. A name matches the monitor on each port. See [[Names of monitors|configuration#names-of-monitors]].
+
 ### Settings that a profile can change
 
 `layouts`, `output-layouts`, `window-margins`, `smart-window-margins`, `window-margin-size`, `screen-padding-top`, `screen-padding-right`, `screen-padding-bottom`, `screen-padding-left`, `window-max-count`, `rules-enabled` and `rules-disabled`.

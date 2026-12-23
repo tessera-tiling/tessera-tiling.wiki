@@ -101,6 +101,28 @@ These keys are on the [[Rules|rules]] page.
 | `tessera-workspace-layouts` | map | `{}` | The layout of each workspace. Tessera writes this key. |
 | `tessera-layout-suggestions` | map | none | The suggestions that you dismissed. Tessera writes this key. |
 
+## Names of monitors
+
+Tessera writes a name for each monitor in its files. The name comes from the monitor and not from the port. The monitor keeps its settings when you connect it to another port.
+
+| Name | When Tessera uses it |
+|---|---|
+| `del-a0b1-0012ab34` | The monitor reports its maker, its model and a serial number. |
+| `boe-0a1b` | The monitor reports no serial number. All monitors of this model have the same name. |
+| `del-a0b1-0012ab34-dp-1` | Two connected monitors report the same data. Each name then ends with the port. |
+| `port-dp-1` | The monitor does not report its data. This is usual for a virtual screen. |
+
+Some makers give the same serial number to many monitors. If you use two such monitors one at a time, they share their settings.
+
+Names that an earlier version wrote, such as `DP-1`, stay valid. Tessera still reads them.
+
+Tessera makes the name from the same data on Linux and Windows. The name of one monitor can still be different on two computers:
+
+- Two connected monitors report the same data. The port is then a part of the name, and each system has its own names for ports.
+- The monitor does not report its data. For the same HDMI port, the name can be `port-hdmi-1` on GNOME and `port-hdmi-a-1` on KDE Plasma.
+- A dock or an adapter hides the data of the monitor or sends its own data.
+- One of the computers is a Mac. Do not expect the same name on macOS and on another system.
+
 ## Mouse and focus
 
 | Key | Type | Default | What it does |

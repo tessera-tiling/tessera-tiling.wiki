@@ -60,7 +60,7 @@ Only one restore can run at a time.
 For each managed window, a session keeps:
 
 - The identity of the application. This is the `WM_CLASS` on X11, the `app_id` on Wayland and the bundle ID on macOS.
-- The monitor and the workspace.
+- The monitor and the workspace. The session contains the [[name of the monitor|configuration#names-of-monitors]].
 - The position of the window in the layout. For a floating window, its frame in the work area.
 - If the window was maximized, fullscreen or on all workspaces.
 

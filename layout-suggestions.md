@@ -79,4 +79,4 @@ tessera layout suggest --output <key> --apply
 
 `tessera layout suggest` prints one line for each monitor: the class, the width (measured or estimated), and the suggested layout. When there is no suggestion, the line gives the reason. For example: "no suggestion, the current layout suits this shape".
 
-`--apply` applies the suggestion for the monitor that `--output` names. Without `--output`, it applies the suggestions for all monitors. If no suggestion is waiting, the command fails with "No layout suggestion is waiting for this monitor.". This command does not need Tessera Pro.
+For `--output`, use a port, such as `DP-1`, or the [[name of the monitor|configuration#names-of-monitors]]. `--apply` applies the suggestion for the monitor that `--output` names. Without `--output`, it applies the suggestions for all monitors. If no suggestion is waiting, the command fails with "No layout suggestion is waiting for this monitor.". This command does not need Tessera Pro.

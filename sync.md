@@ -105,6 +105,10 @@ tessera sync resolve window-margin-size --take remote
 
 `tessera sync status` shows the folder, the last export, the last import, the computers and the conflicts. Add `--json` for JSON output.
 
+## Monitors on different computers
+
+Saved window sessions and context profiles can contain names of monitors. Another computer finds the monitor only if it has the same name there. In some cases the name is different. See [[Names of monitors|configuration#names-of-monitors]].
+
 ## Privacy
 
-The folder holds your settings as plain files. Tessera does not encrypt them. All persons who can read the folder can read your settings. This includes your sync provider. Saved window sessions name the applications that you use. Use a sync client and a folder that you trust.
+The folder holds your settings as plain files. Tessera does not encrypt them. All persons who can read the folder can read your settings. This includes your sync provider. Saved window sessions name the applications that you use. The name of a monitor can contain its serial number. Use a sync client and a folder that you trust.
