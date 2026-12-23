@@ -4,7 +4,7 @@
 
 Tessera has a Model Context Protocol (MCP) server. An AI agent that you configure can use it to read your windows. If you allow it, the agent can also arrange the windows. The server is off by default.
 
-The MCP server is a [[Tessera Pro|tessera-pro]] feature on Linux and macOS. Windows has no MCP server. On Windows, Preferences shows no **AI agents** page, and `tessera mcp` stops with "the MCP bridge is not available on this operating system yet".
+The MCP server is a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows. Without Pro, Preferences shows no **AI agents** page, the server does not start and `tessera mcp` refuses to connect.
 
 On GNOME and KDE Plasma, install the Shell extension or the KWin script first. Without a backend that serves the session, the MCP server does not work.
 
@@ -24,7 +24,7 @@ mcp-mode: read-only
 mcp-allowed-tools: []
 ```
 
-Without Pro, the switch shows **Requires Pro**. You can always turn the switch off.
+When Pro stops, the server stops. Tessera keeps these keys in the file.
 
 ## Modes and tools
 
@@ -62,6 +62,8 @@ Control tools, only in **Control** mode:
 
 `apply_batch` runs a maximum of 8 control commands in sequence.
 
+On macOS and Windows, an agent cannot move a window to another Space or virtual desktop. The answer to the agent says that the system does not allow it.
+
 The server also has 3 resources and 3 skills:
 
 - Resources: `tessera://session/state`, `tessera://session/rules` and `tessera://config/current`.
@@ -95,6 +97,8 @@ On macOS, applications that you start from the Dock or Finder do not read the `P
 }
 ```
 
+On Windows, use the full path of `tessera.exe`. The page copies this path for you. Do not use `tessera-gui.exe`.
+
 `tessera mcp` opens no window. It connects the agent to the running Tessera. Tessera must run before the agent starts.
 
 `tessera mcp` stops with a message in these conditions:
@@ -103,7 +107,6 @@ On macOS, applications that you start from the Dock or Finder do not read the `P
 |---|---|
 | The server is off. | "the MCP server is off. Set mcp-enabled: true in the configuration" |
 | No backend serves the session. | "the MCP server needs a window-manager backend that serves this session" |
-| The system has no MCP bridge. | "the MCP bridge is not available on this operating system yet" |
 | Tessera does not run, or the server did not start. | "the Tessera daemon is not running or its MCP listener did not start, so there is nothing to connect to" |
 | Tessera closed the connection. For example, 4 agents are already connected. | "the Tessera daemon closed the connection without answering. It may already serve its maximum number of MCP agents" |
 | The socket is not private to your user. | "the Tessera MCP socket is not trusted: …" |
@@ -125,10 +128,10 @@ The **Activity & undo** section of the **AI agents** page has **Revert last agen
 
 Read this section before you select **Control**.
 
-- The server uses a local socket only. It opens no network port. On Linux, the socket is `$XDG_RUNTIME_DIR/tessera/mcp.sock`.
-- Only your user can open the socket folder and the socket. If the folder is open to other users, the server does not start.
-- Tessera checks the user of each connection. It refuses connections from other users.
-- All processes that run as your user can connect to the socket. `mcp-mode` and `mcp-allowed-tools` control what an agent can do. They do not control who can connect.
+- The server opens no network port. On Linux and macOS, it uses a local socket. On Linux, the socket is `$XDG_RUNTIME_DIR/tessera/mcp.sock`. On Windows, it uses a named pipe.
+- On Linux and macOS, only your user can open the socket folder and the socket. If the folder is open to other users, the server does not start. Tessera also checks the user of each connection.
+- On Windows, only your user can open the pipe. Windows refuses other accounts and other computers. If another program already holds the name of the pipe, the server does not start.
+- All processes that run as your user can connect to the server. `mcp-mode` and `mcp-allowed-tools` control what an agent can do. They do not control who can connect.
 - Tessera writes one log line for each tool call. The line does not include the arguments or window titles.
 
 If you do not trust all processes that run as your user, keep the server off or use **Read only**.

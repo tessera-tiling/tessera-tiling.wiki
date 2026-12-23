@@ -11,7 +11,7 @@ Tiling stays free on all systems. Layouts, rules, shortcuts and the tray menu ne
 | Feature | Systems |
 |---|---|
 | [[Custom JavaScript layouts|custom-layouts]] | Linux, macOS, Windows |
-| [[MCP server for AI agents|ai-agents]] | Linux, macOS |
+| [[MCP server for AI agents|ai-agents]] | Linux, macOS, Windows |
 | Named layout presets | Linux, macOS, Windows |
 | [[Sync between machines|sync]] | Linux, macOS, Windows |
 | [[Context profiles|context-profiles]] | Linux, macOS, Windows |

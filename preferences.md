@@ -4,7 +4,7 @@
 
 Preferences is the settings window of Tessera. Each valid change goes into `tessera.yml` immediately. You do not need a save button.
 
-Preferences is a free core feature. The pages in the **Pro** group are for [[Tessera Pro|tessera-pro]] features. Without a license, the controls on the **Sync**, **AI agents**, **Window sessions** and **Context profiles** pages show **Requires Pro** or **Requires Tessera Pro**.
+Preferences is a free core feature. The pages in the **Pro** group are for [[Tessera Pro|tessera-pro]] features. Without a license, the controls on the **Sync**, **Window sessions** and **Context profiles** pages show **Requires Pro** or **Requires Tessera Pro**. The **AI agents** page shows only with a license.
 
 To open Preferences, do one of these steps:
 
@@ -31,7 +31,7 @@ The sidebar puts the pages in groups. Tessera hides a page when the system canno
 | Input | **Mouse** | Focus with the pointer, and window drag. |
 | Pro | **Activate** | Enter a Tessera Pro license key. See [[Tessera Pro|tessera-pro]]. |
 | Pro | **Sync** | A folder to sync the configuration. See [[Sync|sync]]. |
-| Pro | **AI agents** | The MCP server for AI agents. See [[AI agents|ai-agents]]. Not on Windows. |
+| Pro | **AI agents** | The MCP server for AI agents. See [[AI agents|ai-agents]]. |
 | Pro | **Window sessions** | Save and restore window sessions. See [[Window sessions|window-sessions]]. |
 | Pro | **Context profiles** | Settings that change with the monitors, the time, the application or the network. See [[Context profiles|context-profiles]]. |
 | | **About and diagnostics** | Version, health, system capabilities and the diagnostic report. |

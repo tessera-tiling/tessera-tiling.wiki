@@ -136,7 +136,7 @@ Tessera selects the language in this order: the variable `TESSERA_LANG`, the key
 
 ## AI agents
 
-These keys are for the MCP server. The server is a [[Tessera Pro|tessera-pro]] feature on Linux and macOS. See [[AI agents|ai-agents]].
+These keys are for the MCP server. The server is a [[Tessera Pro|tessera-pro]] feature. See [[AI agents|ai-agents]].
 
 | Key | Type | Default | What it does |
 |---|---|---|---|

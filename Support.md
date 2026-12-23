@@ -30,7 +30,7 @@ On GNOME and KDE Plasma you install the integration yourself. Tessera never inst
 | [[Sync|sync]] | Yes | Yes | Yes |
 | [[Context profiles|context-profiles]] | Yes | Yes | Yes |
 | [[Window sessions|window-sessions]] | Yes | Yes | Yes |
-| [[AI agents|ai-agents]] (MCP) | Yes | Yes | No |
+| [[AI agents|ai-agents]] (MCP) | Yes | Yes | Yes |
 
 ## What Tessera can do on your system
 

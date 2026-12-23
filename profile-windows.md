@@ -37,7 +37,6 @@ The Windows files have no Authenticode signature. Thus, Windows SmartScreen show
 
 ## What this profile does not do
 
-- It has no MCP server. The **AI agents** page and `tessera mcp` are not available on Windows. The other [[Tessera Pro|tessera-pro]] features are available.
 - `tessera service` has only one command on Windows: `tessera service restart`. It stops the running Tessera and starts a new one. To start Tessera when you log in, use **Start at login**.
 - It has no system sandbox for custom JavaScript layouts. The layout worker starts with an empty environment, and Tessera stops it when it runs too long. Read [[Custom JavaScript layouts|custom-layouts]].
 

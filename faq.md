@@ -62,7 +62,7 @@ Select **Put my windows back** in the tray menu, or run `tessera do restore-wind
 Write a JavaScript layout. This needs Tessera Pro. See [[Custom JavaScript layouts|custom-layouts]].
 
 **Can an AI agent move my windows?**
-Only if you allow it. The MCP server is a Tessera Pro feature on Linux and macOS. It is off by default. See [[AI agents|ai-agents]].
+Only if you allow it. The MCP server is a Tessera Pro feature. It is off by default. See [[AI agents|ai-agents]].
 
 **I lost my license key.**
 See "Recover a lost key" on [[Tessera Pro|tessera-pro]].

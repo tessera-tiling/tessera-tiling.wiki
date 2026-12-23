@@ -24,7 +24,7 @@ The free core has these features:
 
 - [[Custom JavaScript layouts|custom-layouts]]
 - Layout presets
-- [[AI agents|ai-agents]] through an MCP server (Linux and macOS)
+- [[AI agents|ai-agents]] through an MCP server
 - [[Context profiles|context-profiles]]
 - [[Window sessions|window-sessions]]
 - [[Sync|sync]] between computers

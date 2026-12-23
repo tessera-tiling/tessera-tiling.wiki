@@ -16,7 +16,7 @@ The free core has all the functions on this page: layouts, rules, shortcuts, mon
 
 - [[Custom JavaScript layouts|custom-layouts]]
 - Layout presets
-- [[AI agents|ai-agents]] (not on Windows)
+- [[AI agents|ai-agents]]
 - [[Context profiles|context-profiles]]
 - [[Window sessions|window-sessions]]
 - [[Sync|sync]]
