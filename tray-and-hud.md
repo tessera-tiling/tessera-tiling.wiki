@@ -35,7 +35,7 @@ The tooltip of the icon shows the same state, for example "Tessera: Organization
 Tessera cannot move windows without the Accessibility permission. When the permission is missing:
 
 - The state line shows "Organizing paused: Accessibility permission missing".
-- The **Arrange windows** item opens the permission settings when you click it.
+- The menu shows **Give permission…** in the place of **Arrange windows**. Click it to open the **Permissions** page of Preferences.
 
 See [[macOS|profile-macos]].
 

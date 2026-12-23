@@ -23,7 +23,13 @@ The backend id is `macos`. The configuration also accepts the aliases `ax`, `acc
 
 ## The Accessibility permission
 
-Tessera asks for the permission when it first needs it. It checks the permission again while it runs. When you remove the permission, Tessera cannot move, resize, focus, minimize or pick windows. It also cannot read monitor changes.
+When you open Tessera without the permission, Preferences opens on the **Permissions** page. Give the permission there:
+
+1. Click **Open System Settings**.
+2. Turn on Tessera under **Privacy & Security > Accessibility**.
+3. Go back to Preferences. The page shows "Permission granted".
+
+macOS asks for the permission only when you click **Request access** on this page. Tessera checks the permission again while it runs. When you remove the permission, Tessera cannot move, resize, focus, minimize or pick windows. It also cannot read monitor changes.
 
 macOS connects the permission to the app identifier `app.tesseratiling.Tessera` and to the code signature. An ad-hoc signature changes with each version. Thus, after each update of an ad-hoc signed release, do these steps:
 
@@ -63,7 +69,7 @@ At start, Tessera moves a configuration folder of an older version from `~/.conf
 ## Install, update and remove
 
 - **Install:** Open the `.dmg` file and move `Tessera.app` to `/Applications`. Open the app, then allow it as this page tells you.
-- **First start:** When you open Tessera from Finder, it opens Preferences. When it starts at login, it shows only the menu bar icon.
+- **First start:** When you open Tessera from Finder, it opens Preferences. When it starts at login, it shows only the menu bar icon. If the permission is missing, the menu of the icon says so.
 - **Command line:** The `tessera` command is `/Applications/Tessera.app/Contents/MacOS/tessera`. To put it on your `PATH`, write that folder into `/etc/paths.d/tessera`, then open a new terminal.
 - **Update:** Quit Tessera from its menu bar icon. Replace the app in `/Applications`. Give the Accessibility permission again.
 - **Remove:** Turn off **Start at login**. Quit Tessera from the menu bar icon. Move `Tessera.app` to the Trash. Then run these commands:
