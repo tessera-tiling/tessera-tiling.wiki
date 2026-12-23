@@ -19,16 +19,27 @@ Click the icon to open the menu. The menu shows these items, in this order:
 3. **Layout: *layout***: a submenu with the layouts of your cycle and your custom layouts. Click a layout to use it. When Tessera knows the current workspace or monitor, the title is "Layout in *place*". Without a Pro license, a custom layout shows "Requires Pro".
 4. **Profile**: a submenu with **Automatic** and the names of your [[context profiles|context-profiles]]. Tessera shows this submenu only when context profiles are available.
 5. **Reorganize windows now**: arranges all windows again.
-6. **Restore session**: a submenu with your saved [[window sessions|window-sessions]]. Tessera shows this submenu only when the system supports window sessions.
-7. **Preferences…**: opens [[Preferences|preferences]].
-8. **Help**: a submenu with these items:
+6. **Put my windows back**: puts each window that Tessera moved back to its position and size from before Tessera, and turns organization off. See [Put your windows back](#put-your-windows-back).
+7. **Restore session**: a submenu with your saved [[window sessions|window-sessions]]. Tessera shows this submenu only when the system supports window sessions.
+8. **Preferences…**: opens [[Preferences|preferences]].
+9. **Help**: a submenu with these items:
    - **About & Diagnostics**: opens the **About and diagnostics** page in Preferences.
    - **Copy report**: copies the diagnostic report to the clipboard.
    - **Restore layouts from config…**: asks "Restore layouts?". Then it replaces the layouts in use with the layouts in `tessera.yml`.
    - **Restart Tessera**: starts Tessera again.
-9. **Quit Tessera**: stops Tessera. Before it stops, Tessera puts windows back to their frames and decorations from before Tessera.
+10. **Quit Tessera**: stops Tessera. Before it stops, Tessera puts the windows back in the same way. Organization is on again at the next start, if it was on.
 
 The tooltip of the icon shows the same state, for example "Tessera: Organization active, layout Main on left".
+
+### Put your windows back
+
+**Put my windows back** returns each window that Tessera moved to the position and size that it had before. Tessera does not move a window that only you moved. If a window was on a monitor that is not connected now, it goes to the nearest monitor.
+
+The command also turns organization off. To turn it on again, click **Arrange again** in the notice, or select **Arrange windows** in the tray menu.
+
+You can also run `tessera do restore-window-positions`. To give the command a shortcut, open the **Shortcuts** page of [[Preferences|preferences]] and look in the group **Session**. The command has no default shortcut.
+
+The command also works after a crash or a restart of Tessera. Tessera then finds a window by its application and its last position and size. If you moved a window while Tessera did not run, Tessera uses the new place as the original place. Tessera stores these positions only on this computer, without window titles.
 
 ### Accessibility permission on macOS
 

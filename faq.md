@@ -55,6 +55,9 @@ Another application can use the same keys. The **Shortcuts** page of Preferences
 **How do I stop Tessera from arranging one application?**
 Make a rule with **Keep floating**. See [[Rules|rules]].
 
+**How do I get my windows back as they were before?**
+Select **Put my windows back** in the tray menu, or run `tessera do restore-window-positions`. This also turns organization off. See [[Tray and HUD|tray-and-hud]].
+
 **How do I add my own layout?**
 Write a JavaScript layout. This needs Tessera Pro. See [[Custom JavaScript layouts|custom-layouts]].
 
