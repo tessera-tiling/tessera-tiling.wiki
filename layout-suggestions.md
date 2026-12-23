@@ -2,7 +2,7 @@
 
 [[Home]] · [[Layouts|layouts]] · [[Preferences|preferences]] · [[Configuration reference|configuration]] · [[CLI and diagnostics|cli-and-diagnostics]]
 
-Tessera can suggest a layout that fits the shape of each monitor. A suggestion changes nothing. The layout changes only when you click **Apply**.
+Tessera can suggest a layout that fits the shape of each monitor. A suggestion changes nothing. The layout changes only when you click **Use**.
 
 This is a free core feature. It needs no [[Tessera Pro|tessera-pro]] license.
 
@@ -57,9 +57,9 @@ Tessera then estimates the width. The `adaptive-columns` layout uses the same wi
 
 ## Apply or dismiss a suggestion
 
-- On the **Layouts** page of Preferences, a message shows "Suggested layout for *monitor*: *layout*". Click **Apply** or **Dismiss**.
-- **Apply** selects the layout for the monitor. Tessera then keeps the layout as your choice.
-- **Dismiss** stops the suggestion for this monitor and this class. If the monitor changes class, Tessera can suggest a layout again.
+- On the **Layouts** page of Preferences, a message shows "Try *layout* on *monitor*" and gives the reason, for example "The monitor is in portrait.". Click **Use**, or click the close button (×).
+- **Use** selects the layout for the monitor. Tessera then keeps the layout as your choice.
+- The close button stops the suggestion for this monitor and this class. If the monitor changes class, Tessera can suggest a layout again.
 - Once in each session, a notice tells you that a suggestion is waiting in Preferences. Tessera does not show this notice in presentation mode.
 
 ## Turn off suggestions
