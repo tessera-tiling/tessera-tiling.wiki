@@ -183,15 +183,15 @@ The GTK interface is a plugin file, `libtessera_ui_plugin_gtk.so`. The `tessera`
 
 This command builds the free core. The build has no [[Tessera Pro|tessera-pro]] features, even with a license key. The release packages have them.
 
-The source of the Pro features is in the folder `crates/tessera-pro/` of the branch `alpha`. The source of version 1.0.0-beta.1 does not have this folder. To build Tessera with the Pro features:
+The source of the Pro features is in the folder `crates/tessera-pro/` of the branch `beta`. The source of version 1.0.0-beta.1 does not have this folder. To build Tessera with the Pro features:
 
 ```sh
-git switch alpha
+git switch beta
 cargo build -p tessera-official -p tessera-worker -p tessera-ui-plugin-gtk
 TESSERA_UI_PLUGIN_DIR="$PWD/target/debug" target/debug/tessera-official
 ```
 
-`tessera-worker` builds the layout worker, which runs [[custom JavaScript layouts|custom-layouts]]. The Pro features still need a license key. This source is under the Elastic License 2.0. Build the combined program for your own use only, and do not pass it on. Read the [README of Tessera Pro](https://github.com/tessera-tiling/tessera-tiling/blob/alpha/crates/tessera-pro/README.md) and [[Development|development]].
+`tessera-worker` builds the layout worker, which runs [[custom JavaScript layouts|custom-layouts]]. The Pro features still need a license key. This source is under the Elastic License 2.0. Build the combined program for your own use only, and do not pass it on. Read the [README of Tessera Pro](https://github.com/tessera-tiling/tessera-tiling/blob/beta/crates/tessera-pro/README.md) and [[Development|development]].
 
 ## Before the first start
 

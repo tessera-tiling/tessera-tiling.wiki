@@ -19,7 +19,7 @@ On Linux, `.github/actions/install-distro-packages/install.sh` lists the exact p
 
 ## Workspace
 
-The workspace holds the crates under `crates/`. [[Architecture|architecture]] lists each crate and its layer. The core is under GPL-3.0-or-later. The source of Tessera Pro is in `crates/tessera-pro/` under the Elastic License 2.0. Read its [README](https://github.com/tessera-tiling/tessera-tiling/blob/alpha/crates/tessera-pro/README.md) before you change or build it.
+The workspace holds the crates under `crates/`. [[Architecture|architecture]] lists each crate and its layer. The core is under GPL-3.0-or-later. The source of Tessera Pro is in `crates/tessera-pro/` under the Elastic License 2.0. Read its [README](https://github.com/tessera-tiling/tessera-tiling/blob/beta/crates/tessera-pro/README.md) before you change or build it.
 
 ## Build and run
 
@@ -112,7 +112,7 @@ Do not edit `CHANGELOG.md`. The release tool writes it from the commit messages.
 
 ### Contributor agreement
 
-The core is under GPL-3.0-or-later, and the folder `crates/tessera-pro/` is under the Elastic License 2.0. A pull request is merged only after its author accepts the Contributor Licence Agreement in [CONTRIBUTING.md](https://github.com/tessera-tiling/tessera-tiling/blob/alpha/CONTRIBUTING.md). To accept it, add this line to the description of the pull request:
+The core is under GPL-3.0-or-later, and the folder `crates/tessera-pro/` is under the Elastic License 2.0. A pull request is merged only after its author accepts the Contributor Licence Agreement in [CONTRIBUTING.md](https://github.com/tessera-tiling/tessera-tiling/blob/beta/CONTRIBUTING.md). To accept it, add this line to the description of the pull request:
 
 ```text
 I accept the Tessera Contributor Licence Agreement.

@@ -88,4 +88,4 @@ Tessera keeps the key in the file `license.key` in its state folder. Tessera nev
 
 ## The source code
 
-The source of the Pro features is public in the folder [`crates/tessera-pro/`](https://github.com/tessera-tiling/tessera-tiling/tree/alpha/crates/tessera-pro) of the Tessera repository. It is under the Elastic License 2.0. This license is source-available, not open source. The official programs are under the [Tessera EULA](https://tesseratiling.app/license/). The core is under GPL-3.0-or-later.
+The source of the Pro features is public in the folder [`crates/tessera-pro/`](https://github.com/tessera-tiling/tessera-tiling/tree/beta/crates/tessera-pro) of the Tessera repository. It is under the Elastic License 2.0. This license is source-available, not open source. The official programs are under the [Tessera EULA](https://tesseratiling.app/license/). The core is under GPL-3.0-or-later.
