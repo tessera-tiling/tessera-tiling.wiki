@@ -69,7 +69,7 @@ At start, Tessera moves a configuration folder of an older version from `~/.conf
 ## Install, update and remove
 
 - **Install:** Open the `.dmg` file and move `Tessera.app` to `/Applications`. Open the app, then allow it as this page tells you.
-- **First start:** When you open Tessera from Finder, it opens Preferences. When it starts at login, it shows only the menu bar icon. If the permission is missing, the menu of the icon says so.
+- **First start:** On a new installation, Tessera opens the welcome window. Click **Give permission…** there if the permission is missing. No window moves before you click **Arrange my windows**. At later starts from Finder, Tessera opens Preferences. When it starts at login, it shows only the menu bar icon. If the permission is missing, the menu of the icon says so.
 - **Command line:** The `tessera` command is `/Applications/Tessera.app/Contents/MacOS/tessera`. To put it on your `PATH`, write that folder into `/etc/paths.d/tessera`, then open a new terminal.
 - **Update:** Quit Tessera from its menu bar icon. Replace the app in `/Applications`. Give the Accessibility permission again.
 - **Remove:** Turn off **Start at login**. Quit Tessera from the menu bar icon. Move `Tessera.app` to the Trash. Then run these commands:

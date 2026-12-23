@@ -204,9 +204,20 @@ Some systems need one more step:
 
 ## The first start
 
+On a new installation, Tessera opens a welcome window. It shows five shortcuts. No window moves before you answer.
+
+- Click **Arrange my windows** to turn organization on.
+- Click **Not now** to keep organization off. Tessera stays open. To turn organization on later, select **Arrange windows** in the [[tray menu|tray-and-hud]].
+
+**Open Tessera when I log in** is selected at first. Clear it if you do not want this. Tessera applies it when you click one of the two buttons.
+
+If a part is missing, for example the GNOME extension or the Accessibility permission on macOS, the window names it. Its main button then helps you to add the part.
+
+To go back to the original positions of the windows, select **Put my windows back** in the tray menu. If you already have a `tessera.yml`, the welcome window does not open.
+
 ```sh
 tessera --preferences   # opens Preferences
-tessera --autostart     # runs Tessera in the background, with no window
+tessera --autostart     # runs Tessera in the background
 tessera --debug-info    # shows what Tessera sees. It changes nothing.
 ```
 

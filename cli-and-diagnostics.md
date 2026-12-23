@@ -27,7 +27,7 @@ tessera [--preferences | --autostart]
 | Command | What it does |
 |---|---|
 | `tessera` or `tessera --preferences` | Starts Tessera and opens the **Preferences** window. When Tessera already runs, it shows the Preferences window of the running Tessera. |
-| `tessera --autostart` | Starts Tessera without a window. The login entry uses this mode. |
+| `tessera --autostart` | Starts Tessera without a window. The login entry uses this mode. Only the welcome window can open, if you did not answer it yet. |
 | `tessera --preferences-window` | Opens only the Preferences window, as a client of the running Tessera. Tessera itself uses this mode when its interface cannot show the window. |
 
 When the last flag of these three is in the command, it is the flag that applies.

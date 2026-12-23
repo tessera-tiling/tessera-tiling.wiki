@@ -26,7 +26,8 @@ The free core has all the functions on this page: layouts, rules, shortcuts, mon
 1. Do the step for your system, if one is necessary. See "Before the first start" on [[Installation and channels|install]].
 2. Run `tessera --debug-info`. Make sure that the report shows your session and your monitors. See [[CLI and diagnostics|cli-and-diagnostics]].
 3. Start Tessera from the application menu, or run `tessera --preferences`.
-4. To start Tessera when you log in, see [[Start at login|start-at-login]].
+4. On a new installation, answer the welcome window. Tessera moves no window before you click **Arrange my windows**.
+5. To start Tessera when you log in, see [[Start at login|start-at-login]].
 
 ## Layouts
 

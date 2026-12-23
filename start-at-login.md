@@ -2,11 +2,13 @@
 
 [[Home]] · [[User guide|user-guide]] · [[Installation and channels|install]] · [[Preferences|preferences]] · [[Platform support|Support]]
 
-Tessera can start when you log in. It then runs in the background with `tessera --autostart`. No window opens. Only one Tessera runs in a session.
+Tessera can start when you log in. It then runs in the background with `tessera --autostart`. No window opens, but the welcome window can open if you did not answer it yet. Only one Tessera runs in a session.
 
 Start at login is a free core feature. It needs no [[Tessera Pro|tessera-pro]] license.
 
 ## Turn on start at login
+
+On a new installation, the welcome window has the check box **Open Tessera when I log in**. See [[Installation and channels|install]]. You can change the setting later:
 
 1. Open [[Preferences|preferences]].
 2. Open the **Application** page.
