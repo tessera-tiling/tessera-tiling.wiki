@@ -72,6 +72,23 @@ Computers exchange settings only when their versions of Tessera use the same syn
 
 If you do not use a computer any more, the page gives the start of the name of its folder. Delete this folder in `<folder>/Tessera/machines/`. Do not delete the folder of a computer that is only off.
 
+## When files are missing or old
+
+Tessera remembers what it last synced on each computer. Thus, a lost file does not remove settings on your other computers.
+
+- **The settings file is missing:** Tessera brings back the synced settings. A setting that you change after the loss stays.
+- **All files of a synced folder are missing, and the folder had two files or more:** Tessera brings the files back. This can occur when a disk is not connected.
+- **Another folder is in the place of a synced folder:** the files that the new folder does not have come back.
+
+The **Sync** page then shows a message with the names of these files and folders.
+
+In these cases, your other computers show a conflict and keep their files until you choose. See [[Conflicts|sync#conflicts]].
+
+- The only file of a synced folder is missing.
+- Two or more files of one folder are missing, or have an older text again. This can occur when you restore a backup.
+
+On macOS and Windows, two files cannot have names that differ only in upper and lower case, such as `Grid.js` and `grid.js`. One of them then stays only on the other computers, and the **Sync** page tells you.
+
 ## Conflicts
 
 If two computers change different settings, each computer gets both changes.
