@@ -42,7 +42,7 @@ A shortcut goes to the same place on the other system. Option is Alt. Command is
 
 - Your license key, the logs and the backups.
 - Keys that Tessera does not know, for example keys from a newer version.
-- These local keys: `active-layout`, `debug-layout-info`, `disable-padding-on-builtin-display`, `hide-menu-bar-icon`, `ignore-menu-bar`, `independent-layouts-per-output`, `restore-layouts-on-launch`, `tessera-output-layouts`, `tessera-workspace-layouts`, `tiling-enabled`, `ui-style`, `window-sessions-launch`, `workspace-assignments`, `sync-local-keys`, all keys that start with `screen-padding-` and all keys that start with `mcp-`.
+- These local keys: `active-layout`, `debug-layout-info`, `disable-padding-on-builtin-display`, `hide-menu-bar-icon`, `ignore-menu-bar`, `independent-layouts-per-output`, `notify-new-version`, `restore-layouts-on-launch`, `tessera-output-layouts`, `tessera-workspace-layouts`, `tiling-enabled`, `ui-style`, `window-sessions-launch`, `workspace-assignments`, `sync-local-keys`, all keys that start with `screen-padding-` and all keys that start with `mcp-`.
 
 ## Keep a setting local
 

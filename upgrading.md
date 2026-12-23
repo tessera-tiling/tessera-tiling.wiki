@@ -4,6 +4,17 @@
 
 This page tells you how to update Tessera. It also tells you which files Tessera moves during an update. Updates are the same for the free core and for [[Tessera Pro|tessera-pro]]. Your license key and your seat stay on the computer.
 
+## Look for a new version
+
+Tessera does not look for a new version unless you ask it to. Open the **Application** page of [[Preferences|preferences]] and go to the section **Updates**.
+
+- Click **Check now** to look one time.
+- Turn on **Tell me about new versions** to look once a day. The key is `notify-new-version`. The default is `false`.
+
+When there is a new version, click **See what is new** to open its page in your browser. Tessera does not download or install it.
+
+Tessera reads a public list. It sends no identifier, but the server sees your internet address. The Flatpak has no network access, so it does not look for new versions.
+
 ## All systems
 
 1. Quit Tessera.

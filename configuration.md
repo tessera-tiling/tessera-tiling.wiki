@@ -131,6 +131,7 @@ See [[Tray and HUD|tray-and-hud]].
 | `ui-style` | choice | `auto` | The look of the interface. The change applies at the next start. The variable `TESSERA_UI` overrides it. |
 | `language` | text | `auto` | The language of the interface: `auto`, `en`, `pt-BR`, `es`, `fr`, `de`, `it`, `ru`, `zh-CN`, `ja` or `ko`. |
 | `debug-layout-info` | boolean | `false` | Writes more layout data to the log. |
+| `notify-new-version` | boolean | `false` | Looks for a new version once a day. See [[Upgrading|upgrading]]. |
 
 Tessera selects the language in this order: the variable `TESSERA_LANG`, the key `language`, the system language, English.
 

@@ -46,7 +46,7 @@ The switch **Organize windows** at the top of the window turns window organizati
 
 | Page | Sections |
 |---|---|
-| Application | Language & appearance · Startup & tray · Notices |
+| Application | Language & appearance · Startup & tray · Notices · Updates |
 | Layouts | Your cycle · On startup · New windows and adjustments · When windows do not fit · Monitors · Custom layouts |
 | Spacing | Between windows · Screen edges · Usable area · Titlebars |
 | Mouse | Focus & pointer · Dragging |
@@ -63,6 +63,7 @@ The switch **Organize windows** at the top of the window turns window organizati
 | **Start at login** | Starts Tessera when you log in. See [[Start at login|start-at-login]]. |
 | **Show icon in system tray** | Shows or hides the tray icon. On macOS, the label is **Show icon in menu bar**. See [[Tray and HUD|tray-and-hud]]. |
 | **Notices** | Notice settings. See [[Tray and HUD|tray-and-hud]]. |
+| **Tell me about new versions** | Looks for a new version once a day. **Check now** looks one time. See [[Upgrading|upgrading]]. Key: `notify-new-version`. |
 
 ### Mouse
 
