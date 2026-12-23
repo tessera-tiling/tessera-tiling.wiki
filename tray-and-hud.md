@@ -110,6 +110,9 @@ Tessera also shows a notice for these events:
 - A [[window session|window-sessions]] is restored.
 - A [[layout suggestion|layout-suggestions]] is ready.
 - On macOS, the Accessibility permission is removed or granted.
+- Tessera cannot save the window sizes and layouts.
+- The system refuses a shortcut, or Tessera ignores a setting in `tessera.yml`.
+- The first arrangement of the windows fails.
 
 ![On-screen notice on GNOME, light theme](images/screenshots/gnome-wayland/light/on-screen-notice.png)
 

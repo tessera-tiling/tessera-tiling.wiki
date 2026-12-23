@@ -70,7 +70,7 @@ Tiling, the built-in layouts, rules, shortcuts, the tray and the HUD are core fe
 |---|---|
 | Configuration | `$XDG_CONFIG_HOME/tessera/tessera.yml`. When `XDG_CONFIG_HOME` is not set: `~/.config/tessera/tessera.yml`. |
 | KWin script | `$XDG_DATA_HOME/kwin/scripts/tessera-kwin-wayland/`, usually under `~/.local/share` |
-| Log | No log file. When the systemd user service runs Tessera, read the messages with `journalctl --user -u tessera`. |
+| Log | `~/.local/state/tessera/logs/tessera.log`. In a terminal, Tessera writes the log only to the terminal. When the systemd user service runs Tessera, you can also read the messages with `journalctl --user -u tessera`. |
 
 ## Problems
 

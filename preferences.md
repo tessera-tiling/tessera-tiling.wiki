@@ -83,7 +83,7 @@ The page shows these parts, in this order:
 4. **This system**: the features that this system supports.
 5. **What this system does not support**.
 6. **Issues**.
-7. **Help**: **Report to share**, **Recovery**, **Advanced log** and **License**.
+7. **Help**: **Tessera log**, **Report to share**, **Recovery**, **Advanced log** and **License**.
 
 See [[CLI and diagnostics|cli-and-diagnostics]] for the same report on the command line.
 

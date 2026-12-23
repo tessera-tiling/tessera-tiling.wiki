@@ -52,7 +52,7 @@ Tiling, the built-in layouts, rules, shortcuts, the tray and the HUD are core fe
 |---|---|
 | Configuration | `$XDG_CONFIG_HOME/tessera/tessera.yml`. When `XDG_CONFIG_HOME` is not set: `~/.config/tessera/tessera.yml`. |
 | Custom layouts | The `layouts` folder next to `tessera.yml` |
-| Log | No log file. Tessera writes its messages to standard error. When the systemd user service runs Tessera, read them with `journalctl --user -u tessera`. |
+| Log | `~/.local/state/tessera/logs/tessera.log`. In a terminal, Tessera writes the log only to the terminal. When the systemd user service runs Tessera, you can also read them with `journalctl --user -u tessera`. |
 | UI plugins | `/usr/lib/tessera` |
 
 ## Problems

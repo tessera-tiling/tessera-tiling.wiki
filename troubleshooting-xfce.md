@@ -19,7 +19,7 @@ tessera --debug-info
 tessera debug windows --include-unmanaged --redact-window-titles
 ```
 
-Add `--json` to get JSON output. To get a log, stop Tessera, then run `tessera --autostart --log` in a terminal. When the systemd user service runs Tessera, run `journalctl --user -u tessera -e`.
+Add `--json` to get JSON output. To get a log, stop Tessera, then run `tessera --autostart --log` in a terminal. When Tessera started without a terminal, read `~/.local/state/tessera/logs/tessera.log`. When the systemd user service runs Tessera, you can also run `journalctl --user -u tessera -e`.
 
 Read [[CLI and diagnostics|cli-and-diagnostics]] for the lines of `--debug-info`. On XFCE, examine these lines first:
 

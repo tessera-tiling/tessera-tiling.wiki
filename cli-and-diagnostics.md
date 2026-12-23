@@ -40,7 +40,15 @@ When the last flag of these three is in the command, it is the flag that applies
 | `-V`, `--version` | Shows the version and stops. You cannot use it with other flags. |
 | `-v`, `--verbose`, `--log` | Changes the log level from `info` to `debug`. `RUST_LOG` has priority over this flag. |
 
-Tessera writes its log to standard error. Thus, `--json` output on standard output stays clean. On macOS and Windows, Tessera also writes the log to a file. Read [[macOS|profile-macos]] and [[Windows|profile-windows]].
+Tessera writes its log to standard error. Thus, `--json` output on standard output stays clean. Tessera also writes the log to a file. On Linux, it does not write the file when you start it in a terminal.
+
+| System | Log file |
+|---|---|
+| Linux | `$XDG_STATE_HOME/tessera/logs/tessera.log`. Usually this is `~/.local/state/tessera/logs/tessera.log`. |
+| macOS | `~/Library/Logs/Tessera/tessera.log` |
+| Windows | `%LOCALAPPDATA%\Tessera\Logs\tessera.log` |
+
+To open the folder, click **Open the log folder** on the **About and diagnostics** page of [[Preferences|preferences]]. Read the log before you share it. It can have personal data.
 
 ## Settings for one run
 
