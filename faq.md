@@ -65,7 +65,7 @@ Write a JavaScript layout. This needs Tessera Pro. See [[Custom JavaScript layou
 Only if you allow it. The MCP server is a Tessera Pro feature. It is off by default. See [[AI agents|ai-agents]].
 
 **I lost my license key.**
-See "Recover a lost key" on [[Tessera Pro|tessera-pro]].
+[[Tessera Pro|tessera-pro]] tells you what to do. See "Recover a lost key".
 
 ## Problems
 

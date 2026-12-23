@@ -14,12 +14,12 @@ The free core has all the functions on this page: layouts, rules, shortcuts, mon
 
 [[Tessera Pro|tessera-pro]] adds these features:
 
-- [[Custom JavaScript layouts|custom-layouts]]
-- Layout presets
-- [[AI agents|ai-agents]]
-- [[Context profiles|context-profiles]]
-- [[Window sessions|window-sessions]]
-- [[Sync|sync]]
+- [[Custom JavaScript layouts|custom-layouts]].
+- Layout presets.
+- [[AI agents|ai-agents]].
+- [[Context profiles|context-profiles]].
+- [[Window sessions|window-sessions]].
+- [[Sync|sync]].
 
 ## The first start
 

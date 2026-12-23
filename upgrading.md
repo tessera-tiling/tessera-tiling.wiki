@@ -51,7 +51,7 @@ The XDG variables now only tell Tessera which old folder to move.
 
 **When both folders have a `tessera.yml`.** Tessera uses the new file. It does not change the old folder. Copy the settings that you need into `~/Library/Application Support/Tessera/tessera.yml`. Then delete the old folder yourself. Tessera never merges two files.
 
-**If the move fails.** Tessera stops and shows "The configuration could not be moved to its new folder". The entries that Tessera did not move stay in the old folder. Correct the cause, for example a permission. Then start Tessera again.
+**If the move fails.** Tessera stops and shows `The configuration could not be moved to its new folder`. The entries that Tessera did not move stay in the old folder. Correct the cause, for example a permission. Then start Tessera again.
 
 After each update on macOS, give the Accessibility permission again. See [[Installation and channels|install]].
 

@@ -14,7 +14,7 @@ On GNOME and KDE Plasma, install the Shell extension or the KWin script first. W
 2. Turn on **Allow AI agents to connect**. The help text is "Off by default. Only agents you configure yourself can connect."
 3. Under **What agents can do**, select **Read only** or **Control**.
 
-The status line shows "The MCP server is running" or "The MCP server could not start".
+The status line shows `The MCP server is running` or `The MCP server could not start`.
 
 You can also set these keys in `tessera.yml`:
 

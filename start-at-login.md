@@ -62,4 +62,4 @@ See [[Windows|profile-windows]].
 
 ## If start at login fails
 
-Tessera shows "start at login could not be changed". Look at the log for the cause. See [[CLI and diagnostics|cli-and-diagnostics]].
+Tessera shows `start at login could not be changed`. Look at the log for the cause. See [[CLI and diagnostics|cli-and-diagnostics]].

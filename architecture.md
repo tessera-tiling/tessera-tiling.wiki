@@ -172,7 +172,7 @@ flowchart TD
 `crates/tessera-core/src/overflow.rs` and `crates/tessera-core/src/window_limit.rs` handle windows that do not fit:
 
 - **Learned minimum sizes (`LearnedMinimum`):** When the window manager keeps a window larger than its target, Tessera records the accepted size. The layout then uses it as the minimum.
-- **Overflow actions (`OverflowPolicy`):** When the minimum sizes do not fit in the output, Tessera uses `MoveToOutput`, `Float`, `ShrinkNeighbors` or `Minimize`.
+- **Overflow actions (`OverflowPolicy`):** When the minimum sizes do not fit in the output, Tessera uses one of these actions: `MoveToOutput`, `Float`, `ShrinkNeighbors` or `Minimize`.
 - **Window limit:** When `window_max_count` is not zero, Tessera minimizes the windows over the limit. `window_limit_range` keeps the main panes. `new_windows_to_main` decides which end of the order the oldest window is on.
 
 ## Window rules

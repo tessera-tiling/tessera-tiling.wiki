@@ -9,7 +9,7 @@ This page is for contributors. It describes how Tessera builds its user interfac
 One crate, `tessera-ui`, declares each surface. It does not depend on an operating system or a GUI toolkit. The provider crates (`tessera-ui-*`) make native widgets from these declarations.
 
 1. **`tessera-ui` declares** the node tree, the stable node ids, the layout rules, the semantic tokens, the defaults, the validation and the state of each surface.
-2. **Each provider applies** the declaration. It maps each semantic name to a native value through one table, and it binds each `ControlKind` and `NodeKind` to a native widget.
+2. **Each provider applies** the declaration. It maps each semantic name to a native value through one table. It binds each `ControlKind` and `NodeKind` to a native widget.
 3. **Fix visual defects in `tessera-ui` first.** When a spacing, alignment or size defect occurs in one toolkit, change the declared data in `tessera-ui`. Then all providers get the same fix.
 
 `tessera-ui` never draws pixels. It never names a toolkit widget or an OS handle.
@@ -38,8 +38,8 @@ flowchart TD
 The code is in `crates/tessera-ui/src/toolkit/`.
 
 - **Stable ids:** Each surface is a tree of nodes (`component.rs`). Each node has a stable `NodeId` (`id.rs`). `realize.rs` and `diff.rs` calculate the difference between two trees by `NodeId`. The provider then changes only the nodes that changed. It does not make the full widget tree again.
-- **`NodeKind`** (`component.rs`): the structure and content parts, for example containers, stacks, grids, headings, labels, banners, cards and controls.
-- **`ControlKind`** (`crates/tessera-ui/src/view_model/descriptor.rs`): the meaning of each control, for example a switch, a slider, a spin box, a drop-down list or a shortcut recorder. A provider must use the native control of the toolkit first. It draws a control itself only when the toolkit has no such control.
+- **`NodeKind`** (`component.rs`): the structure and content parts. Examples are containers, stacks, grids, headings, labels, banners, cards and controls.
+- **`ControlKind`** (`crates/tessera-ui/src/view_model/descriptor.rs`): the meaning of each control. Examples are a switch, a slider, a spin box, a drop-down list and a shortcut recorder. A provider must use the native control of the toolkit first. It draws a control itself only when the toolkit has no such control.
 - **`LayoutSpec`** (`layout.rs`): a pure layout solver. It calculates padding, gaps, alignment, wrapping and size limits. It does not ask a GUI toolkit.
 - **`DrawnValues`** (`drawn.rs`): the one logical value of each drawn token and measure, for example of layout preview cards and of the HUD. Thus drawn surfaces have the same proportions on all systems.
 
