@@ -8,7 +8,25 @@ A profile changes the settings in memory only. It does not write to `tessera.yml
 
 Without Pro, Tessera reads, checks and lists your profiles, but it applies none of them.
 
-## Write a profile
+## Make a profile in Preferences
+
+You need Tessera Pro for these steps.
+
+1. Arrange your windows. Open the **Context profiles** page of [[Preferences|preferences]].
+2. Click **New profile…**. Your connected monitors, their layouts and the present gap are already selected.
+3. Type a name. The line "In the file" shows the name that the file gets.
+4. Under **When all of these are true**, select one or more conditions: monitors, network, application in focus or time of day.
+5. Under **What changes**, select the layouts, the gap or the screen margin.
+6. Read the line that tells you if the conditions are true now. **What goes in the file** shows the text that Tessera will write.
+7. Click **Save profile**. If the button is off, the reason is next to it.
+
+On Linux, the network condition uses the Wi-Fi name. On macOS, it uses the network interface, because macOS hides the Wi-Fi name. On Windows, the network condition is not available.
+
+The list shows the profiles in their order. The first profile whose conditions are true is active. A new profile goes to the top. To change the order, drag a profile, or click **Move up** or **Move down**.
+
+To change a profile, click **Edit profile**. To delete it, click **Delete profile** there and confirm. The editor shows the settings that you wrote by hand and does not change them. If a profile has an error, click **Fix…**. After you save it, it goes to the end of the list.
+
+## Write a profile in the file
 
 Write your profiles in `tessera.yml`, under the key `profiles`:
 
@@ -81,7 +99,7 @@ The **Context profiles** page of [[Preferences|preferences]] shows:
 - The active profile and the reason.
 - The switch **Choose the profile automatically**.
 - Each profile, with its priority, the settings that it changes and **Use now**.
-- **Edit in configuration file**, which opens the folder of the file.
+- **See in the configuration file**, which shows the text of all profiles. You cannot edit the text there.
 
 Without Pro, the page shows **Requires Tessera Pro**.
 
