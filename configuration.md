@@ -29,6 +29,19 @@ Rules for the file:
 - If a value is not valid, Tessera reports it and uses the default value. Tessera does not change the value in the file.
 - [[Custom JavaScript layouts|custom-layouts]] are in the folder `layouts` next to `tessera.yml`.
 
+## When Tessera cannot read the file
+
+If Tessera cannot read the file when it starts, organization stops and no window moves. [[Sync|sync]] stops too. Tessera does not change the file, and Preferences cannot change a setting until the file is correct.
+
+Preferences shows what is wrong. If Tessera knows the line or the setting, the message names it.
+
+1. Click **Open the file**. This item is also in the [[tray menu|tray-and-hud]].
+2. Correct the file and save it. Tessera reads it again in 5 seconds or less. You do not have to restart Tessera.
+
+To read the file immediately, click **Try again**. If you delete the file, Tessera starts with the default values.
+
+If you make an error in the file while Tessera runs, Tessera keeps the settings that it already uses.
+
 ## Load the file again
 
 After you edit the file, do one of these steps:
