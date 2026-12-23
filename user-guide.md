@@ -60,6 +60,16 @@ A floating window keeps its position and size. Tessera arranges the other window
 
 Tessera arranges each monitor in its usable area, without the panels and docks. Each workspace can have its own layout. Rules can open an application on a workspace. See [[Rules|rules]] and [[Configuration reference|configuration]].
 
+### When a monitor comes back
+
+Tessera remembers the places of your windows for each set of connected monitors. When you connect a monitor again, Tessera waits until the set of monitors is the same for two seconds. Then it puts the windows that are still open back on their monitors, in their places.
+
+- On GNOME, KDE Plasma and Xfce, a window also goes back to its workspace.
+- On macOS, a window stays on its Space. On Windows, it stays on its virtual desktop.
+- A window that you opened after you disconnected the monitor stays where it is.
+
+To turn this off, open **Areas and windows** in Preferences and turn off **Bring windows back when a monitor returns** in the section **Monitors**. On KDE Plasma, this version does not show the switch. Set `return-windows-with-monitor: false` in `tessera.yml`.
+
 ## Settings
 
 [[Preferences|preferences]] has all settings. To find a setting, type in the **Search** field, or press Ctrl+K. Preferences writes each valid change to `tessera.yml` immediately. See [[Configuration reference|configuration]] for the keys and the file paths.

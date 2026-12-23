@@ -23,7 +23,7 @@ The sidebar puts the pages in groups. Tessera hides a page when the system canno
 | Group | Page | What you set |
 |---|---|---|
 | General | **Application** | Language, theme, accent color, start at login, tray icon and notices. |
-| Organization | **Areas and windows** | The windows on each workspace and monitor. Select windows and click **Move to…**, or click **Create rule…**. |
+| Organization | **Areas and windows** | The windows on each workspace and monitor. Select windows and click **Move to…**, or click **Create rule…**. The section **Monitors** has the switch **Bring windows back when a monitor returns**. |
 | Organization | **Layouts** | Your layout cycle, the startup layout, new windows, window limits, monitors and custom layouts. See [[Layouts|layouts]]. |
 | Organization | **Rules** | Windows that float, windows that open in the main pane, and workspace rules. See [[Rules|rules]]. |
 | Organization | **Spacing** | Gaps between windows, screen edges, the usable area and title bars. |

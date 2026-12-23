@@ -80,6 +80,7 @@ These keys are on the [[Rules|rules]] page.
 | `centered-max-width-percent` | integer | `60` | The width of one window in the `centered` layout, in percent of the area (30 to 100). |
 | `adaptive-column-min-width-mm` | integer | `300` | The minimum column width of the `adaptive-columns` layout, in millimetres (150 to 800). |
 | `new-windows-to-main` | boolean | `false` | Puts a new window in the main pane, not in the stack. |
+| `return-windows-with-monitor` | boolean | `true` | Puts windows back in their places when a monitor comes back. See [[User guide|user-guide]]. |
 | `workspace-auto-back-and-forth` | boolean | `false` | When you select the workspace that you are on, Tessera goes back to the previous workspace. |
 | `presets` | list | none | Layout presets. A [[Tessera Pro|tessera-pro]] feature. |
 | `profiles` | list | none | Context profiles. A [[Tessera Pro|tessera-pro]] feature. See [[Context profiles|context-profiles]]. |
