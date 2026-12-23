@@ -12,9 +12,10 @@ On GNOME and KDE Plasma, install the Shell extension or the KWin script first. W
 
 1. Open the **AI agents** page of [[Preferences|preferences]].
 2. Turn on **Allow AI agents to connect**. The help text is "Off by default. Only agents you configure yourself can connect."
-3. Under **What agents can do**, select **Read only** or **Control**.
+3. Under **What an agent can do**, select a level for each subject.
+4. Select **Connect an agent…** and follow the steps for your agent.
 
-The status line shows `The MCP server is running` or `The MCP server could not start`.
+If the server cannot start, the page shows the reason and the button **Try again**.
 
 You can also set these keys in `tessera.yml`:
 
@@ -26,19 +27,23 @@ mcp-allowed-tools: []
 
 When Pro stops, the server stops. Tessera keeps these keys in the file.
 
-## Modes and tools
+## Levels
 
-| Mode | What the agent can do |
+You select one level for each subject. The levels apply to all agents.
+
+| Level | What the agent can do |
 |---|---|
-| **Read only** (the default) | Read the windows, workspaces, monitors and layouts. The agent changes nothing. |
-| **Control** | Also move, focus, float and pin windows, and change layouts. Use this mode only with agents that you trust. |
+| **Nothing** | The agent cannot read or change the subject. |
+| **See** | The agent can read the subject. |
+| **Change** | The agent can also change the subject. Use this level only with agents that you trust. |
 
-**Allowed tools** sets which tools the agent sees:
+The subjects are **Windows**, **Layouts**, **Workspaces and monitors** and **Tessera settings**. On macOS and Windows, the third subject is **Monitors**. Open a subject to turn on or off each action.
 
-- **Every tool the mode allows**: all tools of the mode. In `tessera.yml`, this is the empty list `[]`.
-- **Only the ones I choose**: one box for each tool, in the groups **Read** and **Control**.
+The switch **Join changes** lets an agent send a maximum of 8 allowed changes in one request. Custom layouts and undo cannot be in such a request.
 
-The list cannot turn on a tool that the mode does not allow. To stop all agents, turn off the switch. Do not clear all boxes.
+You cannot turn off the last action, because an empty list allows all actions of the mode. To stop all agents, turn off the switch at the top of the page.
+
+In `tessera.yml`, the levels are the keys `mcp-mode` and `mcp-allowed-tools`. The mode `control` is necessary for **Change**. The list has the names of the allowed tools. The empty list `[]` allows all tools of the mode.
 
 Tessera does not send window titles to agents. In the rules that an agent reads, Tessera replaces title patterns with `<redacted>`.
 
@@ -46,11 +51,11 @@ Tessera does not send window titles to agents. In the rules that an agent reads,
 
 The server has 40 tools: 8 read tools and 32 control tools.
 
-Read tools, in both modes:
+Read tools, for the level **See**:
 
 `get_tiling_state`, `list_windows`, `list_workspaces`, `list_outputs`, `get_active_window`, `get_capabilities`, `get_reconciliation` and `list_presets`.
 
-Control tools, only in **Control** mode:
+Control tools, for the level **Change**:
 
 | Group | Tools |
 |---|---|
@@ -71,7 +76,18 @@ The server also has 3 resources and 3 skills:
 
 ## Connect an agent
 
-Add Tessera to your MCP client as a stdio server that runs `tessera mcp`. Under **How to connect**, select a **Connection format**: **CLI command** or **mcpServers JSON**. Then copy the text.
+Select **Connect an agent…**, then select **Claude Code**, **Codex**, **Claude Desktop** or **Another agent**. Copy the text and follow the steps. The window tells you when the agent connects.
+
+For Claude Code and Codex, run one of these commands in a terminal. The window gives the command with the path of your computer:
+
+```sh
+claude mcp add --scope user tessera tessera mcp
+codex mcp add tessera tessera mcp
+```
+
+To see if the agent has Tessera, run `claude mcp list` or `codex mcp list`.
+
+For other agents, add Tessera as a stdio server that runs `tessera mcp`. If the file has `mcpServers`, add only the `tessera` part:
 
 ```json
 {
@@ -97,7 +113,7 @@ On macOS, applications that you start from the Dock or Finder do not read the `P
 }
 ```
 
-On Windows, use the full path of `tessera.exe`. The page copies this path for you. Do not use `tessera-gui.exe`.
+On Windows, use the full path of `tessera.exe`. The page copies this path for you. Do not use `tessera-gui.exe`. In a JSON file, write each `\` of the path as `\\`. Run the agent in the same Windows session as Tessera, because each session has its own server.
 
 `tessera mcp` opens no window. It connects the agent to the running Tessera. Tessera must run before the agent starts.
 
@@ -114,24 +130,32 @@ On Windows, use the full path of `tessera.exe`. The page copies this path for yo
 ## Limits
 
 - A maximum of 4 agents can connect at the same time.
-- Tessera disconnects an agent that is idle for 10 minutes.
+- Tessera disconnects an agent that is idle for 10 minutes, but not an agent that waits for changes. The agent connects again at its next request.
 - Tessera limits the rate of reads and of changes for each agent.
 - The server uses MCP protocol version `2025-06-18`.
 - When the number of agents changes, the notice shows "AI agents connected: *count*".
 - A change to `mcp-enabled`, `mcp-mode` or `mcp-allowed-tools` applies immediately to connected agents.
 
+## See what the agents did
+
+The page shows the agents by the name that each agent reports. Tessera does not check this name. An agent that is not connected shows the time when Tessera last saw it.
+
+Select **See all…** to see the last 50 actions since Tessera started. Each line has the name of the agent, the action, the result and the time. **Refused** means that Tessera did not allow the action. **Not confirmed** means that Tessera did not see the result.
+
+Tessera keeps this list only in memory. It does not keep window titles, file paths or the text of a request.
+
 ## Undo an agent change
 
-The **Activity & undo** section of the **AI agents** page has **Revert last agent change**. It restores the window arrangement from before the last change of an agent. Tessera keeps one arrangement for this. Agents can do the same with the tool `restore_last_arrangement`.
+**Undo** restores the window arrangement from before the last change of an agent. It also works when the switch for agents is off. What you changed later stays as it is. Tessera keeps one arrangement for this. Agents can do the same with the tool `restore_last_arrangement`.
 
 ## Security
 
-Read this section before you select **Control**.
+Read this section before you select **Change**.
 
-- The server opens no network port. On Linux and macOS, it uses a local socket. On Linux, the socket is `$XDG_RUNTIME_DIR/tessera/mcp.sock`. On Windows, it uses a named pipe.
+- The server opens no network port. On Linux and macOS, it uses a local socket. On Linux, the socket is `$XDG_RUNTIME_DIR/tessera/mcp.sock`. On Windows, it uses the named pipe `\\.\pipe\tessera-mcp-<session id>`.
 - On Linux and macOS, only your user can open the socket folder and the socket. If the folder is open to other users, the server does not start. Tessera also checks the user of each connection.
 - On Windows, only your user can open the pipe. Windows refuses other accounts and other computers. If another program already holds the name of the pipe, the server does not start.
-- All processes that run as your user can connect to the server. `mcp-mode` and `mcp-allowed-tools` control what an agent can do. They do not control who can connect.
+- All processes that run as your user can connect to the server. The levels control what an agent can do. They do not control who can connect.
 - Tessera writes one log line for each tool call. The line does not include the arguments or window titles.
 
-If you do not trust all processes that run as your user, keep the server off or use **Read only**.
+If you do not trust all processes that run as your user, keep the server off or select no **Change** level.
