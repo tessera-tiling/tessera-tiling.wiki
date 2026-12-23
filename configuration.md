@@ -116,7 +116,11 @@ Tessera writes a name for each monitor in its files. The name comes from the mon
 
 Some makers give the same serial number to many monitors. If you use two such monitors one at a time, they share their settings.
 
-Names that an earlier version wrote, such as `DP-1`, stay valid. Tessera still reads them.
+Names that an earlier version wrote, such as `DP-1`, stay valid. Tessera reads such an entry only when the file has no entry with the new name of the monitor. For two equal monitors, Tessera reads the name with the port first, then the port, and then the name that the two monitors share.
+
+The next save writes an entry with the new name. The old entry stays in the file, but it has no more effect for that monitor. If you edit the file by hand, edit the entry with the new name.
+
+When you connect a monitor to another port, its layout and its windows go with it.
 
 Tessera makes the name from the same data on Linux and Windows. The name of one monitor can still be different on two computers:
 
