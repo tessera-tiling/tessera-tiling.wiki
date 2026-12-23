@@ -69,7 +69,7 @@ Tessera remembers the places of your windows for each set of connected monitors.
 - On macOS, a window stays on its Space. On Windows, it stays on its virtual desktop.
 - A window that you opened after you disconnected the monitor stays where it is.
 
-To turn this off, open **Areas and windows** in Preferences and turn off **Bring windows back when a monitor returns** in the section **Monitors**. On KDE Plasma, this version does not show the switch. Set `return-windows-with-monitor: false` in `tessera.yml`.
+To turn this off, open **Areas and windows** in Preferences and turn off **Bring windows back when a monitor returns** in the section **Monitors**. The key is `return-windows-with-monitor`.
 
 ## Settings
 
