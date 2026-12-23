@@ -4,7 +4,7 @@
 
 Preferences is the settings window of Tessera. Each valid change goes into `tessera.yml` immediately. You do not need a save button.
 
-Preferences is a free core feature. The pages in the **Pro** group are for [[Tessera Pro|tessera-pro]] features. Without a license, the controls on the **Sync**, **Window sessions** and **Context profiles** pages show **Requires Pro** or **Requires Tessera Pro**. The **AI agents** page shows only with a license.
+Preferences is a free core feature. The pages in the **Pro** group are for [[Tessera Pro|tessera-pro]] features. Without a license, this group has only the **Activate** page. The other Pro pages and their search results appear when you activate a key.
 
 To open Preferences, do one of these steps:
 

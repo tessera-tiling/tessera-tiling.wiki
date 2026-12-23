@@ -14,7 +14,7 @@ You need Tessera Pro for these steps.
 
 1. Arrange your windows. Open the **Context profiles** page of [[Preferences|preferences]].
 2. Click **New profile…**. Your connected monitors, their layouts and the present gap are already selected.
-3. Type a name. The line "In the file" shows the name that the file gets.
+3. Type a name. The line "In the file" shows the name that the file gets. If the file cannot hold the letters of your name, for example "Дом 2", Tessera uses a name such as `profile-1`.
 4. Under **When all of these are true**, select one or more conditions: monitors, network, application in focus or time of day.
 5. Under **What changes**, select the layouts, the gap or the screen margin.
 6. Read the line that tells you if the conditions are true now. **What goes in the file** shows the text that Tessera will write.
@@ -103,9 +103,9 @@ The **Context profiles** page of [[Preferences|preferences]] shows:
 - Each profile, with its priority, the settings that it changes and **Use now**.
 - **See in the configuration file**, which shows the text of all profiles. You cannot edit the text there.
 
-Without Pro, the page shows **Requires Tessera Pro**.
+Without Pro, Preferences does not show this page. If Pro stops while the profile editor is open, the **Activate** page takes its place. Tessera drops the changes that you did not save. Your saved profiles do not change.
 
-The [[tray menu|tray-and-hud]] has a **Profile** submenu with **Automatic** and each valid profile. Without Pro, the submenu shows **Requires Pro**.
+The [[tray menu|tray-and-hud]] has a **Profile** submenu with **Automatic** and each valid profile. Without Pro, the tray menu does not have this submenu.
 
 On the command line:
 

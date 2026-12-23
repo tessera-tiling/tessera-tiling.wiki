@@ -10,17 +10,17 @@ Tessera shows an icon in the tray. On macOS, the tray is the menu bar. On Window
 
 *Tray menu. Profile: macOS. Theme: light.*
 
-The tray menu and the notices are free core features. Three menu items show [[Tessera Pro|tessera-pro]] features: custom layouts, **Profile** and **Restore session**. Without a license, the **Profile** and **Restore session** submenus show **Requires Pro**.
+The tray menu and the notices are free core features. Three menu items show [[Tessera Pro|tessera-pro]] features: custom layouts, **Profile** and **Restore session**. Without a license, the tray menu does not show them.
 
 Click the icon to open the menu. The menu shows these items, in this order:
 
 1. **State line**: the organization state and the current layout, for example "Organization active · Main on left". When organization is off, the line starts with "Organization disabled".
 2. **Arrange windows**: a check box. It turns window organization on or off.
-3. **Layout: *layout***: a submenu with the layouts of your cycle and your custom layouts. Click a layout to use it. When Tessera knows the current workspace or monitor, the title is "Layout in *place*". Without a Pro license, a custom layout shows "Requires Pro".
-4. **Profile**: a submenu with **Automatic** and the names of your [[context profiles|context-profiles]]. Tessera shows this submenu only when context profiles are available.
+3. **Layout: *layout***: a submenu with the layouts of your cycle and your custom layouts. Click a layout to use it. When Tessera knows the current workspace or monitor, the title is "Layout in *place*". Without a Pro license, the submenu has only built-in layouts.
+4. **Profile**: a submenu with **Automatic** and the names of your [[context profiles|context-profiles]]. Tessera shows this submenu only when Pro is active.
 5. **Reorganize windows now**: arranges all windows again.
 6. **Put my windows back**: puts each window that Tessera moved back to its position and size from before Tessera, and turns organization off. See [Put your windows back](#put-your-windows-back).
-7. **Restore session**: a submenu with your saved [[window sessions|window-sessions]]. Tessera shows this submenu only when the system supports window sessions.
+7. **Restore session**: a submenu with your saved [[window sessions|window-sessions]]. Tessera shows this submenu only when Pro is active and the system supports window sessions.
 8. **Shortcuts on screen**: shows your shortcuts on top of your windows. See [[Shortcuts|shortcuts]].
 9. **Preferences…**: opens [[Preferences|preferences]].
 10. **Help**: a submenu with these items:

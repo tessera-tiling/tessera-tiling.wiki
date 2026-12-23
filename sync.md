@@ -2,7 +2,7 @@
 
 [[Home]] · [[Preferences|preferences]] · [[Configuration reference|configuration]] · [[Tessera Pro|tessera-pro]] · [[CLI and diagnostics|cli-and-diagnostics]]
 
-Sync keeps your settings the same on more than one computer. It is a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows.
+Sync keeps your settings the same on more than one computer. It is a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows. Without Pro, Preferences does not show the **Sync** page. When Pro stops, sync stops, and Tessera keeps the folder.
 
 Tessera uses no server and no account for sync. Tessera writes your shared settings to a folder. A sync client that you use copies the folder to your other computers. Examples are Syncthing, Nextcloud, Dropbox, iCloud Drive and a network share. Tessera then reads the settings of the other computers from the folder.
 
@@ -27,7 +27,7 @@ Under **Computers**, the **Sync** page shows each computer with its name, its sy
 
 ## Turn off sync
 
-Click **Turn off sync**, or run `tessera sync disable`. You do not need Pro to turn off sync or to see its status.
+Click **Turn off sync**, or run `tessera sync disable`. The commands `tessera sync disable` and `tessera sync status` also work without Pro.
 
 ## What Tessera syncs
 

@@ -6,7 +6,7 @@ A window session is a saved list of your open windows. For each window, it keeps
 
 A session does not keep the content of an application. Open documents, tabs and unsaved work are not in the session.
 
-Without Pro, you can list, show and delete sessions. To save, restore or rename a session, you need Pro. When Pro stops, Tessera deletes no session.
+Without Pro, you can list, show and delete sessions on the command line. To save, restore or rename a session, you need Pro. When Pro stops, Tessera deletes no session.
 
 ## Save and restore a session
 
@@ -32,7 +32,7 @@ Without Pro, the shortcut moves no window. The session stays saved.
 
 The page lists each session with its number of windows and its date. It also has **Rename** and **Delete**. Before Tessera deletes a session, it asks you to confirm.
 
-The [[tray menu|tray-and-hud]] has a **Restore session** submenu with all sessions. Without Pro, the submenu shows **Requires Pro**.
+The [[tray menu|tray-and-hud]] has a **Restore session** submenu with all sessions. Without Pro, the tray menu does not have this submenu, and Preferences does not show the **Window sessions** page.
 
 ## Command line
 

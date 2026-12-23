@@ -4,7 +4,7 @@
 
 A custom layout is a JavaScript file that tells Tessera where to put windows. Tessera runs the file in a separate worker process (`tessera-layout-worker`) with the QuickJS engine.
 
-Custom layouts are a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows. Without a license, Tessera keeps your files and your choice, but it arranges windows with a built-in layout. The tray menu then shows "Requires Pro" next to the custom layout.
+Custom layouts are a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows. Without a license, Tessera keeps your files and your choice, but it arranges windows with a built-in layout. The **Layouts** page and the tray menu then do not show custom layouts.
 
 ## Add a custom layout
 
