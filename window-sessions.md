@@ -11,8 +11,24 @@ Without Pro, you can list, show and delete sessions. To save, restore or rename 
 ## Save and restore a session
 
 1. Open the **Window sessions** page of [[Preferences|preferences]].
-2. Under **Save current session**, type a name and click **Save**.
-3. To restore a session, click **Restore** next to it.
+2. Click **Save what is open now…** and type a name.
+3. Clear the windows that you do not want in the session. Then click the save button. It shows the number of windows.
+4. To open a session, click **Open** next to it.
+
+If you use the name of a saved session, Tessera replaces its windows. The session keeps its shortcut.
+
+## Open a session with a shortcut
+
+1. Click **Set shortcut** next to the session.
+2. Press a combination with Ctrl, Alt or the system key. Tessera refuses a combination that an action or another session uses.
+
+To change the shortcut, click **Change**. To remove it, click **Remove**. The shortcut stays on this computer. It works from each application.
+
+When a session opens, a card shows the progress. To stop, click **Cancel** on the card, or press the same shortcut again. Windows that Tessera already moved stay in their new places. If a window does not get to its place, the card gives the reason and shows **Try again**.
+
+Without Pro, the shortcut moves no window. The session stays saved.
+
+## Manage your sessions
 
 The page lists each session with its number of windows and its date. It also has **Rename** and **Delete**. Before Tessera deletes a session, it asks you to confirm.
 
@@ -79,7 +95,7 @@ Tessera starts only applications that are installed. It never runs a command fro
 |---|---|
 | Linux | From an installed desktop entry. The `StartupWMClass` must be the same as the window class, or the entry ID must be the same as the `app_id`. |
 | macOS | `open -b <bundle ID>`. |
-| Windows | Tessera does not start applications. The result is **Not found to launch**. |
+| Windows | From the applications folder of the system. |
 
 ## Results
 
