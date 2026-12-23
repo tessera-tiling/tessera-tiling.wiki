@@ -87,6 +87,23 @@ The page shows these parts, in this order:
 
 See [[CLI and diagnostics|cli-and-diagnostics]] for the same report on the command line.
 
+## Undo a change
+
+After you change a setting, a message shows the old value and the new value, for example "Gap size: 8 px → 12 px.". Click **Undo** in the message to go back to the old value. The message stays for 9 seconds, or longer while the pointer or the focus is on **Undo**.
+
+To undo earlier changes, press **Ctrl+Z**. On macOS, press **Command+Z**. Each press undoes one change, also when the change is on a different page. You can undo the changes that you made since you opened the window. When you close the window, Tessera forgets them.
+
+In a text field and in the shortcut recorder, these keys have their usual function. If a setting got a different value after your change, Tessera keeps the later value.
+
+## Restore a page
+
+Pages with settings have the button **Restore this page…** at the end. The text next to the button tells you how many settings do not have the default value.
+
+1. Click **Restore this page…**. Tessera shows each setting that will change, with its value and its default value.
+2. Click **Restore**, or click **Cancel** to change nothing.
+
+One undo brings all the values back. The restore does not delete a rule, a custom layout, a session or a profile.
+
 ## Search
 
 Type in the **Search** field at the top of the sidebar. Press **Ctrl+K** to go to the field. The search also finds related words. For example, "notifications" finds the **Notices** section. Each result shows its section, for example "In Layouts". When no result matches, the list shows "Nothing found.".
