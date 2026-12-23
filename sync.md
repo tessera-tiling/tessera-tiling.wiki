@@ -19,21 +19,30 @@ The folder must be an absolute path to a folder that exists and that you can wri
 
 Tessera keeps the folder path only on this computer.
 
+## The first sync
+
+A new computer takes the settings of the folder for each setting that still has its built-in value. A setting that you changed on this computer stays, and Tessera shares it. If you changed the same setting on two computers, Tessera shows a conflict.
+
+Under **Computers**, the **Sync** page shows each computer with its name, its system and the time of its last change. `tessera sync status` shows the same data.
+
 ## Turn off sync
 
 Click **Turn off sync**, or run `tessera sync disable`. You do not need Pro to turn off sync or to see its status.
 
 ## What Tessera syncs
 
-- The settings of `tessera.yml`, except the local settings below.
+- The settings of `tessera.yml`, except the local settings below. The list includes your shortcuts and your layout presets.
+- Your [[context profiles|context-profiles]]. Two different lists of profiles make one conflict.
 - Your [[custom JavaScript layouts|custom-layouts]].
+- Your saved [[window sessions|window-sessions]].
+
+A shortcut goes to the same place on the other system. Option is Alt. Command is the Super key or the Windows key. If a system refuses a shortcut, the **Shortcuts** page shows it.
 
 ## What Tessera does not sync
 
-- [[Window sessions|window-sessions]].
-- [[Context profiles|context-profiles]].
+- Your license key, the logs and the backups.
 - Keys that Tessera does not know, for example keys from a newer version.
-- These local keys: `active-layout`, `debug-layout-info`, `disable-padding-on-builtin-display`, `hide-menu-bar-icon`, `ignore-menu-bar`, `restore-layouts-on-launch`, `show-support-requests`, `tessera-output-layouts`, `tessera-workspace-layouts`, `workspace-assignments`, `sync-local-keys` and all keys that start with `mcp-`.
+- These local keys: `active-layout`, `debug-layout-info`, `disable-padding-on-builtin-display`, `hide-menu-bar-icon`, `ignore-menu-bar`, `independent-layouts-per-output`, `restore-layouts-on-launch`, `tessera-output-layouts`, `tessera-workspace-layouts`, `tiling-enabled`, `ui-style`, `window-sessions-launch`, `workspace-assignments`, `sync-local-keys`, all keys that start with `screen-padding-` and all keys that start with `mcp-`.
 
 ## Keep a setting local
 
@@ -57,11 +66,17 @@ Tessera writes the settings of this computer after you save a change to a shared
 
 A sync client can copy files in any order. Tessera applies the settings of another computer only after all its files are complete. Until then, the page shows "Waiting for the sync client to deliver" and the names of the computers. When all is done, the page shows **Up to date**.
 
+## Different versions of Tessera
+
+Computers exchange settings only when their versions of Tessera use the same sync format. If the formats are different, the **Sync** page tells you which computer to update. Until then, each computer keeps its settings and nothing is lost.
+
+If you do not use a computer any more, the page gives the start of the name of its folder. Delete this folder in `<folder>/Tessera/machines/`. Do not delete the folder of a computer that is only off.
+
 ## Conflicts
 
 If two computers change different settings, each computer gets both changes.
 
-If two computers change the same setting before they sync, each computer keeps its own value. The **Sync** page then shows these settings. For each setting, select the value of this computer or the value of the other computer.
+If two computers change the same setting before they sync, each computer keeps its own value. The **Sync** page then shows these settings. For each setting, click **Keep this one** or **Use the one from *computer***.
 
 On the command line:
 
@@ -75,4 +90,4 @@ tessera sync resolve window-margin-size --take remote
 
 ## Privacy
 
-The folder holds your settings as plain files. Tessera does not encrypt them. All persons who can read the folder can read your settings. This includes your sync provider. Use a sync client and a folder that you trust.
+The folder holds your settings as plain files. Tessera does not encrypt them. All persons who can read the folder can read your settings. This includes your sync provider. Saved window sessions name the applications that you use. Use a sync client and a folder that you trust.

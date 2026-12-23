@@ -60,7 +60,7 @@ Each session is one JSON file that only you can read.
 | macOS | `~/Library/Application Support/Tessera/sessions/` |
 | Windows | `%LOCALAPPDATA%\Tessera\sessions\` |
 
-A session file can have a maximum of 256 KiB and 512 windows. Tessera does not replace a file that it cannot read. Tessera refuses a file from a newer version of Tessera. [[Sync|sync]] does not copy sessions.
+A session file can have a maximum of 256 KiB and 512 windows. Tessera does not replace a file that it cannot read. Tessera refuses a file from a newer version of Tessera. [[Sync|sync]] copies your sessions to your other computers.
 
 ## How a restore works
 
