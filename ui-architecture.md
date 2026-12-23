@@ -110,7 +110,7 @@ Tessera looks for the plugins in `TESSERA_UI_PLUGIN_DIR`, or in `/usr/lib/tesser
 The plugin ABI is in `crates/tessera-ui/src/plugin.rs` and `src/plugin/`:
 
 - **Entry:** A plugin uses `export_ui_plugin!` to export `ENTRY_SYMBOL`. This function returns a `PluginHeader`. Optional symbols set the language (`LANGUAGE_SYMBOL`), the color scheme (`SCHEME_SYMBOL`) and the accent color (`ACCENT_SYMBOL`) when the user changes them.
-- **Header check (`src/plugin/validate.rs`):** The header starts with `ABI_VERSION = 2`, the `rustc` version and the `tessera-ui` version. `build.rs` calculates `TESSERA_UI_FINGERPRINT` from the `tessera-ui` boundary sources and `Cargo.lock`. `check_header` runs before the loader uses a Rust trait object. It checks that the plugin and the host have the same `rustc`, the same target and the same fingerprint. When they are different, the loader refuses the plugin.
+- **Header check (`src/plugin/validate.rs`):** The header starts with `ABI_VERSION`, the `rustc` version and the `tessera-ui` version. `build.rs` calculates `TESSERA_UI_FINGERPRINT` from the `tessera-ui` boundary sources and `Cargo.lock`. `check_header` runs before the loader uses a Rust trait object. It checks that the plugin and the host have the same `rustc`, the same target and the same fingerprint. When they are different, the loader refuses the plugin.
 - **Safety:**
   - Only the plugin module of `tessera-ui` uses `unsafe`.
   - No workspace crate sets a `#[global_allocator]`.

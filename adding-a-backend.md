@@ -127,7 +127,7 @@ The Windows adapter reads `DWMWA_EXTENDED_FRAME_BOUNDS` to find the visible fram
 |---|---|---|
 | Backend selection | `crates/tessera-app/tests/windows_and_platform/platform_backend_selection.rs` | Each session selects the correct adapter or refuses. |
 | Registry and facets | `crates/tessera-backend/tests/`, for example `backend_registry.rs`, `registry_permutations.rs`, `atomic_capabilities_contract.rs` and `capability_matrix_and_unsupported_contract.rs` | Probe and refusal behavior. An unsupported operation never returns a success. |
-| Conformance | `crates/tessera-backend-<name>/tests/backend_conformance.rs` | The adapter passes the full contract. |
+| Conformance | `crates/tessera-backend-<name>/tests/backend_conformance.rs`. For X11, the file is in `tests/contract/`. | The adapter passes the full contract. |
 | Adapter | `crates/tessera-backend-<name>/tests/` | Protocol behavior, coordinate math and frame extents. See `crates/tessera-backend-x11/tests/` for examples. |
 
 For the conformance test, implement `ConformanceHarness` from `tessera_backend_test_support::contract::conformance` on a fake of your session. Then call `run(&harness)`. It returns a `Vec<Violation>`, and the test must check that the vector is empty. The kit runs every check, the capability table of the profile and the declared unsupported cases. A check that fails must have a `Waiver` with a date and a reason. A waiver for a check that passes is also a violation. Each of the five adapters has a `backend_conformance.rs` file that you can copy.

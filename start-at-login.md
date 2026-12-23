@@ -12,7 +12,7 @@ Start at login is a free core feature. It needs no [[Tessera Pro|tessera-pro]] l
 2. Open the **Application** page.
 3. Turn on **Start at login**.
 
-To stop the start at login, turn off **Start at login**. The **About & Diagnostics** page shows the status in the **Autostart** line.
+To stop the start at login, turn off **Start at login**. The **About and diagnostics** page shows the status in the **Autostart** line.
 
 ## Linux
 
@@ -54,7 +54,7 @@ The LaunchAgent file is `~/Library/LaunchAgents/app.tesseratiling.Tessera.plist`
 
 **Start at login** writes the value `Tessera` in the registry key `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`. The value starts `tessera-gui.exe`. When you turn off **Start at login**, Tessera removes the value.
 
-Windows has no `tessera service` commands. They stop with an error.
+Of the `tessera service` commands, Windows has only `tessera service restart`. The others stop with an error.
 
 See [[Windows|profile-windows]].
 

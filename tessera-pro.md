@@ -29,16 +29,18 @@ Tessera keeps your data. Your custom layout files, layout choices, presets and s
 
 ## Buy a key
 
-Tessera Pro costs US$ 19.99. To buy it, click **Buy Pro** on the **Activate** page of [[Preferences|preferences]], or open the [Pro page](https://tesseratiling.app/en/pro/). The payment uses Stripe. The key comes by e-mail.
+Tessera Pro costs US$ 19.99. To buy it, open the [Pro page](https://tesseratiling.app/en/pro/). The payment uses Stripe. The key comes by e-mail.
 
-To ask for a refund, write to `contact@tesseratiling.app` in 14 days or less after you buy.
+To ask for a refund, write to `contact@tesseratiling.app` in 14 days or less after you buy. After a refund, the Pro features stop. The free features continue to work.
 
 ## Recover a lost key
 
-1. Open [keys.tesseratiling.app/recover](https://keys.tesseratiling.app/recover). On the **Activate** page, you can also click **Recover a key**.
+1. Open [keys.tesseratiling.app/recover](https://keys.tesseratiling.app/recover).
 2. Type the e-mail address that you used to buy the key, and send the form.
 3. Open the link in the e-mail. The link works one time, for 30 minutes.
 4. Copy the key from the page. Then activate it.
+
+The same page can deactivate all seats of the license. Use this if you no longer have a computer that uses a seat.
 
 If you get no e-mail, write to `contact@tesseratiling.app` with your receipt.
 
@@ -68,13 +70,13 @@ tessera license remove
 ## Seats and leases
 
 - A key works on a maximum of 3 computers at the same time. Each active computer uses one seat.
-- Activation gives the computer a lease of 30 days. Tessera renews the lease every 7 days. Pro works offline until the lease ends.
-- If the lease ends, the Pro features stop, and Tessera shows "The seat lease has expired. Connect to the internet so Tessera can renew it." The free features continue to work.
-- You can change seats a maximum of 3 times in 30 days. If you need more changes, write to `contact@tesseratiling.app`.
+- Activation gives the computer a lease of 30 days. Tessera renews the lease every 7 days.
+- Pro keeps working offline, also after the 30 days. It stops when the license service refuses a renewal, for example after a refund. The free features continue to work.
+- You can move a seat between your own computers as often as you want. A released seat becomes free when its last lease ends, at most 30 days later.
 
 ## The key file
 
-Tessera keeps the key in the file `license.key` in its state folder. Tessera never puts the key in `tessera.yml`, because you can sync and share that file.
+Tessera keeps the key in the file `license.key` in its state folder. Tessera never puts the key in `tessera.yml`, because you can sync and share that file. A copied key file does not activate Pro. Activate the key on each computer.
 
 | System | File |
 |---|---|
@@ -83,3 +85,7 @@ Tessera keeps the key in the file `license.key` in its state folder. Tessera nev
 | Windows | `%LOCALAPPDATA%\Tessera\license.key` |
 
 `tessera license status` shows the status of the running Tessera. If the running Tessera reads a different file, or has a different status, the command shows a warning. This can occur when Tessera starts with a different `XDG_STATE_HOME`, for example as a systemd user service.
+
+## The source code
+
+The source of the Pro features is public in the folder [`crates/tessera-pro/`](https://github.com/tessera-tiling/tessera-tiling/tree/alpha/crates/tessera-pro) of the Tessera repository. It is under the Elastic License 2.0. This license is source-available, not open source. The official programs are under the [Tessera EULA](https://tesseratiling.app/license/). The core is under GPL-3.0-or-later.

@@ -39,7 +39,7 @@ By default, a new rule applies only to windows that open after you save it. To a
 
 ## The default for other windows
 
-Under **For every other window**, select what Tessera does with windows that no rule names:
+Under **For all other windows**, select what Tessera does with windows that no rule names:
 
 | Choice | Meaning |
 |---|---|

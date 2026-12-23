@@ -19,7 +19,7 @@ On Linux, `.github/actions/install-distro-packages/install.sh` lists the exact p
 
 ## Workspace
 
-The workspace holds the crates under `crates/`. [[Architecture|architecture]] lists each crate of the public core and its layer. Tessera Pro is a separate closed product. This page does not cover it.
+The workspace holds the crates under `crates/`. [[Architecture|architecture]] lists each crate and its layer. The core is under GPL-3.0-or-later. The source of Tessera Pro is in `crates/tessera-pro/` under the Elastic License 2.0. Read its [README](https://github.com/tessera-tiling/tessera-tiling/blob/alpha/crates/tessera-pro/README.md) before you change or build it.
 
 ## Build and run
 
@@ -34,11 +34,11 @@ cargo build -p tessera-app -p tessera-ui-plugin-gtk
 TESSERA_UI_PLUGIN_DIR="$PWD/target/debug" target/debug/tessera
 ```
 
-The `tessera-app` crate builds two binaries: `tessera` and `tessera-gui`. On Linux, the binary contains no GUI toolkit. It loads `libtessera_ui_plugin_gtk.so` or `libtessera_ui_plugin_qt.so` at run time. `TESSERA_UI_PLUGIN_DIR` is an override for developers and tests. A process that runs with elevated rights ignores it.
+The `tessera-app` crate builds two binaries: `tessera` and `tessera-gui`. They are the core, without the Pro features. The crate `tessera-official` builds the programs with the Pro features. [[Installation and channels|install]] gives the command. On Linux, the binary contains no GUI toolkit. It loads `libtessera_ui_plugin_gtk.so` or `libtessera_ui_plugin_qt.so` at run time. `TESSERA_UI_PLUGIN_DIR` is an override for developers and tests. A process that runs with elevated rights ignores it.
 
 ## Tests
 
-Use [Nextest](https://nexte.st) for all Rust tests. `.config/nextest.toml` defines the profiles `default`, `tier1`, `tier2`, `tier3` and `tier4`. Use `cargo test` only for doctests.
+Use [Nextest](https://nexte.st) for all Rust tests. `.config/nextest.toml` defines the profiles `default`, `tier1`, `tier2`, `tier3` and `tier4`. Use `cargo test` only for doctests and for test programs with their own harness, for example the Qt tests in `tessera-ui-qt`.
 
 ```sh
 # One crate
@@ -57,7 +57,6 @@ Obey these rules:
 - A test that opens a window must run under a private X server and a private session bus. Use `xvfb-run -a dbus-run-session -- cargo nextest run --locked …`. Never run it on your own display or your own session bus.
 - A test that cannot find a tool did not run. A skipped test is not a pass.
 - On macOS, a test that needs the Accessibility permission must run from a signed test bundle. The section "macOS Accessibility" in the repository `AGENTS.md` gives the procedure. Do not run such a test as a bare `cargo` binary. Each bare run adds an entry in System Settings that you must remove by hand.
-- On Windows, the PowerShell harnesses in `scripts/windows/smoke` and `scripts/windows/capture` run in the interactive desktop session of a test machine. Never run them over plain SSH.
 
 The Linux job in `.github/workflows/ci.yml` runs these commands:
 
@@ -80,7 +79,7 @@ To see what Tessera finds in the session, use `tessera --debug-info` and the `te
 
 ## Translations
 
-All text that a user can see comes from the Fluent catalogs in `crates/tessera-i18n/i18n/<locale>/tessera.ftl`. There are 10 locales: `en`, `pt-BR`, `es`, `fr`, `de`, `it`, `ru`, `zh-CN`, `ja` and `ko`. `en` is the default and the fallback.
+All text that a user can see comes from the Fluent catalogs in `crates/tessera-i18n/i18n/<locale>/tessera.ftl`. There are 10 locales: `en`, `pt-BR`, `es`, `fr`, `de`, `it`, `ru`, `zh-CN`, `ja` and `ko`. `en` is the default and the fallback. The text of the Pro features is in `crates/tessera-pro/features/i18n/<locale>/tessera-pro.ftl`.
 
 1. Give each new message an id in lowercase, with hyphens and no dots.
 2. Start the id with `error-`, `ui-`, `hud-`, `log-`, `cli-` or `language-`.
@@ -106,12 +105,18 @@ The repository `AGENTS.md` holds the full list. These rules apply most often:
 3. Run the tests for each crate that you changed.
 4. Stage each file by its path. Do not use `git add -A`, `git add .` or `git commit -a`.
 5. Sign the commit with `git commit -S`. Use the Conventional Commits form, for example `fix(backend-x11): …`.
+6. Put changes to the core and changes to `crates/tessera-pro/` in two commits.
+7. Add the line of the contributor agreement to the description of the pull request. See the next section.
 
 Do not edit `CHANGELOG.md`. The release tool writes it from the commit messages.
 
 ### Contributor agreement
 
-Today the repository has no `CONTRIBUTING.md` and no contributor agreement. The core will be published under GPL-3.0-or-later. After that, each outside contribution needs a contributor license agreement (CLA) that lets the owner relicense the contribution.
+The core is under GPL-3.0-or-later, and the folder `crates/tessera-pro/` is under the Elastic License 2.0. A pull request is merged only after its author accepts the Contributor Licence Agreement in [CONTRIBUTING.md](https://github.com/tessera-tiling/tessera-tiling/blob/alpha/CONTRIBUTING.md). To accept it, add this line to the description of the pull request:
+
+```text
+I accept the Tessera Contributor Licence Agreement.
+```
 
 ## Documentation
 

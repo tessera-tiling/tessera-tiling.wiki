@@ -61,7 +61,7 @@ A sync client can copy files in any order. Tessera applies the settings of anoth
 
 If two computers change different settings, each computer gets both changes.
 
-If two computers change the same setting before they sync, each computer keeps its own value. The **Sync** page then shows "Some settings changed on two machines at once. Choose which value to keep." For each setting, click **Keep this machine's value** or **Take the other machine's value**.
+If two computers change the same setting before they sync, each computer keeps its own value. The **Sync** page then shows these settings. For each setting, select the value of this computer or the value of the other computer.
 
 On the command line:
 

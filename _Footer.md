@@ -1,1 +1,1 @@
-Tessera is free to use under the [Tessera EULA](https://tesseratiling.app/license/) · [Report an issue](https://github.com/tessera-tiling/tessera-tiling/issues) · [tesseratiling.app](https://tesseratiling.app)
+The core of Tessera is free software (GPL-3.0-or-later). The source of Tessera Pro is public under the Elastic License 2.0. The official programs are free to use under the [Tessera EULA](https://tesseratiling.app/license/) · [Report an issue](https://github.com/tessera-tiling/tessera-tiling/issues) · [tesseratiling.app](https://tesseratiling.app)

@@ -4,7 +4,7 @@
 
 Preferences is the settings window of Tessera. Each valid change goes into `tessera.yml` immediately. You do not need a save button.
 
-Preferences is a free core feature. The pages in the **Pro** group are for [[Tessera Pro|tessera-pro]] features. Without a license, the controls on the **Sync**, **AI agents**, **Window sessions** and **Profiles** pages show **Requires Pro** or **Requires Tessera Pro**.
+Preferences is a free core feature. The pages in the **Pro** group are for [[Tessera Pro|tessera-pro]] features. Without a license, the controls on the **Sync**, **AI agents**, **Window sessions** and **Context profiles** pages show **Requires Pro** or **Requires Tessera Pro**.
 
 To open Preferences, do one of these steps:
 
@@ -33,8 +33,8 @@ The sidebar puts the pages in groups. Tessera hides a page when the system canno
 | Pro | **Sync** | A folder to sync the configuration. See [[Sync|sync]]. |
 | Pro | **AI agents** | The MCP server for AI agents. See [[AI agents|ai-agents]]. Not on Windows. |
 | Pro | **Window sessions** | Save and restore window sessions. See [[Window sessions|window-sessions]]. |
-| Pro | **Profiles** | Context profiles. See [[Context profiles|context-profiles]]. |
-| | **About & Diagnostics** | Version, health, system capabilities and the diagnostic report. |
+| Pro | **Context profiles** | Settings that change with the monitors, the time, the application or the network. See [[Context profiles|context-profiles]]. |
+| | **About and diagnostics** | Version, health, system capabilities and the diagnostic report. |
 
 The switch **Organize windows** at the top of the window turns window organization on or off.
 
@@ -46,10 +46,10 @@ The switch **Organize windows** at the top of the window turns window organizati
 
 | Page | Sections |
 |---|---|
-| Application | Language and appearance · Startup and tray · Notices |
+| Application | Language & appearance · Startup & tray · Notices |
 | Layouts | Your cycle · On startup · New windows and adjustments · When windows do not fit · Monitors · Custom layouts |
-| Spacing | Between windows · Screen edges · Usable area · Title bars |
-| Mouse | Focus & pointer · Drag |
+| Spacing | Between windows · Screen edges · Usable area · Titlebars |
+| Mouse | Focus & pointer · Dragging |
 
 ### Application
 
@@ -61,7 +61,7 @@ The switch **Organize windows** at the top of the window turns window organizati
 | **Accent color** | Sets your own accent color when you do not follow the system color. Key: `accent-color`. |
 | **Preferences style** | Selects the toolkit of the Preferences window: Automatic, GTK, Adwaita, Qt, Iced, AppKit or WinUI. The change takes effect at the next start. Key: `ui-style`. |
 | **Start at login** | Starts Tessera when you log in. See [[Start at login|start-at-login]]. |
-| **Show icon in the tray** | Shows or hides the tray icon. See [[Tray and HUD|tray-and-hud]]. |
+| **Show icon in system tray** | Shows or hides the tray icon. On macOS, the label is **Show icon in menu bar**. See [[Tray and HUD|tray-and-hud]]. |
 | **Notices** | Notice settings. See [[Tray and HUD|tray-and-hud]]. |
 
 ### Mouse
@@ -73,7 +73,7 @@ The switch **Organize windows** at the top of the window turns window organizati
 | **Swap positions when dragging a window** | `mouse-swaps-windows` | On | Drop a window onto another window to swap the two windows. |
 | **Resize split when dragging an edge** | `mouse-resizes-windows` | On | The split between two windows follows your drag. |
 
-### About & Diagnostics
+### About and diagnostics
 
 The page shows these parts, in this order:
 
@@ -81,8 +81,8 @@ The page shows these parts, in this order:
 2. **Session health**.
 3. The window manager integration.
 4. **This system**: the features that this system supports.
-5. **What this system does not offer**.
-6. Warnings.
+5. **What this system does not support**.
+6. **Issues**.
 7. **Help**: **Report to share**, **Recovery**, **Advanced log** and **License**.
 
 See [[CLI and diagnostics|cli-and-diagnostics]] for the same report on the command line.

@@ -161,6 +161,6 @@ The **Conflicts** filter and the text below each row tell you the cause.
 | This key is missing from the current keyboard layout, so the shortcut does not work. | Choose a key that your keyboard layout has. |
 | The system does not recognize this key, so the shortcut does not work. | Choose a different key. |
 | This key types text, so GNOME does not allow it as a global shortcut without Ctrl, Alt or Super. | Add Ctrl, Alt or Super to the base. The entry stays in the configuration. |
-| The shortcuts are not registered with the desktop, so conflicts could not be checked and the combinations may not work. | Check the window manager integration on **About & Diagnostics**. |
+| The shortcuts are not registered with the desktop, so conflicts could not be checked and the combinations may not work. | Check the window manager integration on **About and diagnostics**. |
 
-The **Warnings** card on **About & Diagnostics** also lists shortcut conflicts.
+The **Issues** card on **About and diagnostics** also lists shortcut conflicts.

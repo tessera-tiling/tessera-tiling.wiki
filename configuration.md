@@ -34,7 +34,7 @@ Rules for the file:
 After you edit the file, do one of these steps:
 
 - Click **Restart Tessera** in the **Help** submenu of the [[tray menu|tray-and-hud]].
-- Run `tessera service reload`.
+- On Linux and macOS, run `tessera service reload`. On Windows, run `tessera service restart`.
 - On Linux, run `systemctl --user reload tessera`.
 
 ## Tiling and gaps

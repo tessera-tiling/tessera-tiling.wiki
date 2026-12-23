@@ -71,7 +71,7 @@ With `per-workspace-layouts: true`, Tessera keeps a different layout, main pane 
 
 ## Window limit
 
-The key `window-max-count` sets the maximum number of organized windows on a workspace. On the **Layouts** page, the section **When windows do not fit** sets what Tessera does with extra windows (**Past the limit**, key `overflow-policy`):
+The key `window-max-count` sets the maximum number of organized windows on a workspace. On the **Layouts** page, the section **When windows do not fit** sets what Tessera does with extra windows (**When limit is reached**, key `overflow-policy`):
 
 | Choice | Key value |
 |---|---|
@@ -80,7 +80,7 @@ The key `window-max-count` sets the maximum number of organized windows on a wor
 | **Shrink the neighbors** | `shrink-neighbors` |
 | **Minimize** | `minimize` |
 
-Turn on **Warn when the limit is reached** (`overflow-hud-warning`) to get a notice. See [[Tray and HUD|tray-and-hud]].
+Turn on **Notify when limit is reached** (`overflow-hud-warning`) to get a notice. See [[Tray and HUD|tray-and-hud]].
 
 ## Animations for developers
 

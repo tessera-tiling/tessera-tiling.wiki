@@ -15,8 +15,11 @@ On XFCE (X11), GNOME (Wayland), KDE Plasma (Wayland), macOS and Windows 11. See 
 **Is Tessera free?**
 The core is free. It has the layouts, rules, shortcuts, the tray menu and Preferences. [[Tessera Pro|tessera-pro]] adds custom JavaScript layouts, layout presets, AI agents, context profiles, window sessions and sync. You pay one time.
 
+**Is Tessera open source?**
+The core is free software under GPL-3.0-or-later. The source of the Pro features is public under the Elastic License 2.0. That license is source-available, not open source. The official programs are under the [Tessera EULA](https://tesseratiling.app/license/).
+
 **Do I need a different download for Pro?**
-No. Each release package has the Pro features. Activate a license key to unlock them. See [[Tessera Pro|tessera-pro]].
+No. Each release package has the Pro features. Activate a license key to unlock them. The Flatpak is the exception: its sandbox has no network, so it cannot activate Pro. See [[Tessera Pro|tessera-pro]].
 
 ## Installation
 

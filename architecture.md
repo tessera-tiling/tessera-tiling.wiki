@@ -46,14 +46,21 @@ The workspace builds the binaries `tessera` and `tessera-gui` from `tessera-app`
 | `license` | Decides which extension features are available. The core value, `NoLicense`, makes none available. |
 | `custom_layouts` | Makes the custom layout engine of each session. |
 | `mcp_listener` | Makes the MCP listener of each session. |
+| `context_profiles` | Follows the context profiles in each session. |
+| `session_launcher` | Starts the applications of a window session that you restore. |
+| `sync_folder` | Opens the folder that sync uses. |
+| `mcp_tools` | The MCP tools that Preferences lists. |
+| `sections`, `section_pages`, `pages` | The Preferences pages that the extension adds, with their state. |
+| `tray` | The entries that the extension adds to the tray menu. |
+| `icons` | The icons of the added pages and entries. |
 
-`Extensions::none()` fills no port. With this value, a command that only an extension runs fails with `error-command-unavailable`. Today the `tessera` and `tessera-gui` binaries pass `Extensions::bundled_pro()`. With this value, some extension commands still run inside `tessera-app`, but `NoLicense` keeps them unavailable.
+`Extensions::none()` fills no port. With this value, a command that only an extension runs fails with `error-command-unavailable`. The `tessera` and `tessera-gui` binaries of `tessera-app` pass this value.
 
-Tessera Pro is a separate closed product that fills these ports.
+Tessera Pro fills these ports. Its source is in `crates/tessera-pro/` under the Elastic License 2.0. The crate `tessera-official` builds the official programs, which are the core with Tessera Pro. No core crate depends on that folder.
 
 ## Crates
 
-The table lists the crates under `crates/` that stay in the public core.
+This table lists the crates of the core. They are under GPL-3.0-or-later. The GNOME Shell extension and the KWin script are under GPL-2.0-or-later.
 
 | Group | Crate | What it does |
 |---|---|---|
@@ -87,6 +94,18 @@ The table lists the crates under `crates/` that stay in the public core.
 | | `tessera-ui-platform-windows` | Notification area icon, toasts, `Run` registry autostart, HUD window and single-instance mutex. |
 | Composition root | `tessera-app` | The `tessera` and `tessera-gui` binaries, the CLI, the controller loop and the platform seam (`src/platform*`). |
 | Support | `tessera-app-build-support`, `tessera-app-test-support`, `tessera-ui-test-support`, `tessera-ui-linux-test-support` | Build and test helpers. |
+
+The crates of Tessera Pro are in `crates/tessera-pro/`. They are under the Elastic License 2.0:
+
+| Folder | Crate | What it does |
+|---|---|---|
+| `features/` | `tessera-pro` | The extension that adds the Pro features to the core. |
+| `licensing/` | `tessera-license` | Reads and checks license keys. |
+| `mcp/` | `tessera-mcp` | The MCP server for AI agents. |
+| `protocol/` | `tessera-protocol` | The messages between Tessera and the layout worker (`PROTOCOL_VERSION`). |
+| `worker/` | `tessera-worker` | The separate program `tessera-layout-worker`, which runs custom layouts. |
+| `official/` | `tessera-official` | The official programs: the core with Tessera Pro. |
+| `preview/` | `tessera-pro-preview` | Previews of the Pro pages for tests. |
 
 ## The `Session` model
 
@@ -192,7 +211,7 @@ The backend integration uses ports and adapters. Read [[Adding a backend|adding-
 
 `tessera-ui` owns the node tree of each surface, the `LayoutSpec` solver, the semantic tokens and the state. The providers map these names to native widgets.
 
-On Linux, the `tessera` binary links no GUI toolkit. It loads `libtessera_ui_plugin_gtk.so`, `libtessera_ui_plugin_qt.so` or `libtessera_ui_plugin_iced.so` when it runs, through the plugin ABI (`ABI_VERSION = 2`, `crates/tessera-ui/src/plugin.rs`). Read [[UI architecture|ui-architecture]].
+On Linux, the `tessera` binary links no GUI toolkit. It loads `libtessera_ui_plugin_gtk.so`, `libtessera_ui_plugin_qt.so` or `libtessera_ui_plugin_iced.so` when it runs, through the plugin ABI (`ABI_VERSION` in `crates/tessera-ui/src/plugin.rs`). Read [[UI architecture|ui-architecture]].
 
 ## Settings and configuration
 

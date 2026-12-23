@@ -59,7 +59,6 @@ The file defines a global function `layout()`. The function returns an object wi
 | `extends` | No | The key of a built-in layout. Tessera gives its frames to `getFrameAssignments`. |
 | `updateWithChange` | No | A function that gets each change and returns the new state. |
 | `commands` | No | An object with command handlers. See [State and commands](#state-and-commands). |
-| `recommendMainPaneRatio` | No | Tessera does not call this function for custom layouts. Do not use it. |
 
 The worker runs the file as a classic script, not as an ES module. It calls `layout()` one time for each loaded context. If `layout` is not global, or if it does not return an object, the layout fails. Without `getFrameAssignments`, the layout places no window.
 
@@ -89,7 +88,7 @@ The worker refuses unknown ids, frames with missing or wrong values, sizes of ze
 
 ## State and commands
 
-`updateWithChange(change, state)` returns the new state. The kind of change is in `change.change`. `change.type` has the same value. The kinds are `add`, `remove`, `focus_changed`, `window_swap`, `application_activate`, `application_deactivate`, `space_change`, `layout_change`, `tab_change`, `unknown` and `none`. A change about a window has `windowID`. A swap also has `otherWindowID`.
+`updateWithChange(change, state)` returns the new state. The kind of change is in `change.change`. `change.type` has the same value. The kinds are `add`, `remove`, `focus_changed`, `space_change` and `layout_change`. The kinds `add`, `remove` and `focus_changed` have `windowID`.
 
 ```js
 updateWithChange: function (change, state) {
@@ -110,7 +109,44 @@ Tessera keeps the state that your functions return, also when the worker starts 
 
 This layout puts one window on the full screen. With more windows, the first window takes the left column. The other windows stack in the right column, with a gap of one pixel.
 
-{ex}
+```js
+function layout() {
+    var GAP = 1;
+
+    return {
+        name: "Two columns",
+        getFrameAssignments: function (windows, screen) {
+            var frames = {};
+            if (windows.length === 0) {
+                return frames;
+            }
+            if (windows.length === 1) {
+                frames[windows[0].id] = { x: screen.x, y: screen.y, width: screen.width, height: screen.height };
+                return frames;
+            }
+
+            var left = Math.floor((screen.width - GAP) / 2);
+            var right = screen.width - GAP - left;
+            frames[windows[0].id] = { x: screen.x, y: screen.y, width: left, height: screen.height };
+
+            var others = windows.slice(1);
+            var slot = Math.floor(screen.height / others.length);
+            others.forEach(function (window, i) {
+                var last = i === others.length - 1;
+                frames[window.id] = {
+                    x: screen.x + left + GAP,
+                    y: screen.y + i * slot,
+                    width: right,
+                    height: last ? screen.height - i * slot : slot,
+                    isMain: false
+                };
+            });
+            return frames;
+        }
+    };
+}
+```
+
 ## Limits and sandbox
 
 | Limit | Value |

@@ -22,7 +22,7 @@ Click the icon to open the menu. The menu shows these items, in this order:
 6. **Restore session**: a submenu with your saved [[window sessions|window-sessions]]. Tessera shows this submenu only when the system supports window sessions.
 7. **Preferences…**: opens [[Preferences|preferences]].
 8. **Help**: a submenu with these items:
-   - **About & Diagnostics**: opens the About & Diagnostics page in Preferences.
+   - **About & Diagnostics**: opens the **About and diagnostics** page in Preferences.
    - **Copy report**: copies the diagnostic report to the clipboard.
    - **Restore layouts from config…**: asks "Restore layouts?". Then it replaces the layouts in use with the layouts in `tessera.yml`.
    - **Restart Tessera**: starts Tessera again.
@@ -35,13 +35,13 @@ The tooltip of the icon shows the same state, for example "Tessera: Organization
 Tessera cannot move windows without the Accessibility permission. When the permission is missing:
 
 - The state line shows "Organizing paused: Accessibility permission missing".
-- The **Arrange windows** item changes to **Open Accessibility permission…**. Click it to open the permission settings.
+- The **Arrange windows** item opens the permission settings when you click it.
 
 See [[macOS|profile-macos]].
 
 ### Hide the icon
 
-To hide the icon, turn off **Show icon in the tray** on the **Application** page of [[Preferences|preferences]]. On macOS, the label is **Show icon in the menu bar**. The configuration key is `hide-menu-bar-icon: true`.
+To hide the icon, turn off **Show icon in system tray** on the **Application** page of [[Preferences|preferences]]. On macOS, the label is **Show icon in menu bar**. The configuration key is `hide-menu-bar-icon: true`.
 
 Without the icon, use [[shortcuts|shortcuts]], or run `tessera --preferences` to open Preferences.
 
@@ -79,9 +79,9 @@ Open the **Application** page of [[Preferences|preferences]]. Go to the **Notice
 | Setting | Default | What it does | Key |
 |---|---|---|---|
 | **Show notices in** | System notifications | Selects system notifications or the HUD. | `notification-style` (`system` or `hud`) |
-| **Time on screen** | 1200 ms | Sets how long the HUD stays on screen. The range is 600 to 5000 ms. | `hud-duration-ms` |
-| **On layout change** | On | Shows the name of the new layout. | `enables-layout-hud` |
-| **On workspace change** | On | Shows the name of the workspace when you change workspaces. | `enables-layout-hud-on-space-change` |
+| **Display duration** | 1200 ms | Sets how long the HUD stays on screen. The range is 600 to 5000 ms. | `hud-duration-ms` |
+| **When switching layouts** | On | Shows the name of the new layout. | `enables-layout-hud` |
+| **When switching workspaces** | On | Shows the name of the workspace when you change workspaces. | `enables-layout-hud-on-space-change` |
 | **Include window count** | Off | Adds the number of organized windows. | `enables-window-count-hud` |
 | **Test notice** | | Shows a sample notice now, in the place you selected. | |
 

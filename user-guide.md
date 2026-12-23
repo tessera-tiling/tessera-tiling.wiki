@@ -71,6 +71,6 @@ The tray icon gives the state, the layout menu and the **Help** submenu. See [[T
 ## Problems
 
 1. Read the [[FAQ|faq]].
-2. Run `tessera --debug-info`, or click **Copy report** on the **About & Diagnostics** page.
+2. Run `tessera --debug-info`, or click **Copy report** on the **About and diagnostics** page.
 3. Read the page for your system. See [[Platform support|Support]].
 4. Report the problem as described on [[Platform support|Support]].

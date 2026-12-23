@@ -76,7 +76,7 @@ When the profile changes, the notice shows "Profile: *name*", or "Profile: defau
 
 ## Select a profile
 
-The **Profiles** page of [[Preferences|preferences]] has the heading **Context profiles**. It shows:
+The **Context profiles** page of [[Preferences|preferences]] shows:
 
 - The active profile and the reason.
 - The switch **Choose the profile automatically**.

@@ -1,7 +1,7 @@
 [
   {
     "file": "gnome-wayland/light/tray-menu.png",
-    "source": "scripts/vm.sh run gnome --src tessera-tiling-src/.worktrees/wiki-shots-gnome --build gtk \"cargo build -p tessera-ui-platform-freedesktop --example tray_preview --locked\" (staged /tmp/wikibin/tray_preview); with-lock /tmp/tessera-vm-gnome.lock: ~/bin/gnome-theme.sh apply light; systemd-run --user --unit=wiki-tray env TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_LAYOUT=column TESSERA_PREVIEW_DONE=/tmp/wiki-tray-done /tmp/wikibin/tray_preview; VBox scancodes per scripts/capture/gnome-tray-menu.sh (Super, Esc, Ctrl+Alt+Tab, Right x2, Enter); scripts/vm.sh shot gnome; crop 1775,0,2048,355; ~/bin/gnome-theme.sh restore [fixture patch /private/tmp/claude-501/s/335346073570/scratchpad/gn/fixture-en.diff applied in detached worktree tessera-tiling-src/.worktrees/wiki-shots-gnome at 334dc83a (English sample data only)]",
+    "source": "scripts/vm.sh run gnome --src tessera-tiling/.worktrees/wiki-shots-gnome --build gtk \"cargo build -p tessera-ui-platform-freedesktop --example tray_preview --locked\" (staged /tmp/wikibin/tray_preview); with-lock /tmp/tessera-vm-gnome.lock: ~/bin/gnome-theme.sh apply light; systemd-run --user --unit=wiki-tray env TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_LAYOUT=column TESSERA_PREVIEW_DONE=/tmp/wiki-tray-done /tmp/wikibin/tray_preview; VBox scancodes per scripts/capture/gnome-tray-menu.sh (Super, Esc, Ctrl+Alt+Tab, Right x2, Enter); scripts/vm.sh shot gnome; crop 1775,0,2048,355; ~/bin/gnome-theme.sh restore [fixture patch /private/tmp/claude-501/s/335346073570/scratchpad/gn/fixture-en.diff applied in detached worktree tessera-tiling/.worktrees/wiki-shots-gnome at 334dc83a (English sample data only)]",
     "commit": "334dc83a0165e5c3d8c9d04d0649698a97a7cb52",
     "provider": "adwaita (libadwaita 1.10.0)",
     "profile": "gnome-wayland",
@@ -13,7 +13,7 @@
   },
   {
     "file": "gnome-wayland/light/on-screen-notice.png",
-    "source": "scripts/vm.sh run gnome --src tessera-tiling-src/.worktrees/wiki-shots --build gtk \"cargo nextest list --locked -p tessera-ui-gtk-toolkit --test hud\" (hud test binary staged /tmp/wikibin/hud-capture); with-lock /tmp/tessera-vm-gnome.lock: ~/bin/gnome-theme.sh apply light; systemd-run --user --unit=wiki-hud env TESSERA_TEST_ENV=gnome-wayland:1 TESSERA_HUD_SCHEME=light TESSERA_HUD_HOLD_SECS=20 TESSERA_LANG=en GDK_BACKEND=wayland GSK_RENDERER=cairo /tmp/wikibin/hud-capture hud_card_gnome:: --ignored (test the_card_draws_what_the_core_declares_in_both_schemes); scripts/vm.sh shot gnome; crop 920,538,1176,647; ~/bin/gnome-theme.sh restore",
+    "source": "scripts/vm.sh run gnome --src tessera-tiling/.worktrees/wiki-shots --build gtk \"cargo nextest list --locked -p tessera-ui-gtk-toolkit --test hud\" (hud test binary staged /tmp/wikibin/hud-capture); with-lock /tmp/tessera-vm-gnome.lock: ~/bin/gnome-theme.sh apply light; systemd-run --user --unit=wiki-hud env TESSERA_TEST_ENV=gnome-wayland:1 TESSERA_HUD_SCHEME=light TESSERA_HUD_HOLD_SECS=20 TESSERA_LANG=en GDK_BACKEND=wayland GSK_RENDERER=cairo /tmp/wikibin/hud-capture hud_card_gnome:: --ignored (test the_card_draws_what_the_core_declares_in_both_schemes); scripts/vm.sh shot gnome; crop 920,538,1176,647; ~/bin/gnome-theme.sh restore",
     "commit": "334dc83a0165e5c3d8c9d04d0649698a97a7cb52",
     "provider": "adwaita (libadwaita 1.10.0)",
     "profile": "gnome-wayland",
@@ -25,7 +25,7 @@
   },
   {
     "file": "kde-plasma-wayland/light/tray-menu.png",
-    "source": "Built in the VM: cargo build --locked -p tessera-ui-platform-freedesktop --example tray_preview (private detached worktree tessera-tiling-src/.worktrees/wiki-shots-kde at 334dc83a01; only the example's hard-coded pt-BR sample strings (window titles/app names/area names) replaced with English, no product code changed). Plasma colour scheme BreezeLight (plasma-apply-colorscheme); TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_DONE=... tray_preview (real SNI item + DBusMenu on the session bus); right-click on the Tessera icon in the Plasma system tray with ydotool (mousemove -x -4000 -y -4000; mousemove -x 1552 -y 1053; click 0xC1); scripts/vm.sh shot kde; magick -crop 400x290+1520+790 -strip",
+    "source": "Built in the VM: cargo build --locked -p tessera-ui-platform-freedesktop --example tray_preview (private detached worktree tessera-tiling/.worktrees/wiki-shots-kde at 334dc83a01; only the example's hard-coded pt-BR sample strings (window titles/app names/area names) replaced with English, no product code changed). Plasma colour scheme BreezeLight (plasma-apply-colorscheme); TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_DONE=... tray_preview (real SNI item + DBusMenu on the session bus); right-click on the Tessera icon in the Plasma system tray with ydotool (mousemove -x -4000 -y -4000; mousemove -x 1552 -y 1053; click 0xC1); scripts/vm.sh shot kde; magick -crop 400x290+1520+790 -strip",
     "commit": "334dc83a0165e5c3d8c9d04d0649698a97a7cb52",
     "provider": "freedesktop SNI/DBusMenu (tessera-ui-platform-freedesktop), rendered by plasmashell",
     "profile": "kde-plasma-wayland",
@@ -37,7 +37,7 @@
   },
   {
     "file": "macos/light/tray-menu.png",
-    "source": "TESSERA_REPO=<worktree> TESSERA_LANG=en LANG=en_US.UTF-8 scripts/capture/macos-ui-peer.sh S8 both wide <dir> (status_menu_preview, TESSERA_PREVIEW_REAL=1: real NSStatusItem clicked); magick status-menu-light.png -crop 351x219+0+28 (menu bar strip removed); private worktree tessera-tiling-src/.worktrees/wiki-shots-macos at 334dc83a01 with the example fixture strings translated to English (sample window titles/app names in preferences_preview/imp.rs, output name in status_menu_preview/imp.rs; example-only, no product code)",
+    "source": "TESSERA_REPO=<worktree> TESSERA_LANG=en LANG=en_US.UTF-8 scripts/capture/macos-ui-peer.sh S8 both wide <dir> (status_menu_preview, TESSERA_PREVIEW_REAL=1: real NSStatusItem clicked); magick status-menu-light.png -crop 351x219+0+28 (menu bar strip removed); private worktree tessera-tiling/.worktrees/wiki-shots-macos at 334dc83a01 with the example fixture strings translated to English (sample window titles/app names in preferences_preview/imp.rs, output name in status_menu_preview/imp.rs; example-only, no product code)",
     "commit": "334dc83a0165e5c3d8c9d04d0649698a97a7cb52",
     "provider": "AppKit NSStatusItem/NSMenu (tessera-ui-platform-macos NativeStatusBarBackend)",
     "profile": "macos",
@@ -61,7 +61,7 @@
   },
   {
     "file": "xfce-x11/light/tray-menu.png",
-    "source": "scripts/vm.sh run xfce --src tessera-tiling-src/.worktrees/wiki-shots --build gtk 'cargo build --locked -p tessera-app --bin tessera && cargo build --locked -p tessera-ui-plugin-gtk && tar -cf $CARGO_TARGET_DIR/wikishot-app.tar -C $CARGO_TARGET_DIR/debug tessera libtessera_ui_plugin_gtk.so' --bin wikishot-app.tar:wikishot-app.tar 'TRAY_X=1857 TRAY_Y=12 bash ~/bin/wikishot-app.sh' (real tessera app + GTK UI plugin via TESSERA_UI_PLUGIN_DIR, TESSERA_LANG=en, Xfce workspaces temporarily named Work/Development/Personal; tessera --autostart with two xfce4-terminal windows; xdotool mousemove 1857 12 click 1; sleep 1.5; import -window root; magick -crop 348x262+1532+0)",
+    "source": "scripts/vm.sh run xfce --src tessera-tiling/.worktrees/wiki-shots --build gtk 'cargo build --locked -p tessera-app --bin tessera && cargo build --locked -p tessera-ui-plugin-gtk && tar -cf $CARGO_TARGET_DIR/wikishot-app.tar -C $CARGO_TARGET_DIR/debug tessera libtessera_ui_plugin_gtk.so' --bin wikishot-app.tar:wikishot-app.tar 'TRAY_X=1857 TRAY_Y=12 bash ~/bin/wikishot-app.sh' (real tessera app + GTK UI plugin via TESSERA_UI_PLUGIN_DIR, TESSERA_LANG=en, Xfce workspaces temporarily named Work/Development/Personal; tessera --autostart with two xfce4-terminal windows; xdotool mousemove 1857 12 click 1; sleep 1.5; import -window root; magick -crop 348x262+1532+0)",
     "commit": "334dc83a0165e5c3d8c9d04d0649698a97a7cb52",
     "provider": "Xfce panel systray (StatusNotifierItem/dbusmenu menu) with GTK provider plugin, theme Greybird",
     "profile": "xfce-x11",
@@ -73,7 +73,7 @@
   },
   {
     "file": "gnome-wayland/light/preferences-layouts.png",
-    "source": "scripts/vm.sh run gnome --src tessera-tiling-src/.worktrees/wiki-shots --build gtk \"cargo build -p tessera-ui-adwaita --example preferences_preview --locked\" --bin debug/examples/preferences_preview:preferences_preview <in-VM loop>: TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_OUT=... TESSERA_PREVIEW_PAGE=layouts TESSERA_PREVIEW_APPEARANCE=light TESSERA_PREVIEW_SIZE=1120x780 ~/bin/gnome-theme.sh run light -- dbus-run-session -- $TESSERA_STAGED_BIN; PIL optimize",
+    "source": "scripts/vm.sh run gnome --src tessera-tiling/.worktrees/wiki-shots --build gtk \"cargo build -p tessera-ui-adwaita --example preferences_preview --locked\" --bin debug/examples/preferences_preview:preferences_preview <in-VM loop>: TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_OUT=... TESSERA_PREVIEW_PAGE=layouts TESSERA_PREVIEW_APPEARANCE=light TESSERA_PREVIEW_SIZE=1120x780 ~/bin/gnome-theme.sh run light -- dbus-run-session -- $TESSERA_STAGED_BIN; PIL optimize",
     "commit": "334dc83a0165e5c3d8c9d04d0649698a97a7cb52",
     "provider": "adwaita (libadwaita 1.10.0)",
     "profile": "gnome-wayland",
@@ -85,7 +85,7 @@
   },
   {
     "file": "gnome-wayland/light/preferences-rules.png",
-    "source": "scripts/vm.sh run gnome --src tessera-tiling-src/.worktrees/wiki-shots-gnome --build gtk \"cargo build -p tessera-ui-adwaita --example preferences_preview --locked\" --bin debug/examples/preferences_preview:preferences_preview <in-VM loop>: TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_OUT=... TESSERA_PREVIEW_PAGE=rules TESSERA_PREVIEW_APPEARANCE=light TESSERA_PREVIEW_SIZE=1120x780 ~/bin/gnome-theme.sh run light -- dbus-run-session -- $TESSERA_STAGED_BIN; PIL optimize [fixture patch /private/tmp/claude-501/s/335346073570/scratchpad/gn/fixture-en.diff applied in detached worktree tessera-tiling-src/.worktrees/wiki-shots-gnome at 334dc83a (English sample data only)]",
+    "source": "scripts/vm.sh run gnome --src tessera-tiling/.worktrees/wiki-shots-gnome --build gtk \"cargo build -p tessera-ui-adwaita --example preferences_preview --locked\" --bin debug/examples/preferences_preview:preferences_preview <in-VM loop>: TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_OUT=... TESSERA_PREVIEW_PAGE=rules TESSERA_PREVIEW_APPEARANCE=light TESSERA_PREVIEW_SIZE=1120x780 ~/bin/gnome-theme.sh run light -- dbus-run-session -- $TESSERA_STAGED_BIN; PIL optimize [fixture patch /private/tmp/claude-501/s/335346073570/scratchpad/gn/fixture-en.diff applied in detached worktree tessera-tiling/.worktrees/wiki-shots-gnome at 334dc83a (English sample data only)]",
     "commit": "334dc83a0165e5c3d8c9d04d0649698a97a7cb52",
     "provider": "adwaita (libadwaita 1.10.0)",
     "profile": "gnome-wayland",
@@ -97,7 +97,7 @@
   },
   {
     "file": "xfce-x11/light/preferences-shortcuts.png",
-    "source": "scripts/vm.sh run xfce --src tessera-tiling-src/.worktrees/wiki-shots-xfce --build gtk 'cargo build --locked -p tessera-ui-gtk-toolkit --example preferences_preview' --bin debug/examples/preferences_preview:preferences_preview 'bash ~/bin/wikishot-prefs.sh' (wikishot-prefs.sh runs scripts/capture/linux-gtk.sh --shot per page with TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_SIZE=1120x780 TESSERA_CAPTURE_GEOMETRY=1120x780, xsettings+xfwm4 Greybird (light) / Greybird-dark with GTK_THEME=Greybird:dark (dark); frame capture kept: import -frame of the xfwm4 window). Source 334dc83 plus a fixture-only patch translating pt-BR sample data in crates/tessera-ui-gtk-toolkit/examples/preferences_preview.rs to English (Caixa de entrada->Inbox, Documentação do projeto->Project documentation, Calculadora->Calculator, etc.); no product code changed.",
+    "source": "scripts/vm.sh run xfce --src tessera-tiling/.worktrees/wiki-shots-xfce --build gtk 'cargo build --locked -p tessera-ui-gtk-toolkit --example preferences_preview' --bin debug/examples/preferences_preview:preferences_preview 'bash ~/bin/wikishot-prefs.sh' (wikishot-prefs.sh runs scripts/capture/linux-gtk.sh --shot per page with TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_SIZE=1120x780 TESSERA_CAPTURE_GEOMETRY=1120x780, xsettings+xfwm4 Greybird (light) / Greybird-dark with GTK_THEME=Greybird:dark (dark); frame capture kept: import -frame of the xfwm4 window). Source 334dc83 plus a fixture-only patch translating pt-BR sample data in crates/tessera-ui-gtk-toolkit/examples/preferences_preview.rs to English (Caixa de entrada->Inbox, Documentação do projeto->Project documentation, Calculadora->Calculator, etc.); no product code changed.",
     "commit": "334dc83a0165e5c3d8c9d04d0649698a97a7cb52",
     "provider": "GTK 4 provider (tessera-ui-gtk-toolkit preferences_preview), theme Greybird",
     "profile": "xfce-x11",
@@ -109,7 +109,7 @@
   },
   {
     "file": "macos/light/preferences-areas-and-windows.png",
-    "source": "scripts/capture/macos-ui-peer.sh --shoot (via scripts/with-lock.sh /tmp/tessera-mac-ax.lock) on bundled+signed crates/tessera-ui-macos/examples/preferences_preview with TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_APPEARANCE=light TESSERA_PREVIEW_SIZE=1120x780 TESSERA_PREVIEW_PAGE=session; screencapture -o -x -l <wid>; sips --matchTo sRGB; private worktree tessera-tiling-src/.worktrees/wiki-shots-macos at 334dc83a01 with the example fixture strings translated to English (sample window titles/app names in preferences_preview/imp.rs, output name in status_menu_preview/imp.rs; example-only, no product code)",
+    "source": "scripts/capture/macos-ui-peer.sh --shoot (via scripts/with-lock.sh /tmp/tessera-mac-ax.lock) on bundled+signed crates/tessera-ui-macos/examples/preferences_preview with TESSERA_LANG=en LANG=en_US.UTF-8 TESSERA_PREVIEW_APPEARANCE=light TESSERA_PREVIEW_SIZE=1120x780 TESSERA_PREVIEW_PAGE=session; screencapture -o -x -l <wid>; sips --matchTo sRGB; private worktree tessera-tiling/.worktrees/wiki-shots-macos at 334dc83a01 with the example fixture strings translated to English (sample window titles/app names in preferences_preview/imp.rs, output name in status_menu_preview/imp.rs; example-only, no product code)",
     "commit": "334dc83a0165e5c3d8c9d04d0649698a97a7cb52",
     "provider": "AppKit (tessera-ui-macos native views)",
     "profile": "macos",

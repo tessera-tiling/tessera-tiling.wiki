@@ -4,7 +4,7 @@
 
 Tessera arranges the windows of the window manager or operating system that you use. It does not replace that window manager. Find your system below and install Tessera. Then read the page for your system.
 
-Each release package has the free core and the [[Tessera Pro|tessera-pro]] features. The Pro features stay locked until you activate a license key. You do not need a different package for Pro.
+Each release package has the free core and the [[Tessera Pro|tessera-pro]] features. The Pro features stay locked until you activate a license key. You do not need a different package for Pro. The Flatpak is the exception: it cannot activate Pro.
 
 | System | Profile page |
 |---|---|
@@ -18,7 +18,7 @@ XFCE on X11, GNOME and KDE Plasma on Wayland, macOS and Windows 11 are verified.
 
 ## Where the downloads come from
 
-Download Tessera from [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). That page lists all install methods and all files of the current release, with `SHA256SUMS` and its signature. The same files are on each GitHub release of `tessera-tiling/tessera-tiling`. Tessera is in alpha. The current version is 0.1.0-alpha.3.
+Download Tessera from [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). That page lists all install methods and all files of the current release, with `SHA256SUMS` and its signature. The same files are on each GitHub release of `tessera-tiling/tessera-tiling`. Tessera is in beta. The current version is 1.0.0-beta.1.
 
 | Channel | Status |
 |---|---|
@@ -102,6 +102,7 @@ The Flatpak runs in a sandbox. It has only the GTK plugin. In the Flatpak:
 - The KWin and GNOME Shell integrations are unavailable.
 - **Start at login** is not available. Preferences tells you why.
 - The sandbox blocks access to files, devices and the network.
+- You cannot activate Tessera Pro, because activation needs the network. For Pro, use a native package, the AppImage or the tarball.
 - X11 is the only window connection. On Wayland, Tessera can arrange only XWayland windows.
 - `xfconf-query` is not in the Flatpak. Tessera cannot find shortcut conflicts with XFCE.
 
@@ -180,7 +181,17 @@ TESSERA_UI_PLUGIN_DIR="$PWD/target/debug" target/debug/tessera
 
 The GTK interface is a plugin file, `libtessera_ui_plugin_gtk.so`. The `tessera` program has no interface of its own. If you build only `tessera`, it reports that no interface is available. Tessera looks for the plugin in `TESSERA_UI_PLUGIN_DIR`. Without this variable, it looks in `/usr/lib/tessera`. Tessera refuses a plugin folder that other users or the group can write.
 
-This build has no layout worker. The layout worker runs [[custom JavaScript layouts|custom-layouts]], a [[Tessera Pro|tessera-pro]] feature. The release packages have it. See [[Development|development]].
+This command builds the free core. The build has no [[Tessera Pro|tessera-pro]] features, even with a license key. The release packages have them.
+
+The source of the Pro features is in the folder `crates/tessera-pro/` of the branch `alpha`. The source of version 1.0.0-beta.1 does not have this folder. To build Tessera with the Pro features:
+
+```sh
+git switch alpha
+cargo build -p tessera-official -p tessera-worker -p tessera-ui-plugin-gtk
+TESSERA_UI_PLUGIN_DIR="$PWD/target/debug" target/debug/tessera-official
+```
+
+`tessera-worker` builds the layout worker, which runs [[custom JavaScript layouts|custom-layouts]]. The Pro features still need a license key. This source is under the Elastic License 2.0. Build the combined program for your own use only, and do not pass it on. Read the [README of Tessera Pro](https://github.com/tessera-tiling/tessera-tiling/blob/alpha/crates/tessera-pro/README.md) and [[Development|development]].
 
 ## Before the first start
 

@@ -104,14 +104,14 @@ To write a rule, use the `CLASS` or `INSTANCE` value of the same row. Read [[Rul
 
 **Cause:** Tessera moved a window, but the window did not go to that position. Another program, for example another tiling tool, also moves the window.
 
-**Check:** Open **About & Diagnostics** in Preferences. It shows the window, the position that Tessera asked for and the position that it found. Run `pgrep -a tessera` to make sure that only one Tessera runs.
+**Check:** Open **About and diagnostics** in Preferences. It shows the window, the position that Tessera asked for and the position that it found. Run `pgrep -a tessera` to make sure that only one Tessera runs.
 
 **Fix:** Stop the other tool, or make the application float. Use only one method to start Tessera at login.
 
 ### The layout is wrong after a monitor change
 
 - Use the `reevaluate-windows` shortcut (default `mod1+Z`).
-- Each workspace keeps its own layout when **Remember a layout for each workspace** is on. This is the default (`per-workspace-layouts: true`).
+- Each workspace keeps its own layout when **Remember layout per workspace** is on. This is the default (`per-workspace-layouts: true`).
 
 ### Focus does not work as you expect
 
@@ -120,9 +120,9 @@ To write a rule, use the `CLASS` or `INSTANCE` value of the same row. Read [[Rul
 
 ### Title bars are missing after Tessera was stopped by force
 
-**Cause:** **Title bars and borders** is set to **Hide on organized windows** (`window-decorations: hide-tiled`). When Tessera stops correctly, it gives the title bars back. After a crash or `SIGKILL`, it cannot. Tessera keeps the original value on each window in the X11 property `_TESSERA_SAVED_MOTIF_WM_HINTS`.
+**Cause:** **Titlebars and borders** is set to **Hide on organized windows** (`window-decorations: hide-tiled`). When Tessera stops correctly, it gives the title bars back. After a crash or `SIGKILL`, it cannot. Tessera keeps the original value on each window in the X11 property `_TESSERA_SAVED_MOTIF_WM_HINTS`.
 
-**Fix:** Start Tessera again. To give the title bars back to all windows, set **Title bars and borders** to **Keep on every window** (`window-decorations: keep`).
+**Fix:** Start Tessera again. To give the title bars back to all windows, set **Titlebars and borders** to **Keep on every window** (`window-decorations: keep`).
 
 ### Tessera does not start
 
@@ -160,7 +160,7 @@ Open an issue at <https://github.com/tessera-tiling/tessera-tiling/issues>. Give
 
 1. What you did, what you expected and what occurred.
 2. The distribution, `xfce4-session --version`, `xfwm4 --version`, `tessera --version` and the installation method.
-3. The output of `tessera --debug-info` and `tessera debug windows --include-unmanaged --redact-window-titles`. You can also use **Copy report** on the **About & Diagnostics** page.
+3. The output of `tessera --debug-info` and `tessera debug windows --include-unmanaged --redact-window-titles`. You can also use **Copy report** on the **About and diagnostics** page.
 4. The related part of `tessera.yml`, without private data.
 5. The log lines near the problem, from `tessera --autostart --log`.
 6. Whether the problem occurs again, and the keys or windows that cause it.

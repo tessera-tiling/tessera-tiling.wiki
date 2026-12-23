@@ -34,7 +34,7 @@ On GNOME and KDE Plasma you install the integration yourself. Tessera never inst
 
 ## What Tessera can do on your system
 
-Run `tessera --debug-info`. The report shows the backend and the operations that it cannot do. The **About & Diagnostics** page of [[Preferences|preferences]] shows the same report. See [[CLI and diagnostics|cli-and-diagnostics]].
+Run `tessera --debug-info`. The report shows the backend and the operations that it cannot do. The **About and diagnostics** page of [[Preferences|preferences]] shows the same report. See [[CLI and diagnostics|cli-and-diagnostics]].
 
 Tessera counts a change as done only when the window manager shows the change.
 
@@ -47,7 +47,7 @@ Give this data in your report:
 1. What you did, what you expected and what occurred.
 2. The Tessera version (`tessera --version`), the system and its version, the session type and the window manager.
 3. How you installed Tessera. See [[Installation and channels|install]].
-4. The output of `tessera --debug-info`. You can also click **Copy report** on the **About & Diagnostics** page.
+4. The output of `tessera --debug-info`. You can also click **Copy report** on the **About and diagnostics** page.
 5. For a problem with one window, the output of `tessera debug windows --include-unmanaged --redact-window-titles`.
 
 On macOS, if the terminal does not find `tessera`, run `/Applications/Tessera.app/Contents/MacOS/tessera --debug-info`.
