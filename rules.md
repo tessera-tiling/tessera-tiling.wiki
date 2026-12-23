@@ -55,7 +55,7 @@ In `tessera.yml`, the exceptions are the `floating` list. The key `floating-is-b
 
 ## Small windows
 
-When **Float small windows** is on, a window floats if its width and its height are both smaller than the limit. Set the limit in **Width and height smaller than**. The default limit is 500. The keys are `float-small-windows` and `small-window-size`.
+When **Float small windows** is on, a window floats if its width and its height are both smaller than the limit. Set the limit in **Width and height smaller than**. The default limit is 500. The value 0 also means 500. The keys are `float-small-windows` and `small-window-size`.
 
 ## Workspace rules
 
@@ -72,7 +72,7 @@ Tessera saves the new order immediately. If an earlier rule already matches the 
 ## Test, turn off and undo
 
 - **Test with an open window** shows the result for an open window. The result is **Stays floating** or **Joins the layout**. It also shows **Opens on** a workspace, or **Opens on the workspace you are on**. The test shows the rule that decides. It changes nothing.
-- Each rule has a switch. A rule that is off stays saved as `enabled: false`. Tessera ignores it for new windows.
+- Each rule has a switch. A rule that is off stays saved as `enabled: false`. Tessera ignores it for new windows. A window that a workspace rule moved stays on its workspace.
 - After you remove a rule, click **Undo**. Tessera puts the rule back with all its fields, in the same position.
 
 ## Rules in tessera.yml

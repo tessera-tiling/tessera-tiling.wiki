@@ -67,6 +67,8 @@ Control tools, for the level **Change**:
 
 `apply_batch` runs a maximum of 8 control commands in sequence.
 
+If Tessera does not see the result of a change, the answer to the agent says so. The agent must then read the state again before it repeats the change.
+
 On macOS and Windows, an agent cannot move a window to another Space or virtual desktop. The answer to the agent says that the system does not allow it.
 
 The server also has 3 resources and 3 skills:

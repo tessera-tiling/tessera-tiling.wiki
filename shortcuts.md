@@ -123,7 +123,7 @@ Open **Preferences** > **Shortcuts**.
 - Use the filter buttons to show fewer rows. **Main** shows the most used actions. The group buttons (**Layouts**, **Windows**, **Monitors**, **Workspaces**, **Session**) show one group. **All** shows each row. **Conflicts** shows only the shortcuts that have a problem.
 - Type in **Search shortcut** to find an action by its name or by its keys. The search ignores the filter.
 - To change a shortcut, click **Change** on its row. Then press the new combination. Press Esc to cancel.
-- To remove a shortcut, choose **Disable**. Tessera writes `false` for the action in `tessera.yml`.
+- To remove a shortcut, choose **Disable**. Tessera writes `false` for the action in `tessera.yml`. You can still run the action with `tessera do <action>`.
 - To go back to the built-in shortcut, choose **Restore default**.
 - To change a base, open **Base combinations**. Select the modifier keys for each base. Each base shows how many shortcuts use it.
 

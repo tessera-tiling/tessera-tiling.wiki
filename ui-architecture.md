@@ -121,6 +121,8 @@ The plugin ABI is in `crates/tessera-ui/src/plugin.rs` and `src/plugin/`:
 
 The shared conformance suite is in `tessera-ui-test-support` (`src/conformance/`). It checks that each provider shows all `ControlKind` values, section rows and navigation states in the same way. It also checks probes (`assert_probe_follows`) and the tolerance limit (`assert_tolerance_ratchet` against `PEER_TOLERANCE_CEILING`).
 
+Each provider also has the test target `provider_core_values`. It fails when a provider repeats a value that the core decides.
+
 Focused tests:
 
 ```sh
