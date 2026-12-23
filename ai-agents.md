@@ -134,7 +134,7 @@ On Windows, use the full path of `tessera.exe`. The page copies this path for yo
 - A maximum of 4 agents can connect at the same time.
 - Tessera disconnects an agent that is idle for 10 minutes, but not an agent that waits for changes. The agent connects again at its next request.
 - Tessera limits the rate of reads and of changes for each agent.
-- The server uses MCP protocol version `2025-06-18`.
+- The server supports the MCP protocol versions `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` and `2026-07-28`. An agent that starts with `initialize` gets `2025-11-25` or older.
 - When the number of agents changes, the notice shows "AI agents connected: *count*".
 - A change to `mcp-enabled`, `mcp-mode` or `mcp-allowed-tools` applies immediately to connected agents.
 
