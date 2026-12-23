@@ -6,6 +6,8 @@ Tessera keeps its settings in one YAML file, `tessera.yml`. [[Preferences|prefer
 
 The file and most keys are free core features. The keys for [[Tessera Pro|tessera-pro]] features say so. Without a license, Tessera keeps these keys in the file.
 
+For each setting with its values, its default and its description, see [[Settings reference|settings-reference]].
+
 ## The file
 
 | System | Path |

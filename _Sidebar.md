@@ -33,9 +33,9 @@
 
 - [[Configuration reference|configuration]]
 - [[CLI and diagnostics|cli-and-diagnostics]]
-- [[Shortcuts reference|shortcuts-reference]].
-- [[Settings reference|settings-reference]].
-- [[Commands reference|commands-reference]].
+- [[Shortcuts reference|shortcuts-reference]]
+- [[Settings reference|settings-reference]]
+- [[Commands reference|commands-reference]]
 - [[Upgrading|upgrading]]
 - [[Troubleshooting XFCE|troubleshooting-xfce]]
 - [[FAQ|faq]]

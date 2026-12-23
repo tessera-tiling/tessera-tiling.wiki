@@ -18,6 +18,8 @@ Most commands are core commands. They are free. These commands or actions need [
 
 When Pro is not active, Tessera refuses these commands with "This feature requires Tessera Pro. Activate a license key to use it." A build without Tessera Pro refuses them with "this build of Tessera does not include this command".
 
+For each command with its options and its description, see [[Commands reference|commands-reference]].
+
 ## Start Tessera
 
 ```sh

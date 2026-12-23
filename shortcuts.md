@@ -2,7 +2,7 @@
 
 [[Home]] · [[Preferences|preferences]] · [[Configuration reference|configuration]] · [[CLI and diagnostics|cli-and-diagnostics]]
 
-Each Tessera action can have a keyboard shortcut. This page lists the actions and their default keys. It also tells you how to change, disable and troubleshoot a shortcut.
+Each Tessera action can have a keyboard shortcut. This page lists the actions and their default keys. It also tells you how to change, disable and troubleshoot a shortcut. For each action of this version, see [[Shortcuts reference|shortcuts-reference]].
 
 Shortcuts are a free core feature. The actions for custom layouts (`command1` to `command4`) need [[Tessera Pro|tessera-pro]].
 
