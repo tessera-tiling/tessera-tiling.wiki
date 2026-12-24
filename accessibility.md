@@ -78,7 +78,6 @@ The card in the middle of the monitor stays for 1.2 seconds. You can set up to 5
 | KDE Plasma | After you use some buttons, the keyboard focus goes to a different place. |
 | KDE Plasma | With Qt older than 6.11.2, for example on Debian 13, the **Shortcuts** page can show an action without its keys when Tessera is not in English. The shortcuts work. |
 | macOS | In dark mode, the **Undo** button in the notice at the bottom of Preferences is hard to read: white text on light gray. |
-| macOS | In a wide window, **Rename**, **Delete** and **Keep this one** do not show on **Window sessions** and **Sync**. Make the window narrower to use them. |
 | macOS | Preferences does not follow a text size of the system. |
 | macOS | When you close Preferences while the search results are open, the list can keep the keyboard. |
 | Windows | The screen reader does not read some messages by itself, for example "Saved." and the reason why Tessera refuses a value. You can see each message in the window. |
