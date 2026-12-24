@@ -10,7 +10,7 @@ Tessera uses no server and no account for sync. Tessera writes your shared setti
 
 1. Make a folder that your sync client shares between the computers.
 2. Open the **Sync** page of [[Preferences|preferences]].
-3. Next to **Sync folder**, click **Choose folder…** and select the folder.
+3. Next to **Folder**, click **Choose folder…** and select the folder.
 4. Do steps 2 and 3 on each other computer. Select the copy of the folder on that computer.
 
 On the command line, run `tessera sync set-folder <path>`.
@@ -27,7 +27,7 @@ Under **Computers**, the **Sync** page shows each computer with its name, its sy
 
 ## Turn off sync
 
-Click **Turn off sync**, or run `tessera sync disable`. The commands `tessera sync disable` and `tessera sync status` also work without Pro.
+Click **Turn off**, or run `tessera sync disable`. The commands `tessera sync disable` and `tessera sync status` also work without Pro.
 
 ## What Tessera syncs
 
@@ -42,7 +42,7 @@ A shortcut goes to the same place on the other system. Option is Alt. Command is
 
 - Your license key, the logs and the backups.
 - Keys that Tessera does not know, for example keys from a newer version.
-- These local keys: `active-layout`, `debug-layout-info`, `disable-padding-on-builtin-display`, `hide-menu-bar-icon`, `ignore-menu-bar`, `independent-layouts-per-output`, `notify-new-version`, `restore-layouts-on-launch`, `tessera-output-layouts`, `tessera-workspace-layouts`, `tiling-enabled`, `ui-style`, `window-sessions-launch`, `workspace-assignments`, `sync-local-keys`, all keys that start with `screen-padding-` and all keys that start with `mcp-`.
+- These local keys: `active-layout`, `debug-layout-info`, `disable-padding-on-builtin-display`, `hide-menu-bar-icon`, `ignore-menu-bar`, `independent-layouts-per-output`, `notify-new-version`, `restore-layouts-on-launch`, `session-shortcuts`, `tessera-output-layouts`, `tessera-workspace-layouts`, `tiling-enabled`, `ui-style`, `window-sessions-launch`, `workspace-assignments`, `sync-local-keys`, all keys that start with `screen-padding-` and all keys that start with `mcp-`.
 
 ## Keep a setting local
 
@@ -66,11 +66,13 @@ Tessera writes the settings of this computer after you save a change to a shared
 
 A sync client can copy files in any order. Tessera applies the settings of another computer only after all its files are complete. Until then, the page shows "Waiting for the sync client to deliver" and the names of the computers. When all is done, the page shows **Up to date**.
 
+If the folder is not there, for example on a disk that is not connected, the page shows "Tessera cannot find the folder". Your settings still apply. When the folder is back, click **Look again**.
+
 ## Different versions of Tessera
 
 Computers exchange settings only when their versions of Tessera use the same sync format. If the formats are different, the **Sync** page tells you which computer to update. Until then, each computer keeps its settings and nothing is lost.
 
-If you do not use a computer any more, the page gives the start of the name of its folder. Delete this folder in `<folder>/Tessera/machines/`. Do not delete the folder of a computer that is only off.
+For a computer with an older format, the page gives the start of the name of its folder. If you do not use that computer any more, delete this folder in `<folder>/Tessera/machines/`. Do not delete the folder of a computer that is only off.
 
 ## When files are missing or old
 
@@ -103,7 +105,7 @@ tessera sync resolve window-margin-size --take local
 tessera sync resolve window-margin-size --take remote
 ```
 
-`tessera sync status` shows the folder, the last export, the last import, the computers and the conflicts. Add `--json` for JSON output.
+`tessera sync status` shows the folder, the last export, the last import, the computers and the conflicts.
 
 ## Monitors on different computers
 

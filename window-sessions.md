@@ -11,7 +11,7 @@ Without Pro, you can list, show and delete sessions on the command line. To save
 ## Save and restore a session
 
 1. Open the **Window sessions** page of [[Preferences|preferences]].
-2. Click **Save what is open now…** and type a name.
+2. Click **Save what is open now…** and type a name. Use lowercase letters, digits and hyphens, with a maximum of 64 characters.
 3. Clear the windows that you do not want in the session. Then click the save button. It shows the number of windows.
 4. To open a session, click **Open** next to it.
 
@@ -59,8 +59,8 @@ Only one restore can run at a time.
 
 For each managed window, a session keeps:
 
-- The identity of the application. This is the `WM_CLASS` on X11, the `app_id` on Wayland and the bundle ID on macOS.
-- The monitor and the workspace. The session contains the [[name of the monitor|configuration#names-of-monitors]].
+- The identity of the application. This is the `WM_CLASS` on X11, the `app_id` on Wayland, the bundle ID on macOS and the application ID on Windows.
+- The monitor and the workspace. On macOS and Windows, a session does not keep the workspace. The session contains the [[name of the monitor|configuration#names-of-monitors]].
 - The position of the window in the layout. For a floating window, its frame in the work area.
 - If the window was maximized, fullscreen or on all workspaces.
 
@@ -80,12 +80,12 @@ A session file can have a maximum of 256 KiB and 512 windows. Tessera does not r
 
 ## How a restore works
 
-1. Tessera compares the open windows with the session. A window matches when its application identity is the same. Tessera uses each window one time. It does not move windows that are not in the session.
+1. Tessera compares the open windows with the session. A window matches when its application identity is the same. Tessera uses each window one time. It does not place windows that are not in the session, but such a window can change places with one that is.
 2. If an application has no open window, Tessera starts it. To prevent this, clear **Launch missing applications**, or use `--no-launch`.
 3. Tessera moves each window to its monitor, workspace and position.
 4. Tessera waits a maximum of 20 seconds for each application that it starts. The full restore stops after 60 seconds. A window that opens later gets your usual rules.
 
-At the end, the notice shows "Session restored: *name*". The page shows the result of each window under **Last restore**.
+When all windows are in place, the card shows "Everything is in place.". A restore from the command line has no card. The notice then shows "Session restored: *name*". The page shows the result of each window under **Last restore**.
 
 ### Which applications Tessera starts
 
@@ -107,5 +107,8 @@ Tessera starts only applications that are installed. It never runs a command fro
 | **Not found to launch** | Tessera cannot find or start the application. |
 | **Did not appear in time** | The window did not open before the time limit. |
 | **Monitor missing; placed on the main monitor** | The monitor is not connected. |
-| **Workspace not supported on this system** | The system cannot move windows between workspaces. Tessera put the window on the current workspace. |
+| **Workspace not supported on this system or monitor** | The system cannot move windows between workspaces, or the monitor shows the same windows on all workspaces. Tessera put the window on the current workspace. |
 | **Could not be placed** | Tessera could not move the window. |
+| **Not running** | The application has no open window, and Tessera must not start missing applications. |
+| **Not an application window; skipped** | The window is a part of the desktop, for example a panel. |
+| **Canceled before this window.** | You stopped the restore before this window. |
