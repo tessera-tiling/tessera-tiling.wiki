@@ -114,8 +114,8 @@ The Flatpak needs the `org.gnome.Platform//51` runtime from Flathub. If you need
 >
 > 1. Open Tessera one time. macOS refuses it.
 > 2. Open **System Settings > Privacy & Security**. In **Security**, click **Open Anyway** for Tessera. See Apple's guide [Open a Mac app from an unknown developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
-> 3. Allow Tessera in **Privacy & Security > Accessibility**. Without this permission, Tessera cannot move windows. See [Allow accessibility apps to access your Mac](https://support.apple.com/guide/mac-help/allow-accessibility-apps-to-access-your-mac-mh43185/mac).
-> 4. After each update, give the Accessibility permission again. The ad-hoc signature changes with each version, so macOS ignores the old permission. Remove Tessera from the Accessibility list, or run `tccutil reset Accessibility app.tesseratiling.Tessera`. Then add Tessera again.
+> 3. Give Tessera its permission in **Privacy & Security > System & App Protection Override**. On macOS 27.0 to 27.2, the name is **Device Control and Data Access**. Without this permission, Tessera cannot move windows. macOS shows strong warnings. "What Tessera accesses" on [[macOS|profile-macos]] tells you what Tessera does with the permission, and the steps.
+> 4. After each update, give the permission again. The ad-hoc signature changes with each version, so macOS ignores the old permission. Remove Tessera from the list of the permission, then add it again.
 
 Install with Homebrew:
 
@@ -130,7 +130,7 @@ Or download a release file from [pkg.tesseratiling.app](https://pkg.tesseratilin
 | `tessera-<version>-macos-universal.dmg` | Open it. Drag `Tessera.app` to `/Applications`. |
 | `tessera-<version>-macos-universal.zip` | Unzip it. Move `Tessera.app` to `/Applications`. |
 
-Do not run Tessera from the disk image or from Downloads. If you do, Tessera shows "Move Tessera to the Applications folder". In those places, the Accessibility permission and the login item point to a temporary, read-only copy.
+Do not run Tessera from the disk image or from Downloads. If you do, Tessera shows "Move Tessera to the Applications folder". In those places, the permission and the login item point to a temporary, read-only copy.
 
 See [[macOS|profile-macos]] for the files and the uninstall steps.
 
@@ -199,7 +199,7 @@ Some systems need one more step:
 
 - **GNOME (Wayland)**: run `tessera gnome-extension install`. Then turn on the GNOME Shell extension. See [[GNOME (Wayland)|profile-gnome-wayland]].
 - **KDE Plasma (Wayland)**: run `tessera kwin-script install`. Then turn on the KWin script. See [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]].
-- **macOS**: give Tessera the Accessibility permission. See [[macOS|profile-macos]].
+- **macOS**: give Tessera its permission. See [[macOS|profile-macos]].
 - **XFCE (X11)** and **Windows 11**: no step is necessary.
 
 ## The first start
@@ -211,7 +211,7 @@ On a new installation, Tessera opens a welcome window. It shows five shortcuts. 
 
 **Open Tessera when I log in** is selected at first. Clear it if you do not want this. Tessera applies it when you click one of the two buttons.
 
-If a part is missing, for example the GNOME extension or the Accessibility permission on macOS, the window names it. Its main button then helps you to add the part.
+If a part is missing, for example the GNOME extension or the permission on macOS, the window names it. Its main button then helps you to add the part.
 
 To go back to the original positions of the windows, select **Put my windows back** in the tray menu. If you already have a `tessera.yml`, the welcome window does not open.
 

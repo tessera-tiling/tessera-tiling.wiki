@@ -33,7 +33,10 @@ Check the signature of `SHA256SUMS`, then check your file against `SHA256SUMS`. 
 The release has no Apple notarization. Click **Open Anyway** in **System Settings > Privacy & Security**. See [[Installation and channels|install]] and [[macOS|profile-macos]].
 
 **After an update on macOS, Tessera does not move windows.**
-Give the Accessibility permission again after each update. See [[macOS|profile-macos]] and [[Upgrading|upgrading]].
+Give the permission again after each update. See [[macOS|profile-macos]] and [[Upgrading|upgrading]].
+
+**Why does macOS show five warnings for Tessera?**
+They tell you what the permission allows, not what Tessera does. macOS shows the same warnings for each app that asks for this permission. See "What Tessera accesses" on [[macOS|profile-macos]].
 
 **Windows SmartScreen shows a warning.**
 The Windows files have no code signature. Check the download, then click **More info > Run anyway**. See [[Windows|profile-windows]].
