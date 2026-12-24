@@ -80,7 +80,7 @@ On GNOME and KDE Plasma, Tessera needs its integration to move windows. This pag
 | **Focus window under pointer** | `focus-follows-mouse` | Off | The window under the pointer becomes the active window, without a click. Works on KDE Plasma, XFCE and macOS. |
 | **Move pointer to focused window** | `mouse-follows-focus` | Off | When you change windows with the keyboard, the pointer moves to the center of the window. Works on XFCE and macOS. |
 | **Swap positions when dragging a window** | `mouse-swaps-windows` | On | Drop a window onto another window to swap the two windows. |
-| **Resize split when dragging an edge** | `mouse-resizes-windows` | On | The split between two windows follows your drag. Works on XFCE and macOS. |
+| **Resize split when dragging an edge** | `mouse-resizes-windows` | On | The split between two windows follows your drag. |
 
 ### About and diagnostics
 
