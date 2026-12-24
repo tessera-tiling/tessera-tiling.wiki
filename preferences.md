@@ -2,7 +2,7 @@
 
 [[Home]] · [[Shortcuts|shortcuts]] · [[Rules|rules]] · [[Configuration reference|configuration]] · [[Tray and HUD|tray-and-hud]]
 
-Preferences is the settings window of Tessera. Each valid change goes into `tessera.yml` immediately. You do not need a save button.
+Preferences is the settings window of Tessera. Each valid change goes into `tessera.yml` immediately. You do not need a save button. If Tessera cannot save a change, the window shows **Could not save** and the button **Try again**.
 
 Preferences is a free core feature. The pages in the **Pro** group are for [[Tessera Pro|tessera-pro]] features. Without a license, this group has only the **Activate** page. The other Pro pages and their search results appear when you activate a key.
 
@@ -18,12 +18,12 @@ To open Preferences, do one of these steps:
 
 ## The pages
 
-The sidebar puts the pages in groups. Tessera hides a page when the system cannot use its feature.
+The sidebar puts the pages in groups. When you cannot use a control on your system, the control is off and the page tells you why.
 
 | Group | Page | What you set |
 |---|---|---|
 | General | **Application** | Language, theme, accent color, start at login, tray icon and notices. |
-| Organization | **Areas and windows** | The windows on each workspace and monitor. Select windows and click **Move to…**, or click **Create rule…**. The section **Monitors** has the switch **Bring windows back when a monitor returns**. |
+| Organization | **Areas and windows** | The windows on each workspace and monitor. Move windows, or click the rule button of a window to make a rule for its application. The section **Monitors** has the switch **Bring windows back when a monitor returns**. |
 | Organization | **Layouts** | Your layout cycle, the startup layout, new windows, window limits, monitors and custom layouts. See [[Layouts|layouts]]. |
 | Organization | **Rules** | Windows that float, windows that open in the main pane, and workspace rules. See [[Rules|rules]]. |
 | Organization | **Spacing** | Gaps between windows, screen edges, the usable area and title bars. |
@@ -46,8 +46,8 @@ The switch **Organize windows** at the top of the window turns window organizati
 
 | Page | Sections |
 |---|---|
-| Application | Language & appearance · Startup & tray · Notices · Updates |
-| Layouts | Your cycle · On startup · New windows and adjustments · When windows do not fit · Monitors · Custom layouts |
+| Application | Language & appearance · Startup & tray · Updates · Notices |
+| Layouts | Your cycle · Where to use · On startup · Monitors · New windows and adjustments · When windows do not fit · Custom layouts (Pro) |
 | Spacing | Between windows · Screen edges · Usable area · Titlebars |
 | Mouse | Focus & pointer · Dragging |
 
@@ -59,11 +59,19 @@ The switch **Organize windows** at the top of the window turns window organizati
 | **Theme** | **Follow system**, **Light** or **Dark**. Key: `theme` (`auto`, `light`, `dark`). |
 | **Follow the system color** | Uses the accent color of the system. Key: `accent-follow`. |
 | **Accent color** | Sets your own accent color when you do not follow the system color. Key: `accent-color`. |
-| **Preferences style** | Selects the toolkit of the Preferences window: Automatic, GTK, Adwaita, Qt, Iced, AppKit or WinUI. The change takes effect at the next start. Key: `ui-style`. |
+| **Preferences style** | Selects the toolkit of the Preferences window, for example GTK or Adwaita. The control shows only when your system has more than one. The change takes effect at the next start. Key: `ui-style`. |
 | **Start at login** | Starts Tessera when you log in. See [[Start at login|start-at-login]]. |
 | **Show icon in system tray** | Shows or hides the tray icon. On macOS, the label is **Show icon in menu bar**. See [[Tray and HUD|tray-and-hud]]. |
 | **Notices** | Notice settings. See [[Tray and HUD|tray-and-hud]]. |
 | **Tell me about new versions** | Looks for a new version once a day. **Check now** looks one time. See [[Upgrading|upgrading]]. Key: `notify-new-version`. |
+
+### Areas and windows
+
+The page has a card for each workspace. On macOS and Windows, it has a card for each monitor. Select a card to see its windows. **Layout in use** changes the layout of the selected card.
+
+To move windows, select them and choose a workspace or a monitor in **Move to…**. Click **Undo** to move them back.
+
+On GNOME and KDE Plasma, Tessera needs its integration to move windows. This page installs, updates and turns on the integration, and asks you first. See [[GNOME (Wayland)|profile-gnome-wayland]] or [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]] for the steps.
 
 ### Mouse
 
@@ -76,11 +84,11 @@ The switch **Organize windows** at the top of the window turns window organizati
 
 ### About and diagnostics
 
-The page shows these parts, in this order:
+The page shows these parts:
 
 1. The version card. Click **Copy version & environment** to copy the version data.
 2. **Session health**.
-3. The window manager integration.
+3. The window manager integration, on GNOME and KDE Plasma. You can also remove it here.
 4. **This system**: the features that this system supports.
 5. **What this system does not support**.
 6. **Issues**.
@@ -107,7 +115,7 @@ One undo brings all the values back. The restore does not delete a rule, a custo
 
 ## Search
 
-Type in the **Search** field at the top of the sidebar. Press **Ctrl+K** to go to the field. The search also finds related words. For example, "notifications" finds the **Notices** section. Each result shows its section, for example "In Layouts". When no result matches, the list shows "Nothing found.".
+Type in the **Search** field at the top of the sidebar. Press **Ctrl+K** to go to the field. The search also finds related words. For example, "notifications" finds the **Notices** section. Each result shows its section, for example "Layouts". When no result matches, the list shows "Nothing found.".
 
 ## Badges
 
@@ -115,13 +123,11 @@ Some rows show a badge:
 
 - **Saved**: Tessera wrote the value to `tessera.yml`.
 - **This session**: the value applies only until Tessera stops.
-- **Unavailable**: this system does not support the setting.
-
-The footer of the window shows "Valid changes are saved automatically".
+- **Unavailable**: you cannot change the setting now.
 
 ## Narrow windows
 
-When the window is narrower than 680 pixels, Preferences uses a compact layout. A **Section** list replaces the sidebar.
+On a screen that is 680 pixels wide or less, Preferences uses a compact layout. A **Section** list replaces the sidebar.
 
 ## Language
 
@@ -132,4 +138,4 @@ Tessera has 10 interface languages: `en`, `pt-BR`, `es`, `fr`, `de`, `it`, `ru`,
 3. The language of the system.
 4. English.
 
-For all configuration keys, see [[Configuration reference|configuration]].
+For all configuration keys, see [[Settings reference|settings-reference]].

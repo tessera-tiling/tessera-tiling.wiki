@@ -2,7 +2,7 @@
 
 [[Home]] · [[Preferences|preferences]] · [[Shortcuts|shortcuts]] · [[Rules|rules]] · [[Layouts|layouts]]
 
-Tessera keeps its settings in one YAML file, `tessera.yml`. [[Preferences|preferences]] changes most of these settings and saves valid changes automatically. This page lists the keys of the file.
+Tessera keeps its settings in one YAML file, `tessera.yml`. [[Preferences|preferences]] changes most of these settings and saves valid changes automatically. This page explains the most used keys.
 
 The file and most keys are free core features. The keys for [[Tessera Pro|tessera-pro]] features say so. Without a license, Tessera keeps these keys in the file.
 
@@ -22,13 +22,14 @@ On Windows, Tessera uses the first of these folders that applies:
 2. `%HOME%\.config\tessera`, if a `tessera.yml` file is already there.
 3. `%APPDATA%\Tessera`.
 
-If both an old and a new configuration file exist, Tessera does not start. Keep one file and remove the other.
+If a `tessera.yml` file is in folder 2 and in folder 3, Tessera does not start. Keep one file and remove the other.
 
 Rules for the file:
 
 - If the file does not exist, Tessera uses the default values.
 - Tessera keeps keys that it does not know. It does not remove them when it saves the file.
-- If a value is not valid, Tessera reports it and uses the default value. Tessera does not change the value in the file.
+- If a value is not valid, Tessera uses the default value. It reports the value under **Issues** on the page **About and diagnostics**. Tessera does not change the value in the file.
+- If a value has the wrong type, for example text in place of a number, Tessera cannot read the file.
 - [[Custom JavaScript layouts|custom-layouts]] are in the folder `layouts` next to `tessera.yml`.
 
 ## When Tessera cannot read the file
@@ -57,9 +58,9 @@ After you edit the file, do one of these steps:
 | Key | Type | Default | What it does |
 |---|---|---|---|
 | `tiling-enabled` | boolean | `true` | Turns automatic tiling on or off. |
-| `window-max-count` | integer | `0` | The maximum number of tiled windows on a workspace. `0` sets no limit. |
-| `overflow-policy` | choice | `move-to-output` | What Tessera does with a window above the limit: `move-to-output`, `float`, `shrink-neighbors` or `minimize`. See [[Layouts|layouts]]. |
-| `overflow-hud-warning` | boolean | `false` | Shows a notice when the limit applies. |
+| `window-max-count` | integer | `0` | The maximum number of tiled windows on each monitor. Tessera minimizes the other windows. `0` sets no limit. |
+| `overflow-policy` | choice | `move-to-output` | What Tessera does with a window that does not fit: `move-to-output`, `float`, `shrink-neighbors` or `minimize`. See [[Layouts|layouts]]. |
+| `overflow-hud-warning` | boolean | `false` | Shows a notice also for `shrink-neighbors`. The other policies always show a notice. |
 | `window-margins` | boolean | `false` | Puts gaps between tiled windows. |
 | `window-margin-size` | integer | `0` | The size of the gaps, in pixels. |
 | `smart-window-margins` | boolean | `false` | Uses the gaps only when more than one tiled window shows. |
@@ -90,6 +91,7 @@ These keys are on the [[Rules|rules]] page.
 | `layouts` | list | `tall`, `wide`, `maximized`, `column` | The layouts in the cycle, in order. Tessera reads the old key `fullscreen` as `maximized`. |
 | `active-layout` | text | empty | The layout in use. Empty means the first layout in `layouts`. Tessera writes this key. |
 | `restore-layouts-on-launch` | boolean | `true` | Restores the layout of each monitor when Tessera starts. |
+| `independent-layouts-per-output` | boolean | `false` | Keeps a different layout for each monitor. |
 | `per-workspace-layouts` | boolean | `true` | Keeps a different layout for each workspace. |
 | `layout-suggestions` | boolean | `true` | Suggests a layout for each monitor. See [[Layout suggestions|layout-suggestions]]. |
 | `centered-max-width-percent` | integer | `60` | The width of one window in the `centered` layout, in percent of the area (30 to 100). |
@@ -97,15 +99,16 @@ These keys are on the [[Rules|rules]] page.
 | `new-windows-to-main` | boolean | `false` | Puts a new window in the main pane, not in the stack. |
 | `return-windows-with-monitor` | boolean | `true` | Puts windows back in their places when a monitor comes back. See [[User guide|user-guide]]. |
 | `workspace-auto-back-and-forth` | boolean | `false` | When you select the workspace that you are on, Tessera goes back to the previous workspace. |
-| `presets` | list | none | Layout presets. A [[Tessera Pro|tessera-pro]] feature. |
+| `presets` | map | none | Layout presets, by name. A [[Tessera Pro|tessera-pro]] feature. |
 | `profiles` | list | none | Context profiles. A [[Tessera Pro|tessera-pro]] feature. See [[Context profiles|context-profiles]]. |
+| `window-sessions-launch` | boolean | `true` | Starts the applications that do not run when you restore a window session. A [[Tessera Pro|tessera-pro]] feature. See [[Window sessions|window-sessions]]. |
 | `tessera-output-layouts` | map | `{}` | The layout of each monitor. Tessera writes this key. |
 | `tessera-workspace-layouts` | map | `{}` | The layout of each workspace. Tessera writes this key. |
 | `tessera-layout-suggestions` | map | none | The suggestions that you dismissed. Tessera writes this key. |
 
 ## Names of monitors
 
-Tessera writes a name for each monitor in its files. The name comes from the monitor and not from the port. The monitor keeps its settings when you connect it to another port.
+Tessera writes a name for each monitor in its files. If the monitor reports its data, the name comes from the monitor and not from the port. The monitor then keeps its settings when you connect it to another port.
 
 | Name | When Tessera uses it |
 |---|---|
@@ -120,7 +123,7 @@ Names that an earlier version wrote, such as `DP-1`, stay valid. Tessera reads s
 
 The next save writes an entry with the new name. The old entry stays in the file, but it has no more effect for that monitor. If you edit the file by hand, edit the entry with the new name.
 
-When you connect a monitor to another port, its layout and its windows go with it.
+When you connect a monitor that reports its data to another port, its layout and its windows go with it.
 
 Tessera makes the name from the same data on Linux and Windows. The name of one monitor can still be different on two computers:
 
@@ -156,7 +159,7 @@ See [[Tray and HUD|tray-and-hud]].
 | `theme` | choice | `auto` | The appearance of Preferences: `auto`, `light` or `dark`. |
 | `accent-follow` | boolean | `true` | Uses the accent color of the system. |
 | `accent-color` | text | empty | Your accent color as `#rrggbb`. Tessera uses it when `accent-follow` is `false`. |
-| `ui-style` | choice | `auto` | The look of the interface. The change applies at the next start. The variable `TESSERA_UI` overrides it. |
+| `ui-style` | choice | `auto` | The look of the interface: `auto`, `gtk`, `adwaita`, `qt`, `appkit`, `winui` or `iced`. The change applies at the next start. The variable `TESSERA_UI` overrides it. |
 | `language` | text | `auto` | The language of the interface: `auto`, `en`, `pt-BR`, `es`, `fr`, `de`, `it`, `ru`, `zh-CN`, `ja` or `ko`. |
 | `debug-layout-info` | boolean | `false` | Writes more layout data to the log. |
 | `notify-new-version` | boolean | `false` | Looks for a new version once a day. See [[Upgrading|upgrading]]. |

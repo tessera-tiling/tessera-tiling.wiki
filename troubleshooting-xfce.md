@@ -19,7 +19,7 @@ tessera --debug-info
 tessera debug windows --include-unmanaged --redact-window-titles
 ```
 
-Add `--json` to get JSON output. To get a log, stop Tessera, then run `tessera --autostart --log` in a terminal. When Tessera started without a terminal, read `~/.local/state/tessera/logs/tessera.log`. When the systemd user service runs Tessera, you can also run `journalctl --user -u tessera -e`.
+Add `--json` to get JSON output. To get a log, stop Tessera, then run `tessera --autostart --log` in a terminal. When Tessera started without a terminal, read `$XDG_STATE_HOME/tessera/logs/tessera.log`, normally `~/.local/state/tessera/logs/tessera.log`. When the systemd user service runs Tessera, you can also run `journalctl --user -u tessera -e`.
 
 Read [[CLI and diagnostics|cli-and-diagnostics]] for the lines of `--debug-info`. On XFCE, examine these lines first:
 
@@ -29,7 +29,7 @@ Read [[CLI and diagnostics|cli-and-diagnostics]] for the lines of `--debug-info`
 | `desktop` | An XFCE desktop |
 | `display` | A value that is not empty |
 | `window-manager` | Xfwm4. `-` means that no window manager answered. |
-| `config` | The path of `tessera.yml` and `loaded`. Not `invalid`. |
+| `config` | The path of `tessera.yml` and `loaded`, or `missing` if you have no file. Not `invalid`. |
 
 ### Before you share output
 
@@ -49,7 +49,7 @@ xprop -root _NET_SUPPORTING_WM_CHECK     # Write down the window id. Then:
 xprop -id <window-id> _NET_WM_NAME       # "Xfwm4"
 pgrep -a tessera                         # One Tessera process only
 xrandr --listmonitors                    # The monitors that you expect
-tessera --debug-info                     # The config line says "loaded"
+tessera --debug-info                     # The config line says "loaded" or "missing"
 ```
 
 Then use the shortcut of the action `reevaluate-windows`. By default it is `mod1+Z`. Tessera then examines all windows again. When the windows tile, the problem was temporary. When they do not tile, find the symptom below.
@@ -88,7 +88,10 @@ Run `tessera debug windows --include-unmanaged --redact-window-titles` and find 
 | `false` | `non_tileable_type` | The window is a dock, a splash screen, the desktop or a similar type. This is the expected result. |
 | `false` | `modal` | The window is a modal dialog. This is the expected result. |
 | `false` | `fixed_size` | The application does not let you change the window size. This is the expected result. |
-| `true` | `-`, and `FLOATING` is `true` | A rule makes the window float, or you used `toggle-float` (default `mod1+T`). Remove the rule, or use `toggle-float` again. |
+| `false` | `transient` | The window belongs to another window, for example a dialog. This is the expected result. |
+| `true` | `-`, and `PLACEMENT` is `floating` | A rule makes the window float. Remove the rule. |
+
+The command does not show that you made a window float with `toggle-float` (default `mod1+T`). Use `toggle-float` again to put the window back in the layout.
 
 To write a rule, use the `CLASS` or `INSTANCE` value of the same row. Read [[Rules|rules]].
 
@@ -98,7 +101,7 @@ To write a rule, use the `CLASS` or `INSTANCE` value of the same row. Read [[Rul
 
 **Check:** `xprop -id <window-id> WM_NORMAL_HINTS _NET_FRAME_EXTENTS`
 
-**Fix:** Make the application float, or decrease `window-minimum-width` and `window-minimum-height`.
+**Fix:** Make the application float, or decrease `window-minimum-width` and `window-minimum-height` if you set them.
 
 ### Tessera shows "Could not place …"
 
@@ -120,9 +123,9 @@ To write a rule, use the `CLASS` or `INSTANCE` value of the same row. Read [[Rul
 
 ### Title bars are missing after Tessera was stopped by force
 
-**Cause:** **Titlebars and borders** is set to **Hide on organized windows** (`window-decorations: hide-tiled`). When Tessera stops correctly, it gives the title bars back. After a crash or `SIGKILL`, it cannot. Tessera keeps the original value on each window in the X11 property `_TESSERA_SAVED_MOTIF_WM_HINTS`.
+**Cause:** **Titlebars and borders** is set to **Hide on arranged windows** (`window-decorations: hide-tiled`). When Tessera stops correctly, it gives the title bars back. After a crash or `SIGKILL`, it cannot. Tessera keeps the original value on each window in the X11 property `_TESSERA_SAVED_MOTIF_WM_HINTS`.
 
-**Fix:** Start Tessera again. To give the title bars back to all windows, set **Titlebars and borders** to **Keep on every window** (`window-decorations: keep`).
+**Fix:** Start Tessera again. To give the title bars back to all windows, set **Titlebars and borders** to **Keep on all windows** (`window-decorations: keep`).
 
 ### Tessera does not start
 
@@ -146,7 +149,7 @@ TESSERA_UI=gtk tessera --debug-info        # Plain GTK. It follows the desktop t
 TESSERA_UI=adwaita tessera --debug-info    # libadwaita 1.5 or newer
 ```
 
-When the Preferences window is 680 pixels wide or less, it uses a compact layout without the side bar. Make the window wider to see the side bar.
+On a screen that is 680 pixels wide or less, the Preferences window uses a compact layout without the side bar. You can change only the height of the window.
 
 ## Core and Pro
 
@@ -160,7 +163,7 @@ Open an issue at <https://github.com/tessera-tiling/tessera-tiling/issues>. Give
 
 1. What you did, what you expected and what occurred.
 2. The distribution, `xfce4-session --version`, `xfwm4 --version`, `tessera --version` and the installation method.
-3. The output of `tessera --debug-info` and `tessera debug windows --include-unmanaged --redact-window-titles`. You can also use **Copy report** on the **About and diagnostics** page.
+3. The output of `tessera --debug-info` and `tessera debug windows --include-unmanaged --redact-window-titles`. You can also use **Copy report** under **Report to share** on the **About and diagnostics** page.
 4. The related part of `tessera.yml`, without private data.
 5. The log lines near the problem, from `tessera --autostart --log`.
 6. Whether the problem occurs again, and the keys or windows that cause it.
