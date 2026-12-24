@@ -114,7 +114,7 @@ Type in the **Search** field at the top of the sidebar. Press **Ctrl+K** to go t
 Some rows show a badge:
 
 - **Saved**: Tessera wrote the value to `tessera.yml`.
-- **This session**: the value applies only until Tessera stops. For example, the main pane count and size on the **Layouts** page apply to this session only.
+- **This session**: the value applies only until Tessera stops.
 - **Unavailable**: this system does not support the setting.
 
 The footer of the window shows "Valid changes are saved automatically".

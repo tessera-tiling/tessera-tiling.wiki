@@ -69,26 +69,26 @@ The card in the middle of the monitor stays for 1.2 seconds. You can set up to 5
 | System | Problem |
 |---|---|
 | All systems | The shortcuts panel shows the keys for "previous" and "next" in the reverse order. This concerns the focus, the swap of windows and the move to a monitor. |
-| GNOME, XFCE | When a question opens, the screen reader can stay silent. |
+| GNOME | When a question opens, the screen reader stays silent. |
+| GNOME | The notice card takes the keyboard while it is on the screen. Keys that you press in that time do not go to your window. |
+| XFCE | When a question opened, the screen reader was silent in the last check. The question was changed after that check, and nobody has heard it since. |
 | GNOME, XFCE | On some pages, **Tab** stops one more time before a button. |
 | XFCE, KDE Plasma | Orca did not read the notice card in the last check. The card was changed after that check, and nobody has heard it since. |
 | KDE Plasma | When you press **Tab**, the page does not always scroll to the control. |
 | KDE Plasma | A row of the sidebar does not open from the screen reader. |
 | KDE Plasma | High contrast does not change the notice card and the shortcuts panel. |
-| KDE Plasma | After you use some buttons, the keyboard focus goes to a different place. |
+| KDE Plasma | On **Window sessions**, after you record a shortcut, **Space** does not start a new recording. Press **Tab** first. |
 | KDE Plasma | With Qt older than 6.11.2, for example on Debian 13, the **Shortcuts** page can show an action without its keys when Tessera is not in English. The shortcuts work. |
 | macOS | In dark mode, the **Undo** button in the notice at the bottom of Preferences is hard to read: white text on light gray. |
 | macOS | Preferences does not follow a text size of the system. |
-| macOS | When you close Preferences while the search results are open, the list can keep the keyboard. |
 | Windows | The screen reader does not read some messages by itself, for example "Saved." and the reason why Tessera refuses a value. You can see each message in the window. |
 | Windows | On the **Layouts** page, **Enter** and **Space** on a row do not show that layout. |
-| Windows | The shortcuts panel can open behind the other windows. It does not get the keyboard then. |
-| Windows | Preferences can stay dark after you turn a contrast theme off. |
-| Windows | When the screen has less room than the normal width of Preferences, for example 1280 pixels wide at a scale of 150%, some names and details are cut or missing. On **Window sessions**, the name of a session can be missing completely. |
+| Windows | Sometimes the shortcuts panel opens without the keyboard. **Esc** does not close it then. |
+| Windows | When the screen has less room than the normal width of Preferences, for example 1280 pixels wide at a scale of 150%, some names and details are cut or missing. On **Window sessions**, the name of a session can be missing completely. At the normal width, this occurs when Windows refuses the shortcut of the session. |
 
 These parts were not checked:
 
-- The first window that Tessera shows, with only the keyboard.
+- The two buttons of the first window that Tessera shows, with only the keyboard. On macOS and Windows, no part of that window was checked with the keyboard.
 - The tray menu, with only the keyboard.
 - The notice card on GNOME, macOS and Windows, with a screen reader.
 - The shortcuts panel on GNOME and macOS, with only the keyboard.

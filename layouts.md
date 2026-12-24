@@ -48,7 +48,7 @@ Use these [[shortcuts|shortcuts]] to change the main pane:
 | Focus main window | mod1+M |
 | Swap with main window | mod1+Enter |
 
-The main pane count and size that you set with these shortcuts apply to this session only. Tessera does not write them to `tessera.yml`.
+Tessera saves the main pane count and size that you set with these shortcuts. They come back after a restart.
 
 ## Layouts with settings
 
@@ -67,7 +67,7 @@ The default layout is `tall`. In `tessera.yml`, the key `layouts` sets the cycle
 
 ## One layout for each workspace
 
-With `per-workspace-layouts: true`, Tessera keeps a different layout, main pane size and main pane count for each workspace and monitor. This is the default.
+With `per-workspace-layouts: true`, Tessera keeps a different layout, main pane size and main pane count for each workspace. This is the default. To keep them for each monitor too, set `independent-layouts-per-output: true`.
 
 ## Window limit
 
