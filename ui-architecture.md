@@ -21,7 +21,7 @@ flowchart TD
     Tokens --> Tables["tessera-ui-tables: native value of each name, one module per system"]
     UI --> Model["PreferencesModel, UiEvent, ApplicationHandle"]
 
-    Model -->|"static link (macOS, Windows)"| MacOS["tessera-ui-macos (AppKit)"]
+    Model -->|"static link (macOS)"| MacOS["tessera-ui-macos (AppKit)"]
     Model -->|"static link (Windows)"| Win["tessera-ui-windows (WinUI 3)"]
     Model -->|"run-time plugin (Linux)"| Plugin["libtessera_ui_plugin_gtk / _qt / _iced"]
 
@@ -38,10 +38,10 @@ flowchart TD
 The code is in `crates/tessera-ui/src/toolkit/`.
 
 - **Stable ids:** Each surface is a tree of nodes (`component.rs`). Each node has a stable `NodeId` (`id.rs`). `realize.rs` and `diff.rs` calculate the difference between two trees by `NodeId`. The provider then changes only the nodes that changed. It does not make the full widget tree again.
-- **`NodeKind`** (`component.rs`): the structure and content parts. Examples are containers, stacks, grids, headings, labels, banners, cards and controls.
-- **`ControlKind`** (`crates/tessera-ui/src/view_model/descriptor.rs`): the meaning of each control. Examples are a switch, a slider, a spin box, a drop-down list and a shortcut recorder. A provider must use the native control of the toolkit first. It draws a control itself only when the toolkit has no such control.
+- **`NodeKind`** (`component.rs`): the structure and content parts. Examples are `Group`, `List`, `Card`, `Banner` and `Switch`.
+- **`ControlKind`** (`crates/tessera-ui/src/view_model/descriptor.rs`): the meaning of each control. Examples are `Toggle`, `Slider` and `Choice`. A provider must use the native control of the toolkit first. It draws a control itself only when the toolkit has no such control.
 - **`LayoutSpec`** (`layout.rs`): a pure layout solver. It calculates padding, gaps, alignment, wrapping and size limits. It does not ask a GUI toolkit.
-- **`DrawnValues`** (`drawn.rs`): the one logical value of each drawn token and measure, for example of layout preview cards and of the HUD. Thus drawn surfaces have the same proportions on all systems.
+- **`DrawnValues`** (`drawn.rs`): the one logical value of each drawn token and measure, for example of layout preview cards and of the HUD.
 
 ## Surfaces other than Preferences
 
@@ -50,21 +50,21 @@ The Preferences pages are in `crates/tessera-ui/src/preferences/pages/`. `tesser
 - **HUD:** `toolkit/hud.rs`, `src/hud/` (placement and fit) and `src/view_model/hud_model.rs`.
 - **Tray:** `toolkit/tray.rs` and `src/tray/`.
 - **Notifications:** `src/notification/` (`NotificationStrategy`).
-- **Autostart:** `src/autostart/` (`AutostartProvider`).
+- **Autostart:** `src/autostart.rs` (`AutostartProvider`).
 
 The OS services that show these surfaces are in the platform crates: `tessera-ui-platform-freedesktop`, `tessera-ui-platform-macos` and `tessera-ui-platform-windows`.
 
 ## Semantic names and native exceptions
 
-`tessera-ui` contains no color palette, no toolkit pixel constant and no OS font name. `crates/tessera-ui/src/toolkit/names.rs` defines closed enums with an `ALL` list for each: `Spacing`, `Color`, `Text`, `ControlSize` and `Measure`.
+`crates/tessera-ui/src/toolkit/names.rs` defines closed enums with an `ALL` list for each: `Spacing`, `Color`, `Text`, `ControlSize` and `Measure`.
 
-The native value of each name for each system is in `tessera-ui-tables`, in the modules `adwaita`, `gtk`, `iced`, `macos` and `windows`. This crate is pure data. Thus each host can calculate the geometry of each system. Each table uses an exhaustive `match`. Thus the compiler shows a missing name.
+The native value of each name for each system is in `tessera-ui-tables`, in the modules `adwaita`, `gtk`, `iced`, `macos`, `qt` and `windows`. This crate is pure data. Thus each host can calculate the geometry of each system. Each table uses an exhaustive `match`. Thus the compiler shows a missing name.
 
 `crates/tessera-ui/src/toolkit/native_exceptions.rs` defines the closed list **E1 to E5**. These are the only native values that a provider can keep:
 
 | Exception | What stays in the provider |
 |---|---|
-| **E1** | System semantic colors. The core has no hex values. |
+| **E1** | System semantic colors. |
 | **E2** | System font family and text scale. |
 | **E3** | Natural sizes of native controls. |
 | **E4** | Constants of protocols and platform APIs. |
@@ -76,7 +76,7 @@ The native value of each name for each system is in `tessera-ui-tables`, in the 
 
 All UI state is in `tessera-ui`. Providers keep no state of their own that has authority.
 
-- **State:** `PreferencesModel` (`src/preferences/model.rs`) holds the values that the Preferences window shows. `PreferencesDraft` (`src/view_model/`) holds the edits that are not yet applied. `WindowSession` and `RefreshGate` (`src/preferences/window_session.rs`, `src/preferences/refresh_gate.rs`) decide when an open window can rebuild.
+- **State:** `PreferencesModel` (`src/preferences/model.rs`) holds the values that the Preferences window shows. `PreferencesDraft` (`src/view_model/`) holds the edits that are not yet applied. `WindowSession` (`src/preferences/window_session.rs`) holds the data that the pages of one window share. `preferences_refresh` (`src/preferences/session_change.rs`) decides when Tessera builds an open window again.
 - **Validation:** `src/preferences/parse.rs` checks text input, for example numbers, shortcut chords and rule lists. It returns typed errors with `tessera-i18n` message ids.
 - **Events:** Native widgets send neutral `UiEvent` values (`src/toolkit/event.rs`). `src/preferences/edit/` changes them into typed `PreferencesChange` values (`src/preferences/change.rs`) or into named actions, for example `RESET_LAYOUTS_ACTION` and `SET_LANGUAGE_ACTION`.
 - **Application duties (`src/application/`):** A provider talks to the host only through `ApplicationHandle`. Its duty traits are `AppLifecycle`, `ActionBus`, `Timers`, `Clipboard`, `HudHost`, `PreferencesHost` and `TrayHost`.
@@ -110,7 +110,7 @@ Tessera looks for the plugins in `TESSERA_UI_PLUGIN_DIR`, or in `/usr/lib/tesser
 The plugin ABI is in `crates/tessera-ui/src/plugin.rs` and `src/plugin/`:
 
 - **Entry:** A plugin uses `export_ui_plugin!` to export `ENTRY_SYMBOL`. This function returns a `PluginHeader`. Optional symbols set the language (`LANGUAGE_SYMBOL`), the color scheme (`SCHEME_SYMBOL`) and the accent color (`ACCENT_SYMBOL`) when the user changes them.
-- **Header check (`src/plugin/validate.rs`):** The header starts with `ABI_VERSION`, the `rustc` version and the `tessera-ui` version. `build.rs` calculates `TESSERA_UI_FINGERPRINT` from the `tessera-ui` boundary sources and `Cargo.lock`. `check_header` runs before the loader uses a Rust trait object. It checks that the plugin and the host have the same `rustc`, the same target and the same fingerprint. When they are different, the loader refuses the plugin.
+- **Header check (`src/plugin/validate.rs`):** The header starts with `ABI_VERSION`, the `rustc` version and the `tessera-ui` version. `build.rs` calculates `TESSERA_UI_FINGERPRINT` from the `tessera-ui` boundary sources, `Cargo.lock`, the build profile and `RUSTFLAGS`. `check_header` runs before the loader uses a Rust trait object. It checks that the plugin and the host have the same `rustc`, the same target and the same fingerprint. When they are different, the loader refuses the plugin.
 - **Safety:**
   - Only the plugin module of `tessera-ui` uses `unsafe`.
   - No workspace crate sets a `#[global_allocator]`.
@@ -126,7 +126,7 @@ Each provider also has the test target `provider_core_values`. It fails when a p
 Focused tests:
 
 ```sh
-cargo nextest run --locked -p tessera-ui --test provider_conformance --test control_plan --test os_providers_contract_test --test plugin_abi
+cargo nextest run --locked -p tessera-ui --test ui_a --test ui_c
 ```
 
 `crates/tessera-app/tests/preferences/` holds the tests of provider selection, plugin loading and parity between providers.
@@ -139,12 +139,13 @@ cargo nextest run --locked -p tessera-ui --test provider_conformance --test cont
    1. Add the field to `PreferencesModel` and to `PreferencesChange`.
    2. Add a `ControlId` in `src/preferences/edit/control_id.rs`. Handle the edit and the validation in `src/preferences/edit/` and `parse.rs`.
    3. Declare the row in the page that holds the setting, under `src/preferences/pages/`. Use the existing `NodeKind`, `ControlKind` and semantic names.
-4. **Providers:** When you add a `ControlKind` or a semantic name, the exhaustive `match` statements show each provider and table that must change.
-5. **Tests:** Run `cargo nextest run --locked -p tessera-ui` and `cargo nextest run --locked -p tessera-i18n --test locale_parity`.
+4. **Application (`tessera-app`):** Apply and save the change in `src/wiring/preferences/`.
+5. **Providers:** When you add a `ControlKind` or a semantic name, the exhaustive `match` statements show each provider and table that must change.
+6. **Tests:** Run `cargo nextest run --locked -p tessera-ui` and `cargo nextest run --locked -p tessera-i18n --test locale_parity`.
 
 ## Add a UI provider
 
 1. Make the crate `crates/tessera-ui-<name>`. On Linux, also make a plugin crate that uses `export_ui_plugin!`.
 2. Implement `UiProviderFactory`. Add a module with the native values of all semantic names to `tessera-ui-tables`. Build the `NodeId` tree with `realize` and `diff`.
 3. Use `ApplicationHandle` for the application duties. Send `UiEvent` values. Do not change local state.
-4. Register the provider in `crates/tessera-app/src/platform/ui.rs`. Add it to the conformance suite. Check all controls against `PEER_TOLERANCE_CEILING`.
+4. Register the provider in `register_ui` in the platform file of its OS under `crates/tessera-app/src/platform/`. On Linux, add the plugin to `PLUGINS` in `ui_plugin.rs` instead. Add it to the conformance suite. Check all controls against `PEER_TOLERANCE_CEILING`.
