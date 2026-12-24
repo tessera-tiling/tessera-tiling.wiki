@@ -2,7 +2,7 @@
 
 [[Home]] · [[Preferences|preferences]] · [[Shortcuts|shortcuts]] · [[Tray and HUD|tray-and-hud]]
 
-This page tells you what works in Tessera with the keyboard, with a screen reader and with the display settings of your system. It also lists what does not work yet. Automatic tests check these functions. Where a person or a screen reader checked a part, this page says so.
+This page tells you what works in Tessera with the keyboard, with a screen reader and with the display settings of your system. It also lists what does not work yet. Automatic tests check most of these functions. Where a person or a screen reader checked a part, this page says so.
 
 This page is not about the **Accessibility** permission of macOS. Tessera needs that permission to move windows. See [[macOS|profile-macos]].
 
@@ -12,7 +12,7 @@ This page is not about the **Accessibility** permission of macOS. Tessera needs 
 - **Preferences**: press **Tab** and **Shift+Tab** to move between the controls. Press **Ctrl+K** to search. On macOS, press **Command+K**.
 - **The order of your layouts**: on the **Layouts** page, go to a row in **Your cycle**. Press **Alt+Up** or **Alt+Down** to move it. On macOS, use the **Option** key.
 - **Questions and editors**: press **Esc** to close them.
-- **All shortcuts on the screen**: press mod1+/. Press **Esc** to close the panel.
+- **All shortcuts on the screen**: press **Alt+Shift+/**. On macOS, press **Option+Shift+/**. Press **Esc** to close the panel.
 
 On macOS, turn on **Keyboard navigation** in the system settings. Without it, **Tab** can miss some controls.
 
@@ -34,7 +34,7 @@ On macOS and Windows, nobody has made a full check with VoiceOver or Narrator. A
 
 ## High contrast
 
-An open Preferences window follows the setting when you turn it on or off.
+On GNOME, KDE Plasma and Windows, an open Preferences window follows the setting when you turn it on or off. On XFCE and macOS, nobody has checked this with an open window.
 
 | System | Setting |
 |---|---|
@@ -68,6 +68,7 @@ The card in the middle of the monitor stays for 1.2 seconds. You can set up to 5
 
 | System | Problem |
 |---|---|
+| All systems | The shortcuts panel shows the keys for "previous" and "next" in the reverse order. This concerns the focus, the swap of windows and the move to a monitor. |
 | GNOME, XFCE | When a question opens, the screen reader can stay silent. |
 | GNOME, XFCE | On some pages, **Tab** stops one more time before a button. |
 | XFCE, KDE Plasma | Orca did not read the notice card in the last check. The card was changed after that check, and nobody has heard it since. |
@@ -75,19 +76,24 @@ The card in the middle of the monitor stays for 1.2 seconds. You can set up to 5
 | KDE Plasma | A row of the sidebar does not open from the screen reader. |
 | KDE Plasma | High contrast does not change the notice card and the shortcuts panel. |
 | KDE Plasma | After you use some buttons, the keyboard focus goes to a different place. |
+| KDE Plasma | With Qt older than 6.11.2, for example on Debian 13, the **Shortcuts** page can show an action without its keys when Tessera is not in English. The shortcuts work. |
+| macOS | In dark mode, the **Undo** button in the notice at the bottom of Preferences is hard to read: white text on light gray. |
+| macOS | In a wide window, **Rename**, **Delete** and **Keep this one** do not show on **Window sessions** and **Sync**. Make the window narrower to use them. |
 | macOS | Preferences does not follow a text size of the system. |
 | macOS | When you close Preferences while the search results are open, the list can keep the keyboard. |
 | Windows | The screen reader does not read some messages by itself, for example "Saved." and the reason why Tessera refuses a value. You can see each message in the window. |
 | Windows | On the **Layouts** page, **Enter** and **Space** on a row do not show that layout. |
 | Windows | The shortcuts panel can open behind the other windows. It does not get the keyboard then. |
 | Windows | Preferences can stay dark after you turn a contrast theme off. |
-| Windows | At a display scale of 200%, some text is cut. |
+| Windows | When the screen has less room than the normal width of Preferences, for example 1280 pixels wide at a scale of 150%, some names and details are cut or missing. On **Window sessions**, the name of a session can be missing completely. |
 
 These parts were not checked:
 
 - The first window that Tessera shows, with only the keyboard.
 - The tray menu, with only the keyboard.
 - The notice card on GNOME, macOS and Windows, with a screen reader.
+- The shortcuts panel on GNOME and macOS, with only the keyboard.
+- The names of the items in the **Move** menu on GNOME and XFCE. They were empty on December 14, 2026.
 
 ## Tell us about a problem
 
