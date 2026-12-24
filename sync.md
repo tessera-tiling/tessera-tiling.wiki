@@ -13,7 +13,7 @@ Tessera uses no server and no account for sync. Tessera writes your shared setti
 3. Next to **Folder**, click **Choose folder…** and select the folder.
 4. Do steps 2 and 3 on each other computer. Select the copy of the folder on that computer.
 
-On the command line, run `tessera sync set-folder <path>`.
+On the command line, run `tessera sync set-folder <path>`. The `tessera sync` commands do not work on macOS. See [[Control the running Tessera|cli-and-diagnostics#control-the-running-tessera]].
 
 The folder must be an absolute path to a folder that exists and that you can write to. Tessera refuses a folder in its own configuration or state folders. Tessera reads and writes only in `<folder>/Tessera/`. Each computer writes only to its own folder in `Tessera/machines/`.
 

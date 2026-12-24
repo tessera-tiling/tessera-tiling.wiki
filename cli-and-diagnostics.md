@@ -114,6 +114,8 @@ tessera config diff [--json]
 
 These commands send a request to the running Tessera. Tessera must run.
 
+On macOS, the commands `do`, `layout suggest`, `profile`, `session` and `sync` cannot reach the running Tessera in this version. Use the menu bar icon, the shortcuts and Preferences there.
+
 ### `do`
 
 ```sh

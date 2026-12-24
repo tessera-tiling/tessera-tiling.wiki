@@ -36,6 +36,8 @@ The [[tray menu|tray-and-hud]] has a **Restore session** submenu with all sessio
 
 ## Command line
 
+These commands do not work on macOS. Use the **Window sessions** page there. See [[Control the running Tessera|cli-and-diagnostics#control-the-running-tessera]].
+
 ```sh
 tessera session save work
 tessera session save work --replace

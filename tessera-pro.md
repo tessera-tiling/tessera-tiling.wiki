@@ -17,7 +17,7 @@ Tiling stays free on all systems. Layouts, rules, shortcuts and the tray menu ne
 | [[Context profiles|context-profiles]] | Linux, macOS, Windows |
 | [[Window sessions|window-sessions]] | Linux, macOS, Windows |
 
-A layout preset keeps a layout, the main pane size and the main pane count under a name. To use presets, run these actions with [[tessera do|cli-and-diagnostics#do]]:
+A layout preset keeps a layout, the main pane size and the main pane count under a name. To use presets, run these actions with [[tessera do|cli-and-diagnostics#do]], which does not work on macOS:
 
 - `save-preset-<name>` saves the current layout as a preset.
 - `apply-preset-<name>` uses the preset.
@@ -78,6 +78,8 @@ tessera license status
 tessera license deactivate
 tessera license remove
 ```
+
+On macOS, the running Tessera does not learn of a key that you activate with this command. Activate the key in Preferences, or start Tessera again.
 
 `activate -` reads the key from standard input. The command reads a maximum of 4096 bytes. Tessera removes spaces and line breaks at the start and at the end of the key. If Tessera refuses a key, the message gives the reason.
 

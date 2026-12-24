@@ -120,7 +120,7 @@ tessera profile use docked
 tessera profile auto
 ```
 
-Add `--json` for JSON output.
+Add `--json` for JSON output. These commands do not work on macOS. See [[Control the running Tessera|cli-and-diagnostics#control-the-running-tessera]].
 
 ## What Tessera can know on each system
 
