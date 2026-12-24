@@ -35,36 +35,40 @@ On macOS 27.3 or newer, macOS shows five warnings before you give the full permi
 | Tessera does | Tessera does not |
 |---|---|
 | Reads the title, type, position, size and state of windows, and the names of their apps. | Read the text or the pictures inside a window. |
-| Reads the position of the pointer, and when and where you press and release the left mouse button. It uses this for drags and for clicks on a window. | Click or press keys for you. |
+| Reads the position of the pointer, and when and where you press and release the left mouse button. It uses this for drags, for clicks on a window, to find the window and the monitor under the pointer, and to place its notices. | Click or press keys for you. |
 | Gets the shortcuts that you set in Tessera, and the keys that you press in its own windows. While you pick a window with a click, it also gets that click and the keys that you press. It uses only Esc. | Listen to what you type in other apps. |
 | Moves and resizes windows, minimizes and restores them, changes full screen, gives them the focus and brings them to the front. | Record the screen or take pictures of it. |
-| Moves the pointer to the window with the focus, only if you turn on **Move pointer to focused window**. This option is off by default. | Use the permission to read your files, messages, photos or websites. |
-| Turns off the setting of an app for assistive tools while it moves a window of that app, then turns it on again. It does this only if the setting is on. | |
+| Moves the pointer to the window with the focus, only if you turn on **Move pointer to focused window**. This option is off by default. Before it moves the pointer, it checks that no mouse button is held. | Use the permission to read your files, messages, photos or websites. |
+| Turns off the setting of an app for assistive tools while it moves a window of that app, then tries to turn it on again. It does this only if the setting is on. | |
+
+A window title can contain the name of a document, a chat or a web page. Tessera reads the title, not the content.
+
+Tessera also reads the identifier, process number and program name of apps, the type of the part of a window that you click, your keyboard layout, the shortcuts of macOS, and the settings of Stage Manager and of the tiling of macOS.
 
 ### Where window titles go
 
 - **Rules:** Tessera compares titles with your rules. A title that you put in a rule is saved in `tessera.yml`.
 - **Screen:** Preferences and the notices of Tessera can show a title.
-- **Log and debug report:** The log and `tessera --debug-info` contain no window titles. They can contain app names. `tessera debug windows` prints titles in your terminal. Add `--redact-window-titles` before you share its output.
-- **Window sessions (Pro):** A saved session contains the apps and the positions of their windows, not the titles. It contains a title pattern only if you write one in the file. Tessera can open the apps of a session when you restore it. Read [[Window sessions|window-sessions]].
-- **Sync (Pro):** Sync is off until you choose a folder. It copies your rules, with their title patterns, to that folder. If a cloud service copies the folder, the service gets them too. Read [[Sync|sync]].
-- **AI agents (Pro):** Access for agents is off by default. If you turn it on, an agent can get the app, position, size and state of each window, but not its title. Title patterns in rules are hidden. The agent can send this data to its own service. Read [[AI agents|ai-agents]].
+- **Log and debug report:** Tessera does not write the titles of your windows to its log. If a title pattern in one of your rules is not valid or contains `*`, the log can contain that pattern. `tessera --debug-info` contains no titles and no patterns. Both can contain app names. `tessera debug windows` prints titles in your terminal. Add `--redact-window-titles` before you share its output.
+- **Window sessions (Pro):** A saved session contains its name, the apps, and the monitor, workspace, position and state of their windows, not the titles. It contains a title pattern only if you write one in the file. Tessera can open the apps of a session when you restore it. Read [[Window sessions|window-sessions]].
+- **Sync (Pro):** Sync is off until you choose a folder. It copies your shared settings, your floating rules with their title patterns, your custom layouts, your saved window sessions and the name of your computer to that folder. A saved session names the apps that you had open. If a cloud service copies the folder, the service gets all of this too. Read [[Sync|sync]].
+- **AI agents (Pro):** Access for agents is off by default. If you turn it on, an agent can get the app, position, size and state of each window, but not its title. Title patterns in rules are hidden. The agent can send this data to its own service. An agent can only read, unless you also allow it to change windows and settings. Read [[AI agents|ai-agents]].
 
-Tessera itself uses the network for two things: to look for a new version, which is off by default, and to activate and check a Pro license. It sends no window data for them.
+Tessera itself uses the network for two things: to look for a new version, which is off by default, and to activate, check and release a Pro license. It sends no window data for them.
 
 ### Give the permission
 
 When you open Tessera without the permission, Preferences opens on the **Permissions** page. Click **Open System Settings** there. Then, on macOS 27.3 or newer:
 
 1. In **System & App Protection Override**, click **+** and choose Tessera.
-2. Click **Override System Protections**. Apple's page calls this button "Bypass System Protections".
+2. Click **Bypass System Protections**.
 3. Confirm the five warnings.
-4. Click **Allow System & App Protection Override** and type your password.
+4. Click **Allow System & App Protection Override**, type your password and click **Modify Settings**.
 5. Go back to Preferences. The page shows "Permission granted".
 
 On macOS 27.0 to 27.2, turn on Tessera under **Device Control and Data Access**.
 
-Do not click **Choose Apps**. With that choice, Tessera cannot arrange the apps that you did not choose, and it can still say that it has the permission.
+If you click **Choose Apps** instead, Tessera can arrange only the apps that you choose. It may not tell you that it cannot arrange the others.
 
 Tessera checks the permission again while it runs. When you remove the permission, Tessera cannot move, resize, focus, minimize or pick windows. It also cannot read monitor changes.
 
@@ -120,6 +124,6 @@ At start, Tessera moves a configuration folder of an older version from `~/.conf
 
 ## Problems
 
-- Tessera does not move windows. The permission is missing or not current, or you clicked **Choose Apps**. Do the steps in "After an update".
+- Tessera does not move windows. The permission is missing or not current, or you chose only some apps with **Choose Apps**. Do the steps in "After an update".
 - Tessera stopped after a crash. The login item does not start Tessera again. Run `tessera service install`. This command writes a LaunchAgent that starts Tessera again after a crash. It does not start Tessera after you quit it.
 - Run `tessera --debug-info` before you report a problem.
