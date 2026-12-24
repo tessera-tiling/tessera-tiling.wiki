@@ -32,7 +32,7 @@ tessera service start     # starts Tessera now
 tessera service status    # shows the status. Add --json for JSON output.
 ```
 
-The other commands are `stop`, `disable`, `uninstall`, `reload` and `restart`. Tessera changes the systemd state only when you run one of these commands or change **Start at login**. `install` does not replace a unit that you changed.
+The other commands are `stop`, `disable`, `uninstall`, `reload` and `restart`. Tessera changes the systemd state only when you run one of these commands or change **Start at login**. `install` writes the unit again and removes your changes to it.
 
 In the Flatpak, the **Start at login** control is not available. Preferences shows "Start at login cannot be set from inside the Flatpak sandbox."
 
@@ -62,4 +62,4 @@ See [[Windows|profile-windows]].
 
 ## If start at login fails
 
-Tessera shows `start at login could not be changed`. Look at the log for the cause. See [[CLI and diagnostics|cli-and-diagnostics]].
+Tessera shows `start at login could not be changed` and the cause. The switch goes back to its old position. See [[CLI and diagnostics|cli-and-diagnostics]].

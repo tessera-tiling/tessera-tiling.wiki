@@ -11,14 +11,14 @@ Tessera does not look for a new version unless you ask it to. Open the **Applica
 - Click **Check now** to look one time.
 - Turn on **Tell me about new versions** to look once a day. The key is `notify-new-version`. The default is `false`.
 
-When there is a new version, click **See what is new** to open its page in your browser. Tessera does not download or install it.
+When there is a new version, the **About and diagnostics** page shows it. Click **See what is new** to open its page in your browser. Tessera does not download or install it.
 
 Tessera reads a public list. It sends no identifier, but the server sees your internet address. The Flatpak has no network access, so it does not look for new versions.
 
 ## All systems
 
 1. Quit Tessera.
-2. Install the new version with the method that you used before. See [[Installation and channels|install]].
+2. Install the new version with the method that you used before. With Homebrew, run `brew upgrade --cask tessera`. With the AUR, run `git pull` and `makepkg -si` in the folder `tessera-tiling-bin`. See [[Installation and channels|install]].
 3. Start Tessera.
 
 Your `tessera.yml` stays in its place. Tessera keeps the keys that it does not know. It never deletes them.
@@ -45,7 +45,7 @@ The XDG variables now only tell Tessera which old folder to move.
 
 **When Tessera moves the files.** Tessera does the move when it opens Preferences, runs in the background, or runs a `tessera service` or `tessera mcp` command. Other commands move nothing. Tessera moves the files when the old folder has a `tessera.yml` and the new folder has none.
 
-**What Tessera moves.** Tessera moves all entries of the old folder, including the `layouts` folder. It moves `tessera.yml` last. If the move stops, the next start continues it.
+**What Tessera moves.** Tessera moves all entries of the old folder, including the `layouts` folder. The moved entries replace entries with the same name in the new folder. Tessera moves `tessera.yml` last. If the move stops, the next start continues it.
 
 **Links.** If the old folder is a link, or is in a linked folder, Tessera does not empty it. The files stay in their place. Tessera makes a link to each entry from the new folder.
 

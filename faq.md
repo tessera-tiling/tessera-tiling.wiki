@@ -30,7 +30,7 @@ From [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). See [[Installation
 Check the signature of `SHA256SUMS`, then check your file against `SHA256SUMS`. See "Check a download" on [[Installation and channels|install]].
 
 **macOS does not open Tessera.**
-The release has no Apple notarization. Click **Open Anyway** in **System Settings > Privacy & Security**. See [[Installation and channels|install]] and [[macOS|profile-macos]].
+The release has no Apple notarization. Click **Open Anyway** in **System Settings > Privacy & Security**. Tessera needs macOS 27 or newer. See [[Installation and channels|install]] and [[macOS|profile-macos]].
 
 **After an update on macOS, Tessera does not move windows.**
 Give the permission again after each update. See [[macOS|profile-macos]] and [[Upgrading|upgrading]].
@@ -42,7 +42,7 @@ They tell you what the permission allows, not what Tessera does. macOS shows the
 The Windows files have no code signature. Check the download, then click **More info > Run anyway**. See [[Windows|profile-windows]].
 
 **Tessera does nothing on GNOME or KDE Plasma.**
-Install the integration first. Run `tessera gnome-extension install` on GNOME, or `tessera kwin-script install` on KDE Plasma. See [[GNOME (Wayland)|profile-gnome-wayland]] and [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]].
+Tessera needs its GNOME Shell extension or its KWin script. Click **Install…** on the **Areas and windows** page of Preferences. See [[GNOME (Wayland)|profile-gnome-wayland]] and [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]].
 
 **How do I start Tessera at login?**
 Turn on **Start at login** on the **Application** page of Preferences. See [[Start at login|start-at-login]].

@@ -25,7 +25,7 @@ The free core has all the functions on this page: layouts, rules, shortcuts, mon
 
 1. Do the step for your system, if one is necessary. See "Before the first start" on [[Installation and channels|install]].
 2. Run `tessera --debug-info`. Make sure that the report shows your session and your monitors. See [[CLI and diagnostics|cli-and-diagnostics]].
-3. Start Tessera from the application menu, or run `tessera --preferences`.
+3. Start Tessera from the application menu, or run `tessera --preferences`. On GNOME, use the command, because the application menu does not show Tessera.
 4. On a new installation, answer the welcome window. Tessera moves no window before you click **Arrange my windows**.
 5. To start Tessera when you log in, see [[Start at login|start-at-login]].
 
@@ -51,7 +51,7 @@ Tessera can also suggest a layout for each monitor. See [[Layout suggestions|lay
 
 ## Floating windows and rules
 
-A floating window keeps its position and size. Tessera arranges the other windows around it.
+A floating window keeps its position and size. It has no place in the layout, so it can cover other windows.
 
 - To float one window, press mod1+T. Press it again to put the window back in the layout.
 - To stop all organization, press mod2+T, or clear **Arrange windows** in the tray menu.
@@ -59,7 +59,7 @@ A floating window keeps its position and size. Tessera arranges the other window
 
 ## Monitors and workspaces
 
-Tessera arranges each monitor in its usable area, without the panels and docks. Each workspace can have its own layout. Rules can open an application on a workspace. See [[Rules|rules]] and [[Configuration reference|configuration]].
+Tessera arranges each monitor in its usable area, without the panels and docks. Each workspace can have its own layout. On GNOME, KDE Plasma and XFCE, rules can open an application on a workspace. See [[Rules|rules]] and [[Configuration reference|configuration]].
 
 ### When a monitor comes back
 
@@ -82,6 +82,6 @@ The tray icon gives the state, the layout menu and the **Help** submenu. See [[T
 ## Problems
 
 1. Read the [[FAQ|faq]].
-2. Run `tessera --debug-info`, or click **Copy report** on the **About and diagnostics** page.
+2. Run `tessera --debug-info`, or click **Copy report** in **Help > Report to share** on the **About and diagnostics** page.
 3. Read the page for your system. See [[Platform support|Support]].
 4. Report the problem as described on [[Platform support|Support]].

@@ -17,7 +17,7 @@ This page describes the `macos` profile: macOS on Apple silicon (arm64). The mac
 
 ## How Tessera works with macOS
 
-Tessera reads and moves windows through a public macOS interface. It can do this only when it has the permission in "What Tessera accesses". The Preferences window, the menu bar icon, the notices and the login item use AppKit.
+Tessera reads and moves windows through a public macOS interface. It can do this only when it has the permission in "What Tessera accesses". The Preferences window, the menu bar icon and the notices use AppKit.
 
 The backend id is `macos`. The configuration also accepts the aliases `ax`, `accessibility` and `aqua`.
 
@@ -54,7 +54,7 @@ Tessera itself uses the network for two things: to look for a new version, which
 
 ### Give the permission
 
-When you open Tessera without the permission, Preferences opens on the **Permissions** page. Click **Open System Settings** there. Then, on macOS 27.3 or newer:
+When you open Tessera without the permission, Preferences opens on the **Permissions** page. On a new installation, click **Give permission…** in the welcome window to open this page. Click **Open System Settings** there. Then, on macOS 27.3 or newer:
 
 1. In **System & App Protection Override**, click **+** and choose Tessera.
 2. Click **Override System Protections**. Apple's page calls this button "Bypass System Protections".
@@ -111,7 +111,7 @@ At start, Tessera moves a configuration folder of an older version from `~/.conf
 - **First start:** On a new installation, Tessera opens the welcome window. Click **Give permission…** there if the permission is missing. No window moves before you click **Arrange my windows**. At later starts from Finder, Tessera opens Preferences. When it starts at login, it shows only the menu bar icon. If the permission is missing, the menu of the icon says so.
 - **Command line:** The `tessera` command is `/Applications/Tessera.app/Contents/MacOS/tessera`. To put it on your `PATH`, write that folder into `/etc/paths.d/tessera`, then open a new terminal.
 - **Update:** Quit Tessera from its menu bar icon. Replace the app in `/Applications`. Give the permission again.
-- **Remove:** Turn off **Start at login**. Quit Tessera from the menu bar icon. In the list of the permission, select Tessera and click **−**. Move `Tessera.app` to the Trash. Then run these commands:
+- **Remove:** Turn off **Start at login**. Quit Tessera from the menu bar icon. In the list of the permission, select Tessera and click **−**. Move `Tessera.app` to the Trash. If you made the file `/etc/paths.d/tessera`, delete it. Then run these commands:
 
   ```sh
   rm -r ~/Library/Application\ Support/Tessera
@@ -121,5 +121,7 @@ At start, Tessera moves a configuration folder of an older version from `~/.conf
 ## Problems
 
 - Tessera does not move windows. The permission is missing or not current, or you clicked **Choose Apps**. Do the steps in "After an update".
-- Tessera stopped after a crash. The login item does not start Tessera again. Run `tessera service install`. This command writes a LaunchAgent that starts Tessera again after a crash. It does not start Tessera after you quit it.
+- Preferences shows "Windows unreadable". Tessera has the permission, but it cannot read the windows of other apps. Do the steps in "After an update".
+- A window that you drop changes its size and then moves back. This is the window tiling of macOS. In **System Settings > Desktop & Dock**, turn off edge tiling, Option-drag tiling and Stage Manager.
+- Tessera stopped after a crash. The login item does not start Tessera again. Run `tessera service install`, then `tessera service start`. These commands set up a LaunchAgent that starts Tessera again after a crash. It does not start Tessera after you quit it.
 - Run `tessera --debug-info` before you report a problem.
