@@ -9,7 +9,7 @@ This page is not about the **Accessibility** permission of macOS. Tessera needs 
 ## Use Tessera with the keyboard
 
 - **Your windows**: shortcuts change the focus, the layout and the place of a window. See [[Shortcuts|shortcuts]].
-- **Preferences**: press **Tab** and **Shift+Tab** to move between the controls. Press **Ctrl+K** to search. On macOS, press **Command+K**.
+- **Preferences**: press **Tab** and **Shift+Tab** to move between the controls. Press **Ctrl+K** to search. On macOS, press **Command+K**. On KDE Plasma, a narrow window has no search field.
 - **The order of your layouts**: on the **Layouts** page, go to a row in **Your cycle**. Press **Alt+Up** or **Alt+Down** to move it. On macOS, use the **Option** key.
 - **Questions and editors**: press **Esc** to close them.
 - **All shortcuts on the screen**: press **Alt+Shift+/**. On macOS, press **Option+Shift+/**. Press **Esc** to close the panel.

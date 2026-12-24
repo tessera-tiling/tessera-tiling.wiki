@@ -4,7 +4,7 @@
 
 This page describes the `plasma-wayland` profile: Linux with KDE Plasma on Wayland and the KWin compositor.
 
-> **Verified.** The KWin backend is verified. It needs the Tessera KWin script, which you install yourself.
+> **Verified.** The KWin backend is verified. It needs the Tessera KWin script, which Tessera installs with your consent.
 
 ## What you need
 
@@ -13,8 +13,8 @@ This page describes the `plasma-wayland` profile: Linux with KDE Plasma on Wayla
 | System | Linux with a Plasma 6 session |
 | Session | Wayland. Plasma 6.8 has no X11 session. |
 | Compositor | KWin. Tessera was tested with KWin 6.8.2. |
-| Integration | The Tessera KWin script. You install it with a command. |
-| Interface package | `tessera-ui-qt`, with Qt 6.11.2 or newer and Kirigami. You do not need the GTK package. |
+| Integration | The Tessera KWin script. Tessera installs it with your consent. |
+| Interface package | `tessera-ui-qt`, with Qt 6.8 or newer and Kirigami 6.13 or newer. You do not need the GTK package. |
 
 ## How Tessera works with KWin
 
@@ -37,7 +37,19 @@ The backend id is `kwin_wayland`. The configuration also accepts the aliases `kw
 
 ## Install the script
 
-Tessera does not install or enable a KWin script without your consent. The package does not install the script, because the script belongs to your user. Each command below asks before it makes a change. Add `--yes` to answer yes automatically.
+Tessera does not install or enable a KWin script without your consent. The package does not install the script, because the script belongs to your user.
+
+1. Start Tessera.
+2. Click **Install…** in the window **Welcome to Tessera**. If this window does not open, the button is on the page **Areas and windows** of [[Preferences|preferences]].
+3. Click **Install** to confirm. Tessera writes the script in your home folder and turns it on in KWin. You do not need to log out.
+
+If KWin does not turn the script on, turn it on in **System Settings**, on the page **KWin Scripts**.
+
+After an update of Tessera, click **Update…** on the page **About and diagnostics**.
+
+Before you uninstall Tessera, click **Remove…** on the same page. This turns the script off and deletes its files.
+
+You can also use commands. Each command below asks before it makes a change. Add `--yes` to answer yes automatically.
 
 ```sh
 tessera kwin-script status    # Is the script installed, and does it match this build?
@@ -45,11 +57,7 @@ tessera kwin-script install   # Installs the script for your user.
 tessera kwin-script remove    # Deletes the script.
 ```
 
-1. Run `tessera kwin-script install`.
-2. Log out, then log in again. KWin then loads the script.
-3. Start Tessera.
-
-When KWin did not load the script, Tessera stops with this message: "the KWin Wayland integration script is absent or not connected".
+When the script is not installed, Tessera does not tile. It tells you that the integration is missing and how to install it. When the script starts, Tessera connects to it.
 
 ## User interface
 
@@ -70,10 +78,10 @@ Tiling, the built-in layouts, rules, shortcuts, the tray and the HUD are core fe
 |---|---|
 | Configuration | `$XDG_CONFIG_HOME/tessera/tessera.yml`. When `XDG_CONFIG_HOME` is not set: `~/.config/tessera/tessera.yml`. |
 | KWin script | `$XDG_DATA_HOME/kwin/scripts/tessera-kwin-wayland/`, usually under `~/.local/share` |
-| Log | `~/.local/state/tessera/logs/tessera.log`. In a terminal, Tessera writes the log only to the terminal. When the systemd user service runs Tessera, you can also read the messages with `journalctl --user -u tessera`. |
+| Log | `$XDG_STATE_HOME/tessera/logs/tessera.log`, usually under `~/.local/state`. In a terminal, Tessera writes the log only to the terminal. When the systemd user service runs Tessera, you can also read the messages with `journalctl --user -u tessera`. |
 
 ## Problems
 
-- Tessera says that the KWin script is absent or not connected. Run `tessera kwin-script install`, log out and log in again, then start Tessera.
+- Tessera says "The KDE Plasma integration is missing". Click **Install…** next to this message, or run `tessera kwin-script install`.
 - Tessera says that the installed script differs from the shipped script. Run `tessera kwin-script install` again.
-- Run `tessera --debug-info` and read the `backend-status` line before you report a problem.
+- Run `tessera --debug-info` before you report a problem.
