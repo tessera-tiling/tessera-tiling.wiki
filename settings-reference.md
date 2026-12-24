@@ -29,7 +29,7 @@ This page lists each setting of `tessera.yml`, except the shortcuts. For the pla
 | `mouse-follows-focus` | `true`, `false` | `false` | Whether the mouse cursor moves to the center of the newly focused window. |
 | `focus-follows-mouse` | `true`, `false` | `false` | Whether moving the mouse over a window shifts active focus to it. |
 | `mouse-swaps-windows` | `true`, `false` | `true` | Whether dragging a window onto another swaps their positions in the layout. |
-| `mouse-resizes-windows` | `true`, `false` | `true` | Whether dragging window borders resizes tiled window panes. |
+| `mouse-resizes-windows` | `true`, `false` | `true` | Whether dragging window borders resizes tiled window panes. Works on XFCE and macOS. |
 | `enables-layout-hud` | `true`, `false` | `true` | Whether the layout HUD overlay appears when cycling or selecting layouts. |
 | `enables-layout-hud-on-space-change` | `true`, `false` | `true` | Whether the layout HUD overlay appears when switching workspaces. |
 | `enables-window-count-hud` | `true`, `false` | `false` | Whether the layout HUD overlay shows the count of managed windows. |
