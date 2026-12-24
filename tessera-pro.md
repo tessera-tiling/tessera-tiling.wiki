@@ -17,6 +17,12 @@ Tiling stays free on all systems. Layouts, rules, shortcuts and the tray menu ne
 | [[Context profiles|context-profiles]] | Linux, macOS, Windows |
 | [[Window sessions|window-sessions]] | Linux, macOS, Windows |
 
+A layout preset keeps a layout, the main pane size and the main pane count under a name. To use presets, run these actions with [[tessera do|cli-and-diagnostics#do]]:
+
+- `save-preset-<name>` saves the current layout as a preset.
+- `apply-preset-<name>` uses the preset.
+- `delete-preset-<name>` deletes the preset. This also works without Pro.
+
 ## Without a license
 
 Without a license, Tessera shows no Pro items. In the **Pro** group of [[Preferences|preferences]], you see only **Activate**. This page lists the features of Pro. The other Pro pages, their search results, the custom layouts on the **Layouts** page and the Pro entries of the tray menu are not there.

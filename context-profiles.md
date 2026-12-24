@@ -4,7 +4,7 @@
 
 A context profile changes some settings while its conditions are true. A condition can be the connected monitors, the time, the application in focus or the network. When the conditions stop, Tessera goes back to your base configuration. Context profiles are a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows.
 
-A profile changes the settings in memory only. It does not write to `tessera.yml`. A change of profile does not close, minimize or reorder windows. Tessera arranges the windows again one time.
+A profile changes the settings in memory only. It does not write to `tessera.yml`. A change of profile does not close or reorder windows. It can minimize windows only when the profile sets a lower `window-max-count`. Tessera arranges the windows again one time.
 
 Without Pro, Tessera reads, checks and lists your profiles, but it applies none of them.
 
@@ -22,9 +22,9 @@ You need Tessera Pro for these steps.
 
 On Linux, the network condition uses the Wi-Fi name. On macOS, it uses the network interface, because macOS hides the Wi-Fi name. On Windows, the network condition is not available.
 
-The list shows the profiles in their order. The first profile whose conditions are true is active. A new profile goes to the top. To change the order, drag a profile, or click **Move up** or **Move down**.
+The list shows the profiles in their order. The first profile whose conditions are true is active. A new profile goes to the top. To change the order, drag a profile, or click **Move up** or **Move down**. Tessera then writes new `priority` numbers in the file.
 
-To change a profile, click **Edit profile**. To delete it, click **Delete profile** there and confirm. The editor shows the settings that you wrote by hand and does not change them. If a profile has an error, click **Fix…**. After you save it, it goes to the end of the list.
+To change a profile, click **Edit profile**. To delete it, click **Delete profile** there and confirm. The editor shows the settings that you wrote by hand and does not change them. Fields that Tessera does not know become comments in the file. If a profile has an error, click **Fix…**. After you save it, it goes to the end of the list.
 
 ## Write a profile in the file
 
@@ -52,7 +52,7 @@ profiles:
 ```
 
 - `name`: 1 to 64 characters. Use lowercase letters, digits and `-`. Each name must be different.
-- `priority`: a whole number. The default is 0.
+- `priority`: a whole number from 0 to 100. The default is 0.
 - `when`: one or more conditions. All conditions must be true. For "this or that", write two profiles.
 - `set`: the settings that the profile changes.
 
@@ -63,9 +63,11 @@ If a profile has an error, Tessera reports it and ignores the profile. The other
 | Condition | It is true when |
 |---|---|
 | `outputs` | `connected-all`: all monitors in the list are connected. `connected-any`: one or more of them are connected. `count-at-least` and `count-at-most`: the number of connected monitors. |
-| `time` | The local time is between `from` and `to` (`"HH:MM"`), on one of the `days` (`mon` to `sun`). If `to` is before `from`, the range goes past midnight. |
+| `time` | The local time is between `from` and `to` (`"HH:MM"`), on one of the `days` (`mon` to `sun`). If `to` is before `from`, the range goes past midnight and belongs to the day on which it starts. |
 | `focused-app` | The window in focus matches `pattern` (a glob) in `field`. |
 | `network` | `ssid`: the name of the Wi-Fi network matches the glob. `interface`: the name of the network interface matches the glob, for example `"enp*"`. |
+
+For `focused-app`, `field` is `wm_class` on X11, `app_id` on Wayland and `bundle_id` on macOS. On Windows, it is `process_name` or `app_user_model_id`. The value `any` compares all fields. The pattern is case-sensitive.
 
 In `connected-all` and `connected-any`, you can use a port, such as `DP-1`, or the name of a monitor, such as `del-a0b1-0012ab34`. A port matches each monitor that you connect to it. A name matches the monitor on each port. See [[Names of monitors|configuration#names-of-monitors]].
 
@@ -75,11 +77,13 @@ In `connected-all` and `connected-any`, you can use a port, such as `DP-1`, or t
 
 A profile with another key is not valid. A profile cannot change shortcuts, AI agents, language or theme.
 
-`output-layouts` sets a layout for a monitor. The value can be a layout key, a custom layout key or `preset:<name>`. When the profile stops, your own layout for the monitor comes back. If you select a layout on that monitor while the profile is active, your choice stays until the next profile change.
+`layouts` replaces your layout cycle. `rules-enabled` and `rules-disabled` are lists with the `id` of each rule, for example `rules-disabled: [chat]`.
+
+`output-layouts` sets a layout for a monitor. The value can be a layout key, a custom layout key or `preset:<name>`. When the profile stops, your own layout for the monitor comes back. If you select a layout on that monitor while the profile is active, your choice stays and becomes your own layout for the monitor.
 
 ## Which profile is active
 
-1. If you selected a profile yourself, it stays active until you select **Automatic** again.
+1. If you selected a profile yourself, it stays active until you select **Automatic** again or restart Tessera.
 2. If not, Tessera finds all valid profiles whose conditions are all true. The profile with the highest priority wins. If two profiles have the same priority, the first profile in the file wins. If no profile matches, the base configuration applies.
 
 Tessera waits until a change is stable before it changes the profile:
@@ -120,7 +124,7 @@ Add `--json` for JSON output.
 
 ## What Tessera can know on each system
 
-If Tessera cannot know a fact, a condition on that fact is false. `tessera profile status` lists each unknown fact and the reason.
+If Tessera cannot know a fact, a condition on that fact is false. `tessera profile status` shows "Known" or "Not yet observed" for each fact.
 
 | Fact | Linux | macOS | Windows |
 |---|---|---|---|

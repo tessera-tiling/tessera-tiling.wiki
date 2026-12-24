@@ -4,15 +4,15 @@
 
 Tessera has a Model Context Protocol (MCP) server. An AI agent that you configure can use it to read your windows. If you allow it, the agent can also arrange the windows. The server is off by default.
 
-The MCP server is a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows. Without Pro, Preferences shows no **AI agents** page, the server does not start and `tessera mcp` refuses to connect.
+The MCP server is a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows. Without Pro, Preferences shows no **AI Agents** page, the server does not start and `tessera mcp` refuses to connect.
 
 On GNOME and KDE Plasma, install the Shell extension or the KWin script first. Without a backend that serves the session, the MCP server does not work.
 
 ## Turn on the server
 
-1. Open the **AI agents** page of [[Preferences|preferences]].
-2. Turn on **Allow AI agents to connect**. The help text is "Off by default. Only agents you configure yourself can connect."
-3. Under **What an agent can do**, select a level for each subject.
+1. Open the **AI Agents** page of [[Preferences|preferences]].
+2. Turn on **Allow agents to connect**.
+3. Under **What an agent may do**, select a level for each subject.
 4. Select **Connect an agent…** and follow the steps for your agent.
 
 If the server cannot start, the page shows the reason and the button **Try again**.
@@ -39,11 +39,20 @@ You select one level for each subject. The levels apply to all agents.
 
 The subjects are **Windows**, **Layouts**, **Workspaces and monitors** and **Tessera settings**. On macOS and Windows, the third subject is **Monitors**. Open a subject to turn on or off each action.
 
+| Subject | **See** | **Change** |
+|---|---|---|
+| **Windows** | The open windows, without titles. | Focus, swap, float, pin and zoom windows. |
+| **Layouts** | The current layout and the presets. | Select a layout or a preset, and change sizes. |
+| **Workspaces and monitors** | The workspaces and the monitors. | Move windows between them. |
+| **Tessera settings** | Your rules and preferences. | Make rules and presets that stay saved. Turn tiling and presentation mode on or off. |
+
+When you turn on the server for the first time, each subject is on **See**. With **Change**, Tessera does not ask you before each action.
+
 The switch **Join changes** lets an agent send a maximum of 8 allowed changes in one request. Custom layouts and undo cannot be in such a request.
 
 You cannot turn off the last action, because an empty list allows all actions of the mode. To stop all agents, turn off the switch at the top of the page.
 
-In `tessera.yml`, the levels are the keys `mcp-mode` and `mcp-allowed-tools`. The mode `control` is necessary for **Change**. The list has the names of the allowed tools. The empty list `[]` allows all tools of the mode.
+In `tessera.yml`, the levels are the keys `mcp-mode` and `mcp-allowed-tools`. The mode `control` is necessary for **Change**. The list has the names of the allowed tools. The empty list `[]` allows all tools of the mode. If the list is not empty, agents can read your rules and preferences only when it also has `tessera://session/rules` and `tessera://config/current`.
 
 Tessera does not send window titles to agents. In the rules that an agent reads, Tessera replaces title patterns with `<redacted>`.
 
@@ -124,7 +133,6 @@ On Windows, use the full path of `tessera.exe`. The page copies this path for yo
 | Condition | Message |
 |---|---|
 | The server is off. | "the MCP server is off. Set mcp-enabled: true in the configuration" |
-| No backend serves the session. | "the MCP server needs a window-manager backend that serves this session" |
 | Tessera does not run, or the server did not start. | "the Tessera daemon is not running or its MCP listener did not start, so there is nothing to connect to" |
 | Tessera closed the connection. For example, 4 agents are already connected. | "the Tessera daemon closed the connection without answering. It may already serve its maximum number of MCP agents" |
 | The socket is not private to your user. | "the Tessera MCP socket is not trusted: …" |
@@ -148,7 +156,7 @@ Tessera keeps this list only in memory. It does not keep window titles, file pat
 
 ## Undo an agent change
 
-**Undo** restores the window arrangement from before the last change of an agent. It also works when the switch for agents is off. What you changed later stays as it is. Tessera keeps one arrangement for this. Agents can do the same with the tool `restore_last_arrangement`.
+**Undo** restores the layout, the main pane and the tiling switch from before the last change that an agent made to them. It does not move windows back or change their floating state. It also works when the switch for agents is off. What you changed later stays as it is. Tessera keeps one arrangement for this. Agents can do the same with the tool `restore_last_arrangement`.
 
 ## Security
 
