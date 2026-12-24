@@ -133,10 +133,10 @@ Tessera makes the name from the same data on Linux and Windows. The name of one 
 
 | Key | Type | Default | What it does |
 |---|---|---|---|
-| `focus-follows-mouse` | boolean | `false` | Gives the focus to the window below the pointer. |
-| `mouse-follows-focus` | boolean | `false` | Moves the pointer to the window that gets the focus. |
+| `focus-follows-mouse` | boolean | `false` | Gives the focus to the window below the pointer. Works on KDE Plasma, XFCE and macOS. |
+| `mouse-follows-focus` | boolean | `false` | Moves the pointer to the window that gets the focus. Works on XFCE and macOS. |
 | `mouse-swaps-windows` | boolean | `true` | When you drag a tiled window onto another, the two windows change positions. |
-| `mouse-resizes-windows` | boolean | `true` | When you drag the edge of a tiled window, the split changes. |
+| `mouse-resizes-windows` | boolean | `true` | When you drag the edge of a tiled window, the split changes. Works on XFCE and macOS. |
 | `window-resize-step` | number | `5.0` | The step of `expand-main` and `shrink-main`, in percent (1 to 100). |
 | `follow-space-thrown-windows` | boolean | `true` | When you send a window to another workspace, the focus goes with it. |
 | `follow-monitor-thrown-windows` | boolean | `false` | When you send a window to another monitor, the focus goes with it. |

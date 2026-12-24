@@ -167,7 +167,7 @@ Key names include letters, digits, `space`, `enter`, `comma`, `period`, `minus`,
 
 ## When a shortcut does not work
 
-The **Conflicts** filter and the text below each row tell you the cause.
+The **Conflicts** filter and the text below each row tell you the cause. On KDE Plasma, Tessera does not know when another application holds a combination. The page then shows no conflict, and the shortcut does nothing.
 
 | Message | What to do |
 |---|---|

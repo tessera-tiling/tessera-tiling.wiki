@@ -50,7 +50,7 @@ Turn on **Start at login** on the **Application** page of Preferences. See [[Sta
 See [[Configuration reference|configuration]].
 
 **A shortcut does nothing.**
-Another application can use the same keys. The **Shortcuts** page of Preferences shows conflicts. See [[Shortcuts|shortcuts]].
+Another application can use the same keys. The **Shortcuts** page of Preferences shows conflicts. On KDE Plasma, Tessera does not know when another application holds a combination. See [[Shortcuts|shortcuts]].
 
 **How do I stop Tessera from arranging one application?**
 Make a rule with **Keep floating**. See [[Rules|rules]].
