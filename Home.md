@@ -48,6 +48,7 @@ The free core has these features:
 - [[Rules|rules]]: What Tessera does with a window when it opens.
 - [[Shortcuts|shortcuts]]: The actions and their keys.
 - [[Tray and HUD|tray-and-hud]]: The tray menu and the notices.
+- [[Accessibility|accessibility]]: Keyboard, screen reader, contrast and motion.
 - [[Configuration reference|configuration]]: The keys of `tessera.yml`.
 
 ## Tessera Pro

@@ -12,6 +12,7 @@
 - [[Rules|rules]]
 - [[Shortcuts|shortcuts]]
 - [[Tray and HUD|tray-and-hud]]
+- [[Accessibility|accessibility]]
 - [[Custom JavaScript layouts|custom-layouts]]
 - [[AI agents|ai-agents]]
 - [[Start at login|start-at-login]]
