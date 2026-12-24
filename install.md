@@ -212,7 +212,7 @@ On a new installation, Tessera opens a welcome window. A picture compares free w
 
 If a part is missing, for example the GNOME extension or the permission on macOS, the window names it. Its main button then helps you to add the part.
 
-To go back to the original positions of the windows, select **Put my windows back** in the tray menu. If you already have a `tessera.yml`, the welcome window does not open.
+To go back to the original positions of the windows, select **Stop arranging and put windows back** in the tray menu. If you already have a `tessera.yml`, the welcome window does not open.
 
 ```sh
 tessera --preferences   # opens Preferences

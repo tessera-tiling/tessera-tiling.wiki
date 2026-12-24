@@ -86,7 +86,7 @@ You can give each of these actions a shortcut.
 |---|---|
 | `enable-tiling` | Enable window organization |
 | `disable-tiling` | Disable window organization |
-| `restore-window-positions` | Put my windows back |
+| `restore-window-positions` | Stop arranging and put windows back |
 | `toggle-new-windows-to-main` | Open new windows in the main pane |
 | `increase-window-max-count` | Increase maximum window count |
 | `decrease-window-max-count` | Decrease maximum window count |

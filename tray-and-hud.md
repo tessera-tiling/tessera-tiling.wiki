@@ -16,10 +16,10 @@ Click the icon to open the menu. The menu shows these items, in this order:
 
 1. **State line**: the organization state and the current layout, for example "Organization active · Main on left". When organization is off, the line starts with "Organization disabled".
 2. **Arrange windows**: a check box. It turns window organization on or off.
-3. **Layout: *layout***: a submenu with the layouts of your cycle and your custom layouts. Click a layout to use it. When Tessera knows the current workspace or monitor, the title is "Layout in *place*". Without a Pro license, the submenu has only built-in layouts.
-4. **Profile**: a submenu with **Automatic** and the names of your [[context profiles|context-profiles]]. Tessera shows this submenu only when Pro is active.
-5. **Reorganize windows now**: arranges all windows again.
-6. **Put my windows back**: puts each window that Tessera moved back to its position and size from before Tessera, and turns organization off. See [Put your windows back](#put-your-windows-back).
+3. **Stop arranging and put windows back**: puts each window that Tessera moved back to its position and size from before Tessera, and turns organization off. You cannot click it when no window has a position to go back to. See [Put your windows back](#put-your-windows-back).
+4. **Layout: *layout***: a submenu with the layouts of your cycle and your custom layouts. Click a layout to use it. When Tessera knows the current workspace or monitor, the title is "Layout in *place*". Without a Pro license, the submenu has only built-in layouts.
+5. **Profile**: a submenu with **Automatic** and the names of your [[context profiles|context-profiles]]. Tessera shows this submenu only when Pro is active.
+6. **Reorganize windows now**: arranges all windows again.
 7. **Restore session**: a submenu with your saved [[window sessions|window-sessions]]. Tessera shows this submenu only when Pro is active and the system supports window sessions.
 8. **Shortcuts on screen**: shows your shortcuts on top of your windows. See [[Shortcuts|shortcuts]].
 9. **Preferences…**: opens [[Preferences|preferences]].
@@ -34,7 +34,7 @@ The tooltip of the icon shows the same state, for example "Tessera: Organization
 
 ### Put your windows back
 
-**Put my windows back** returns each window that Tessera moved to the position and size that it had before. Tessera does not move a window that only you moved. If a window was on a monitor that is not connected now, it goes to the nearest monitor.
+**Stop arranging and put windows back** returns each window that Tessera moved to the position and size that it had before. Tessera does not move a window that only you moved. If a window was on a monitor that is not connected now, it goes to the nearest monitor.
 
 The command also turns organization off. To turn it on again, click **Arrange again** in the notice, or select **Arrange windows** in the tray menu.
 
