@@ -38,7 +38,7 @@ The tooltip of the icon shows the same state, for example "Tessera: Organization
 
 The command also turns organization off. To turn it on again, click **Arrange again** in the notice, or select **Arrange windows** in the tray menu.
 
-You can also run `tessera do restore-window-positions`. To give the command a shortcut, open the **Shortcuts** page of [[Preferences|preferences]] and look in the group **Session**. The command has no default shortcut.
+You can also run `tessera do restore-window-positions`, but not on macOS. To give the command a shortcut, open the **Shortcuts** page of [[Preferences|preferences]] and look in the group **Session**. The command has no default shortcut.
 
 The command also works after a crash or a restart of Tessera. Tessera then finds a window by its application and its last position and size. If you moved a window while Tessera did not run, Tessera uses the new place as the original place. Tessera stores these positions only on this computer, without window titles.
 
@@ -60,6 +60,8 @@ Without the icon, use [[shortcuts|shortcuts]], or run `tessera --preferences` to
 ### The menu on Linux
 
 On Linux, the panel shows the icon through the StatusNotifierItem service. On GNOME, the Tessera Shell extension shows the indicator in the top bar. See [[GNOME (Wayland)|profile-gnome-wayland]].
+
+On GNOME and KDE Plasma, Tessera needs its integration to arrange windows. While it is missing, old or off, the menu shows another item in the place of **Arrange windows**. This item is **Install the integration…**, **Update the integration…** or **Turn on the integration…**. See [[Areas and windows|preferences#areas-and-windows]].
 
 ![Tray menu on XFCE, light theme](images/screenshots/xfce-x11/light/tray-menu.png)
 
@@ -93,7 +95,7 @@ Open the **Application** page of [[Preferences|preferences]]. Go to the **Notice
 | **Show notices in** | System notifications | Selects system notifications or the HUD. | `notification-style` (`system` or `hud`) |
 | **Display duration** | 1200 ms | Sets how long the HUD stays on screen. The range is 600 to 5000 ms. | `hud-duration-ms` |
 | **When switching layouts** | On | Shows the name of the new layout. | `enables-layout-hud` |
-| **When switching workspaces** | On | Shows the name of the workspace when you change workspaces. | `enables-layout-hud-on-space-change` |
+| **When switching workspaces** | On | Shows the layout of the workspace when you change workspaces. | `enables-layout-hud-on-space-change` |
 | **Include window count** | Off | Adds the number of organized windows. | `enables-window-count-hud` |
 | **Test notice** | | Shows a sample notice now, in the place you selected. | |
 
@@ -103,7 +105,7 @@ Tessera also shows a notice for these events:
 
 - The window manager adjusts or rejects the size that Tessera requests.
 - Tessera cannot place a window.
-- A workspace reaches its window limit (`window-max-count`). See [[Layouts|layouts]].
+- The windows do not fit on a monitor. See [[Layouts|layouts#window-limit]].
 - A window cannot fit its size limits and floats.
 - The number of connected [[AI agents|ai-agents]] changes.
 - The [[context profile|context-profiles]] changes.
@@ -113,6 +115,8 @@ Tessera also shows a notice for these events:
 - Tessera cannot save the window sizes and layouts.
 - The system refuses a shortcut, or Tessera ignores a setting in `tessera.yml`.
 - The first arrangement of the windows fails.
+
+In presentation mode, Tessera shows no notices. Run `tessera do toggle-presentation-mode` to turn this mode on or off, or give the action a [[shortcut|shortcuts]].
 
 ![On-screen notice on GNOME, light theme](images/screenshots/gnome-wayland/light/on-screen-notice.png)
 
