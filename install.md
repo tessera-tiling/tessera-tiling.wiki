@@ -110,11 +110,12 @@ The Flatpak needs the `org.gnome.Platform//51` runtime from Flathub. If you need
 
 ## macOS
 
-> **Read this before you install.** From version 1.0.0-beta.4 on, the macOS release has a Developer ID signature and Apple notarizes it. This applies to the `.dmg`, the `.zip` and the Homebrew cask.
+> **Read this before you install.** The macOS release has an ad-hoc signature. Apple does not notarize it, unless the release notes say so. The first time you open Tessera, macOS blocks it. This applies to the `.dmg`, the `.zip` and the Homebrew cask.
 >
-> 1. Open Tessera. macOS tells you that the app comes from the internet. Click **Open**.
-> 2. Give Tessera its permission in **Privacy & Security > System & App Protection Override**. On macOS 27.0 to 27.2, the name is **Device Control and Data Access**. Without this permission, Tessera cannot move windows. macOS shows strong warnings. "What Tessera accesses" on [[macOS|profile-macos]] tells you what Tessera does with the permission, and the steps.
-> 3. If you used version 1.0.0-beta.3 or older, give the permission again one time, because the signature changed in 1.0.0-beta.4. Remove Tessera from the list of the permission, then add it again.
+> 1. Open Tessera one time. macOS refuses it.
+> 2. Open **System Settings > Privacy & Security**. In **Security**, click **Open Anyway** for Tessera. See Apple's guide [Open a Mac app from an unknown developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
+> 3. Give Tessera its permission in **Privacy & Security > System & App Protection Override**. On macOS 27.0 to 27.2, the name is **Device Control and Data Access**. Without this permission, Tessera cannot move windows. macOS shows strong warnings. "What Tessera accesses" on [[macOS|profile-macos]] tells you what Tessera does with the permission, and the steps.
+> 4. After each update, give the permission again. The ad-hoc signature changes with each version, so macOS ignores the old permission. Remove Tessera from the list of the permission, then add it again.
 
 Install with Homebrew:
 
