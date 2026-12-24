@@ -30,10 +30,10 @@ From [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). See [[Installation
 Check the signature of `SHA256SUMS`, then check your file against `SHA256SUMS`. See "Check a download" on [[Installation and channels|install]].
 
 **macOS does not open Tessera.**
-The release has no Apple notarization. Click **Open Anyway** in **System Settings > Privacy & Security**. See [[Installation and channels|install]] and [[macOS|profile-macos]].
+Versions before 1.0.0-beta.4 have no Apple notarization. Install the current version. See [[Installation and channels|install]].
 
 **After an update on macOS, Tessera does not move windows.**
-Give the permission again after each update. See [[macOS|profile-macos]] and [[Upgrading|upgrading]].
+If you used version 1.0.0-beta.3 or older, give the permission again one time, because the signature changed in 1.0.0-beta.4. See [[macOS|profile-macos]] and [[Upgrading|upgrading]].
 
 **Why does macOS show five warnings for Tessera?**
 They tell you what the permission allows, not what Tessera does. macOS shows the same warnings for each app that asks for this permission. See "What Tessera accesses" on [[macOS|profile-macos]].

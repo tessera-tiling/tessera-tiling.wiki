@@ -4,7 +4,7 @@
 
 This page describes the `macos` profile: macOS on Apple silicon (arm64). The macOS backend is verified, not experimental.
 
-> **Read this before you install.** A release without a Developer ID signature has an ad-hoc signature and is not notarized. The release notes tell you which signature a release has. macOS blocks an ad-hoc signed app the first time you open it. Choose **Open Anyway** in System Settings > Privacy & Security ([Apple's steps](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac)). Then give Tessera its permission. "What Tessera accesses" on this page tells you how, and what Tessera does with it.
+> **Read this before you install.** From version 1.0.0-beta.4 on, Tessera has a Developer ID signature and Apple notarizes it. Older versions have an ad-hoc signature, and macOS blocks them the first time you open them. After the installation, give Tessera its permission. "What Tessera accesses" on this page tells you how, and what Tessera does with it.
 
 ## What you need
 
@@ -70,7 +70,7 @@ Tessera checks the permission again while it runs. When you remove the permissio
 
 ### After an update
 
-macOS connects the permission to the app identifier `app.tesseratiling.Tessera` and to the code signature. An ad-hoc signature changes with each version. Thus, after each update of an ad-hoc signed release, give the permission again:
+macOS connects the permission to the app identifier `app.tesseratiling.Tessera` and to the code signature. The Developer ID signature stays the same from version to version, so the permission stays after an update. If you used version 1.0.0-beta.3 or older, give the permission again one time, because the signature changed in 1.0.0-beta.4.
 
 1. In the list of the permission, select Tessera and click **−**.
 2. Start Tessera.
@@ -110,7 +110,7 @@ At start, Tessera moves a configuration folder of an older version from `~/.conf
 - **Install:** Open the `.dmg` file and move `Tessera.app` to `/Applications`. Open the app, then allow it as this page tells you.
 - **First start:** On a new installation, Tessera opens the welcome window. Click **Give permission…** there if the permission is missing. No window moves before you click **Arrange my windows**. At later starts from Finder, Tessera opens Preferences. When it starts at login, it shows only the menu bar icon. If the permission is missing, the menu of the icon says so.
 - **Command line:** The `tessera` command is `/Applications/Tessera.app/Contents/MacOS/tessera`. To put it on your `PATH`, write that folder into `/etc/paths.d/tessera`, then open a new terminal.
-- **Update:** Quit Tessera from its menu bar icon. Replace the app in `/Applications`. Give the permission again.
+- **Update:** Quit Tessera from its menu bar icon. Replace the app in `/Applications`.
 - **Remove:** Turn off **Start at login**. Quit Tessera from the menu bar icon. In the list of the permission, select Tessera and click **−**. Move `Tessera.app` to the Trash. Then run these commands:
 
   ```sh
