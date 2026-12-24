@@ -207,7 +207,7 @@ These commands install, remove or check the integration for GNOME Shell or KWin.
 tessera mcp
 ```
 
-Connects standard input and standard output to the MCP server of the running Tessera. An AI client uses this command. It needs Tessera Pro. The server uses the socket `$XDG_RUNTIME_DIR/tessera/mcp.sock` on Linux, the socket `$TMPDIR/tessera/mcp.sock` on macOS and a named pipe on Windows. Read [[AI agents|ai-agents]].
+Connects standard input and standard output to the MCP server of the running Tessera. An AI client uses this command. It needs Tessera Pro. The server uses the socket `$XDG_RUNTIME_DIR/tessera/mcp.sock` on Linux, the socket `~/Library/Application Support/Tessera/Run/tessera/mcp.sock` on macOS and a named pipe on Windows. Read [[AI agents|ai-agents]].
 
 ## Shell completions and manual page
 
