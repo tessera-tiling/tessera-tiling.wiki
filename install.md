@@ -18,7 +18,7 @@ XFCE on X11, GNOME and KDE Plasma on Wayland, macOS and Windows 11 are verified.
 
 ## Where the downloads come from
 
-Download Tessera from [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). That page lists all install methods and all files of the current release, with `SHA256SUMS` and its signature. The same files are on each GitHub release of `tessera-tiling/tessera-tiling`. Tessera is in beta. The current version is 1.0.0-beta.1.
+Download Tessera from [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). That page lists all install methods and all files of the current release, with `SHA256SUMS` and its signature. The same files are on each GitHub release of `tessera-tiling/tessera-tiling`. Tessera is in beta. The current version is 1.0.0-beta.3.
 
 | Channel | Status |
 |---|---|
@@ -183,7 +183,7 @@ The GTK interface is a plugin file, `libtessera_ui_plugin_gtk.so`. The `tessera`
 
 This command builds the free core. The build has no [[Tessera Pro|tessera-pro]] features, even with a license key. The release packages have them.
 
-The source of the Pro features is in the folder `crates/tessera-pro/` of the branch `beta`. The source of version 1.0.0-beta.1 does not have this folder. To build Tessera with the Pro features:
+The source of the Pro features is in the folder `crates/tessera-pro/` of the branch `beta`, from version 1.0.0-beta.2 on. To build Tessera with the Pro features:
 
 ```sh
 git switch beta
