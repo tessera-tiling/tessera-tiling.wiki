@@ -73,7 +73,8 @@ The card in the middle of the monitor stays for 1.2 seconds. You can set up to 5
 | GNOME | The notice card takes the keyboard while it is on the screen. Keys that you press in that time do not go to your window. |
 | XFCE | When a question opened, the screen reader was silent in the last check. The question was changed after that check, and nobody has heard it since. |
 | GNOME, XFCE | On some pages, **Tab** stops one more time before a button. |
-| XFCE, KDE Plasma | Orca did not read the notice card in the last check. The card was changed after that check, and nobody has heard it since. |
+| GNOME, XFCE | A screen reader can miss the announcement of the notice card that shows the current layout. |
+| KDE Plasma | Orca did not read the notice card in the last check. The card was changed after that check, and nobody has heard it since. |
 | KDE Plasma | When you press **Tab**, the page does not always scroll to the control. |
 | KDE Plasma | A row of the sidebar does not open from the screen reader. |
 | KDE Plasma | High contrast does not change the notice card and the shortcuts panel. |
@@ -88,9 +89,9 @@ The card in the middle of the monitor stays for 1.2 seconds. You can set up to 5
 
 These parts were not checked:
 
-- The two buttons of the first window that Tessera shows, with only the keyboard. On macOS and Windows, no part of that window was checked with the keyboard.
+- The first window that Tessera shows, with only the keyboard, on macOS and Windows. On GNOME and XFCE, a test uses **Tab**, **Space** and **Esc** there, but not the two buttons. On KDE Plasma, it uses only **Esc**.
 - The tray menu, with only the keyboard.
-- The notice card on GNOME, macOS and Windows, with a screen reader.
+- The notice card on macOS and Windows, with a screen reader.
 - The shortcuts panel on GNOME and macOS, with only the keyboard.
 - The names of the items in the **Move** menu on GNOME and XFCE. They were empty on December 14, 2026.
 
