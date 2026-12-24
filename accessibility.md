@@ -27,8 +27,8 @@ These parts were heard with the Orca screen reader in December 2026, in developm
 | The name of the Preferences window | Yes | Yes | Yes |
 | The reason why a control is off | Yes | Yes | Yes |
 | The new place of a layout that you move | Yes | Yes | Yes |
-| The results of the search | Yes | Yes | No |
-| A new shortcut after you record it | Not checked | Yes | Only "Saved", not the keys |
+| The results of the search | Yes | Yes | Not checked since the repair |
+| A new shortcut after you record it | Not checked | Yes | Not checked since the repair |
 
 On macOS and Windows, nobody has made a full check with VoiceOver or Narrator. Automatic tests check the names of the controls there.
 
@@ -68,14 +68,10 @@ The card in the middle of the monitor stays for 1.2 seconds. You can set up to 5
 
 | System | Problem |
 |---|---|
-| All systems | The shortcuts panel shows the keys for "previous" and "next" in the reverse order. This concerns the focus, the swap of windows and the move to a monitor. |
-| GNOME | When a question opens, the screen reader stays silent. |
-| GNOME | The notice card takes the keyboard while it is on the screen. Keys that you press in that time do not go to your window. |
-| XFCE | When a question opened, the screen reader was silent in the last check. The question was changed after that check, and nobody has heard it since. |
+| XFCE | When the same question opens again, the screen reader says its title twice. |
 | GNOME, XFCE | On some pages, **Tab** stops one more time before a button. |
 | GNOME, XFCE | A screen reader can miss the announcement of the notice card that shows the current layout. |
 | KDE Plasma | Orca did not read the notice card in the last check. The card was changed after that check, and nobody has heard it since. |
-| KDE Plasma | When you press **Tab**, the page does not always scroll to the control. |
 | KDE Plasma | A row of the sidebar does not open from the screen reader. |
 | KDE Plasma | High contrast does not change the notice card and the shortcuts panel. |
 | KDE Plasma | On **Window sessions**, after you record a shortcut, **Space** does not start a new recording. Press **Tab** first. |
@@ -89,6 +85,7 @@ The card in the middle of the monitor stays for 1.2 seconds. You can set up to 5
 
 These parts were not checked:
 
+- On KDE Plasma, the scroll of a page to the control that you reach with **Tab**. It was repaired, and only an automatic test has checked it since.
 - The first window that Tessera shows, with only the keyboard, on macOS and Windows. On GNOME and XFCE, a test uses **Tab**, **Space** and **Esc** there, but not the two buttons. On KDE Plasma, it uses only **Esc**.
 - The tray menu, with only the keyboard.
 - The notice card on macOS and Windows, with a screen reader.
