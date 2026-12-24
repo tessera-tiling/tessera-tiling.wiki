@@ -164,7 +164,7 @@ Each release has `SHA256SUMS` and `SHA256SUMS.asc`. `SHA256SUMS.asc` is a GPG si
    sha256sum -c --ignore-missing SHA256SUMS
    ```
 
-   On macOS, use `shasum -a 256 -c SHA256SUMS`.
+   On macOS, use `shasum -a 256 -c --ignore-missing SHA256SUMS`.
 
 ## Build from source
 

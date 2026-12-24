@@ -27,7 +27,7 @@ There are two programs:
 
 ## Security warnings at install
 
-Tessera asks for no extra permission and installs no system integration.
+The `.msi` installs Tessera for all users, so Windows asks for administrator permission. Tessera itself asks for no extra permission and installs no system integration.
 
 The Windows files have no Authenticode signature. Thus, Windows SmartScreen shows a warning the first time that you run or install them. Do these steps:
 
@@ -42,7 +42,7 @@ The Windows files have no Authenticode signature. Thus, Windows SmartScreen show
 
 ## Core and Pro
 
-Tiling, the built-in layouts, rules, shortcuts, the tray and the HUD are core features. They are free. These features need [[Tessera Pro|tessera-pro]]: custom JavaScript layouts, AI agents (MCP), context profiles, window sessions, config sync, layout presets, and the license and its seats.
+Tiling, the built-in layouts, rules, shortcuts, the tray and the HUD are core features. They are free. These features need [[Tessera Pro|tessera-pro]]: custom JavaScript layouts, AI agents (MCP), context profiles, window sessions, config sync and layout presets.
 
 ## Where files are
 
