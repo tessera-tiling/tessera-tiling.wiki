@@ -18,7 +18,7 @@ XFCE on X11, GNOME and KDE Plasma on Wayland, macOS and Windows 11 are verified.
 
 ## Where the downloads come from
 
-Download Tessera from [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). That page lists all install methods and all files of the current release, with `SHA256SUMS` and its signature. The same files are on each GitHub release of `tessera-tiling/tessera-tiling`. Tessera is in beta. The current version is 1.0.0-beta.4.
+Download Tessera from [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). That page lists all install methods and all files of the current release, with `SHA256SUMS` and its signature. The same files are on each GitHub release of `tessera-tiling/tessera-tiling`. Tessera is in beta. The current version is 1.0.0-beta.5.
 
 | Channel | Status |
 |---|---|
@@ -174,7 +174,7 @@ The source repository is `tessera-tiling/tessera-tiling`. You need Rust 1.100 or
 ```sh
 git clone https://github.com/tessera-tiling/tessera-tiling.git
 cd tessera-tiling
-git checkout 1.0.0-beta.4
+git checkout 1.0.0-beta.5
 cargo build -p tessera-app -p tessera-ui-plugin-gtk
 TESSERA_UI_PLUGIN_DIR="$PWD/target/debug" target/debug/tessera
 ```
