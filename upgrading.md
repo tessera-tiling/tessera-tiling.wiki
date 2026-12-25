@@ -33,36 +33,29 @@ If you use the systemd user service, restart it after the update:
 systemctl --user restart tessera
 ```
 
-## macOS: the configuration folder moved
+## macOS and Windows: the configuration moved to `~/.config`
 
-Old versions kept the configuration in `~/.config/tessera`. If `XDG_CONFIG_HOME` had an absolute path, they used `$XDG_CONFIG_HOME/tessera`. Now Tessera uses only this folder:
+Tessera keeps the configuration in one folder on every system:
 
 ```text
-~/Library/Application Support/Tessera/
+~/.config/tessera/
 ```
 
-The XDG variables now only tell Tessera which old folder to move.
+When `XDG_CONFIG_HOME` holds an absolute path, the folder is `$XDG_CONFIG_HOME/tessera/`. Earlier releases used `~/Library/Application Support/Tessera` on macOS and `%APPDATA%\Tessera` on Windows.
 
-**When Tessera moves the files.** Tessera does the move when it opens Preferences, runs in the background, or runs a `tessera service` or `tessera mcp` command. Other commands move nothing. Tessera moves the files when the old folder has a `tessera.yml` and the new folder has none.
+**When Tessera moves the files.** The desktop program moves them when it starts and the new folder has no `tessera.yml`. Commands move nothing. Until the move, they read the former file.
 
-**What Tessera moves.** Tessera moves all entries of the old folder, including the `layouts` folder. The moved entries replace entries with the same name in the new folder. Tessera moves `tessera.yml` last. If the move stops, the next start continues it.
+**What Tessera moves.** Tessera moves `tessera.yml`, the `layouts` folder and its first start records. The licence, the state and the logs stay where they are. Tessera moves `tessera.yml` last, so the next start continues a move that stopped. It never replaces a file in the new folder.
 
-**Links.** If the old folder is a link, or is in a linked folder, Tessera does not empty it. The files stay in their place. Tessera makes a link to each entry from the new folder.
+**Links.** A linked file stays a link to the same file. If the former folder is a link, or is in a linked folder, its files stay in place and Tessera links them from the new folder.
 
-**When both folders have a `tessera.yml`.** Tessera uses the new file. It does not change the old folder. Copy the settings that you need into `~/Library/Application Support/Tessera/tessera.yml`. Then delete the old folder yourself. Tessera never merges two files.
+**When both folders have a `tessera.yml`.** Tessera uses the file in the new folder. It changes neither file and writes a warning that names both folders.
 
-**If the move fails.** Tessera stops and shows `The configuration could not be moved to its new folder`. The entries that Tessera did not move stay in the old folder. Correct the cause, for example a permission. Then start Tessera again.
+**If the move fails.** Tessera stops and says that it could not move the configuration. It deletes nothing. Correct the cause, for example a permission. Then start Tessera again.
 
 If Tessera asks for permission after an update, follow [[Give the permission|profile-macos#give-the-permission]].
 
 ## Windows
-
-Tessera reads `%APPDATA%\Tessera\tessera.yml`. An old version can have a file in `%USERPROFILE%\.config\tessera\tessera.yml`.
-
-- If only the old file exists, Tessera continues to use it.
-- If both files exist, Tessera does not start. It shows the two paths. Set `XDG_CONFIG_HOME` to choose one, or delete one file.
-
-Tessera never moves or copies these files.
 
 The Windows files have no Authenticode signature. After an update, SmartScreen can show a warning again. Check the download. Then click **More info > Run anyway**. For the portable `.zip`, quit Tessera, unblock the new `.zip` file, and replace the extracted files.
 

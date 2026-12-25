@@ -10,19 +10,9 @@ For each setting with its values, its default and its description, see [[Setting
 
 ## The file
 
-| System | Path |
-|---|---|
-| Linux | `$XDG_CONFIG_HOME/tessera/tessera.yml`. Without `XDG_CONFIG_HOME`, the path is `~/.config/tessera/tessera.yml`. |
-| macOS | `~/Library/Application Support/Tessera/tessera.yml` |
-| Windows | See the list below. |
+The file is in the same place on every system: `~/.config/tessera/tessera.yml`. When `XDG_CONFIG_HOME` holds an absolute path: `$XDG_CONFIG_HOME/tessera/tessera.yml`. On Windows, `~` is `%USERPROFILE%`.
 
-On Windows, Tessera uses the first of these folders that applies:
-
-1. `%XDG_CONFIG_HOME%\tessera`, if `XDG_CONFIG_HOME` is set to an absolute path.
-2. `%HOME%\.config\tessera`, if a `tessera.yml` file is already there.
-3. `%APPDATA%\Tessera`.
-
-If folder 1 does not apply and a `tessera.yml` file is in both folders 2 and 3, Tessera does not start. Keep one file and remove the other.
+Earlier releases used another folder on macOS and Windows. Read [[Upgrading|upgrading]].
 
 Rules for the file:
 

@@ -230,6 +230,6 @@ The Linux packages include these files:
 | `RUST_LOG` | A `tracing` filter, for example `RUST_LOG=tessera_app=debug`. It has priority over `--verbose`. |
 | `TESSERA_OPERATION_TRACE_DIR` | A folder. Tessera writes timing traces of window operations into it. |
 | `TESSERA_OPERATION_TRACE_NAME` | The name part of the trace file when `TESSERA_OPERATION_TRACE_DIR` is set. |
-| `XDG_CONFIG_HOME` | Changes the configuration folder on Linux and Windows. macOS ignores it. |
+| `XDG_CONFIG_HOME` | Changes the configuration folder on every system, when it holds an absolute path. |
 
 The configuration path for each system is on its profile page: [[XFCE (X11)|profile-xfce-x11]], [[macOS|profile-macos]] and [[Windows|profile-windows]].

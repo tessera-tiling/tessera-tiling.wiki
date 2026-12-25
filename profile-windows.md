@@ -48,17 +48,13 @@ Tiling, the built-in layouts, rules, shortcuts, the tray and the HUD are core fe
 
 | What | Where |
 |---|---|
-| Configuration | `%APPDATA%\Tessera\tessera.yml`. Read the rules below. |
+| Configuration | `%USERPROFILE%\.config\tessera\tessera.yml`. Read the rules below. |
 | Log | `%LOCALAPPDATA%\Tessera\Logs\tessera.log` |
 | State | `%LOCALAPPDATA%\Tessera` |
 
-Tessera selects the configuration file in this order:
+When `XDG_CONFIG_HOME` holds an absolute path, the file is `%XDG_CONFIG_HOME%\tessera\tessera.yml`.
 
-1. When `XDG_CONFIG_HOME` is set to an absolute path: `%XDG_CONFIG_HOME%\tessera\tessera.yml`.
-2. When `%USERPROFILE%\.config\tessera\tessera.yml` exists: that file.
-3. Else: `%APPDATA%\Tessera\tessera.yml`.
-
-When the files of step 2 and step 3 both exist, Tessera does not start. It shows the two paths. Set `XDG_CONFIG_HOME`, or remove one of the files. Tessera does not copy or move a configuration file.
+Earlier releases used `%APPDATA%\Tessera`. The desktop program moves the configuration from there one time. Read [[Upgrading|upgrading]].
 
 ## Problems
 

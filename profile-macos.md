@@ -100,12 +100,12 @@ Tiling, the built-in layouts, rules, shortcuts, the tray and the HUD are core fe
 
 | What | Where |
 |---|---|
-| Configuration | `~/Library/Application Support/Tessera/tessera.yml`. The XDG variables do not change this path. |
+| Configuration | `~/.config/tessera/tessera.yml`. When `XDG_CONFIG_HOME` holds an absolute path: `$XDG_CONFIG_HOME/tessera/tessera.yml`. |
 | Custom layouts | The `layouts` folder next to `tessera.yml` |
 | Log | `~/Library/Logs/Tessera/tessera.log`. Read it in Console or with `tail -f`. |
 | Login item | **Start at login** in Preferences. Read [[Start at login|start-at-login]]. |
 
-At start, Tessera moves a configuration folder of an older version from `~/.config/tessera` to Application Support. Read [[Upgrading|upgrading]].
+The desktop program moves a configuration from `~/Library/Application Support/Tessera` to this folder one time. Read [[Upgrading|upgrading]].
 
 ## Install, update and remove
 
