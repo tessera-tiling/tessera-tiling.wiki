@@ -35,7 +35,7 @@ The crates that you work with:
 flowchart LR
     Factory["BackendFactory (id, serves, probe)"] --> Probe["Probe (OperationSet)"]
     Probe -->|"available / available_degraded"| Open["open(&Probe) -> SessionDriver"]
-    Open --> Core["Required: snapshot(), events(), screen_space()"]
+    Open --> Core["Required: snapshot(), events(), tick_fresh(), screen_space()"]
     Open --> Facets["Optional facets (geometry, focus, workspace, outputs, shortcuts, ...)"]
 ```
 
@@ -57,19 +57,20 @@ flowchart LR
 
 ### `SessionDriver` and facets
 
-`SessionDriver` is in `crates/tessera-backend/src/session.rs`. Three methods have no default:
+`SessionDriver` is in `crates/tessera-backend/src/session.rs`. Four methods have no default:
 
 - `snapshot()` returns the windows, the workspaces and the outputs.
 - `events()` returns the pending `BackendEvent` values. It must not block.
+- `tick_fresh()` is a `tick()` that always reads the windows from the session. When your `tick()` always does this, return `self.tick()`.
 - `screen_space()` tells which `ScreenSpace` the coordinates use.
 
-The other methods have defaults. Examples are `tick()`, `wake_fd()`, `next_deadline()`, `held_windows()`, `native_drag_tiling()`, `builtin_output()` and `output_storage_key()`.
+The other methods have defaults. Examples are `tick()`, `wake_fd()`, `next_deadline()`, `held_windows()`, `native_drag_tiling()`, `builtin_output()` and `output_handle()`.
 
 Each other capability is a facet. The facet traits are in `crates/tessera-backend/src/facets/`:
 
 | Module | Traits |
 |---|---|
-| `geometry.rs` | `GeometryRequest`, `GeometrySubmit`, `WindowMinimize`, `WindowMaximize`. A geometry result has a `GeometryStatus`: `Applied`, `Clamped` or `Rejected`. |
+| `geometry.rs` | `GeometryRequest`, `GeometrySubmit`, `WindowMinimize`, `WindowMaximize`. A geometry result has a `GeometryStatus`: `Applied`, `Clamped`, `Rejected` or `Suppressed`. |
 | `focus.rs` | `WindowFocusRead`, `WindowFocusRequest` |
 | `workspace.rs` | `WorkspaceEnumeration`, `WorkspaceActivation`, `WindowWorkspaceMove`, `WindowSticky` |
 | `outputs.rs` | `OutputEnumeration`, `OutputGeometry`, `PointerPosition` |
@@ -104,7 +105,7 @@ On Windows, the adapter uses per-monitor DPI awareness (`SetProcessDpiAwarenessC
 - Use `None` when the size is not known.
 - Use `Some(FrameExtents::default())` only when you know that the window has no border.
 
-The Windows adapter reads `DWMWA_EXTENDED_FRAME_BOUNDS` to find the visible frame of a window. The xfwm4 adapter reads `_NET_FRAME_EXTENTS` (`crates/tessera-backend-x11/src/xfwm4/decorations.rs`).
+The Windows adapter reads `DWMWA_EXTENDED_FRAME_BOUNDS` to find the visible frame of a window. The xfwm4 adapter reads `_NET_FRAME_EXTENTS` (`crates/tessera-backend-x11/src/xfwm4/ewmh/read.rs`).
 
 ## Rules that the tests check
 
@@ -115,8 +116,8 @@ The Windows adapter reads `DWMWA_EXTENDED_FRAME_BOUNDS` to find the visible fram
 ## Steps
 
 1. Make the crate `crates/tessera-backend-<name>`. Implement `BackendFactory` and `SessionDriver`. `Xfwm4BackendFactory` in `crates/tessera-backend-x11/src/adapter.rs` is the reference.
-2. In your factory, set `id()`, `aliases()`, `support_tier()` and `primary_identity_field()`. A new adapter starts as `SupportTier::Experimental`.
-3. Register the factory in `compiled_backends()` in the platform file of its OS under `crates/tessera-app/src/platform/`. Add the crate to `crates/tessera-app/Cargo.toml`. The registration must do nothing until a caller starts `probe` or `open`.
+2. In your factory, set `id()`, `aliases()`, `support_tier()` and `primary_identity_field()`. A new adapter starts as `SupportTier::Experimental`. Set this value yourself, because the default is `Verified`.
+3. Register the factory in `compiled_backends()` in the platform file of its OS under `crates/tessera-app/src/platform/`. Add the crate to `[workspace.dependencies]` in the root `Cargo.toml` and to `crates/tessera-app/Cargo.toml`. The registration must do nothing until a caller starts `probe` or `open`.
 4. If selection needs a compositor endpoint, add a function to `INTEGRATIONS` in `crates/tessera-app/src/platform/linux.rs`. `serve_kwin` and `connect_gnome` are the examples. The function must return at once for a session that the adapter does not serve.
 5. Add new unavailable reasons to `UnavailableReason` in `crates/tessera-backend/src/error.rs`. Add the text for each reason in `unavailable_reason_text` in `crates/tessera-app/src/error/reason_text.rs`. Add each message id to all 10 catalogs in `crates/tessera-i18n/i18n/<locale>/tessera.ftl`.
 6. Write the tests in the next section.
@@ -139,7 +140,7 @@ cargo nextest run --locked -p tessera-backend-<name>
 cargo nextest run --locked -p tessera-backend --test dependency_rules
 ```
 
-A test that opens a window must run under a private X server and session bus: `xvfb-run -a dbus-run-session -- cargo nextest run --locked …`. Never run it on your own desktop session. [[Development|development]] gives the other test rules.
+On Linux, a test that opens a window must run under a private X server and session bus: `xvfb-run -a dbus-run-session -- cargo nextest run --locked …`. Never run it on your own desktop session. [[Development|development]] gives the other test rules.
 
 ## Announcing support
 
@@ -156,6 +157,6 @@ Support depends only on public, documented platform APIs.
 
 Some adapters need code inside the compositor: a GNOME Shell extension or a KWin script. Tessera never installs or removes this code without the user.
 
-- The user installs and removes it with `tessera gnome-extension install|remove|status` or `tessera kwin-script install|remove|status`. The command asks for confirmation on the terminal. The `--yes` flag gives the consent in advance.
+- The user installs and removes it on the page **Areas and windows** of [[Preferences|preferences]], or with `tessera gnome-extension install|remove|status` or `tessera kwin-script install|remove|status`. The command asks for confirmation on the terminal. The `--yes` flag gives the consent in advance.
 - The adapter checks the handshake, the health and the version before it uses the integration. A missing or incompatible integration gives `UnavailableReason::IntegrationAbsent` or `UnavailableReason::IntegrationIncompatible`.
 - A persistent OS permission, such as macOS Accessibility, needs the consent of the user. Tessera checks the permission again while it runs. When the user removes the permission, the operation becomes unsupported.

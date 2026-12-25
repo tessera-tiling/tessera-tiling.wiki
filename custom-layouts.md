@@ -4,7 +4,7 @@
 
 A custom layout is a JavaScript file that tells Tessera where to put windows. Tessera runs the file in a separate worker process (`tessera-layout-worker`) with the QuickJS engine.
 
-Custom layouts are a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows. Without a license, Tessera keeps your files and your choice, but it arranges windows with a built-in layout. The tray menu then shows "Requires Pro" next to the custom layout.
+Custom layouts are a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows. Without a license, Tessera keeps your files and your choice, but it arranges windows with a built-in layout. The **Layouts** page and the tray menu then do not show custom layouts.
 
 ## Add a custom layout
 
@@ -13,6 +13,8 @@ Custom layouts are a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Win
 3. Next to **Layouts folder**, click **Open folder**.
 4. Put a `.js` file in this folder. The example on this page is a good start.
 5. If the layout does not show, click **Restart Tessera** in the **Help** submenu of the tray menu.
+
+The section shows **Valid** or **Error** next to each layout. For an error, it also shows the reason.
 
 The **Layouts folder** is the folder `layouts` next to `tessera.yml`. See [[Configuration reference|configuration]] for the location of `tessera.yml` on each system.
 
@@ -28,14 +30,16 @@ The file name without `.js` is the layout key. For example, `two-columns.js` has
 ## Select a custom layout
 
 - Click the layout in the **Layout** submenu of the [[tray menu|tray-and-hud]].
-- Add the layout to your cycle with **Add layout** on the **Layouts** page.
+- Run `tessera do select-custom-<key>`. This does not work on macOS.
 - On Linux, start the application action `select-custom-<key>`. For example:
 
 ```sh
 gapplication action app.tesseratiling.Tessera select-custom-two-columns
 ```
 
-Use only lowercase ASCII letters, digits and hyphens in the file name for this action.
+Use only ASCII letters, digits and hyphens in the file name for the Linux application action. The tray menu and `tessera do select-custom-<key>` also accept keys with underscores where those routes are available.
+
+The layout cycle can have only built-in layouts.
 
 ## Command line
 
@@ -43,7 +47,7 @@ Use only lowercase ASCII letters, digits and hyphens in the file name for this a
 |---|---|
 | `tessera layout new <name>` | Makes the file `<name>.js` in the layouts folder. The name can use `a-z`, `0-9`, `_` and `-`. The command never replaces a file. |
 | `tessera layout check <file>` | Runs the layout with 1 to 8 windows on a 1920x1080 screen. On success, it prints "OK: *file* (8 window counts verified)". |
-| `tessera layout watch <file>` | Checks the file each time it changes. Then it tells Tessera to load the layout again. |
+| `tessera layout watch <file>` | Checks the file each time it changes. If the file has no error, it tells Tessera to load the layout again. On macOS, it reports an error when it tries to reload Tessera. |
 
 These commands need a Pro license.
 
@@ -54,7 +58,7 @@ The file defines a global function `layout()`. The function returns an object wi
 | Property | Required | Meaning |
 |---|---|---|
 | `getFrameAssignments` | Yes | A function that returns a frame for each window. |
-| `name` | No | The display name. |
+| `name` | No | A note for you. Tessera shows the file name without `.js`. |
 | `initialState` | No | The first state of the layout. Use values that JSON can store. |
 | `extends` | No | The key of a built-in layout. Tessera gives its frames to `getFrameAssignments`. |
 | `updateWithChange` | No | A function that gets each change and returns the new state. |
@@ -107,7 +111,7 @@ Tessera keeps the state that your functions return, also when the worker starts 
 
 ## Complete example
 
-This layout puts one window on the full screen. With more windows, the first window takes the left column. The other windows stack in the right column, with a gap of one pixel.
+This layout puts one window on the full work area. With more windows, the first window takes the left column. The other windows stack in the right column. A one-pixel gap separates the columns.
 
 ```js
 function layout() {

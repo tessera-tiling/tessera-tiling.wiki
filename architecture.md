@@ -22,8 +22,8 @@ flowchart TD
     App --> Backend
     App --> UI
     App --> Ext
-    Backend --> Adapters
-    UI --> Providers
+    App --> Adapters --> Backend
+    Providers --> UI
 ```
 
 The dependencies always point to the pure domain crates:
@@ -53,6 +53,7 @@ The workspace builds the binaries `tessera` and `tessera-gui` from `tessera-app`
 | `sections`, `section_pages`, `pages` | The Preferences pages that the extension adds, with their state. |
 | `tray` | The entries that the extension adds to the tray menu. |
 | `icons` | The icons of the added pages and entries. |
+| `program_license` | The license of the program that Preferences shows. |
 
 `Extensions::none()` fills no port. With this value, a command that only an extension runs fails with `error-command-unavailable`. The `tessera` and `tessera-gui` binaries of `tessera-app` pass this value.
 
@@ -80,7 +81,7 @@ This table lists the crates of the core. They are under GPL-3.0-or-later. The GN
 | | `tessera-backend-macos` | macOS Accessibility (AX). |
 | | `tessera-backend-windows` | Win32, User32 and DWM on Windows. |
 | UI model | `tessera-ui` | Neutral Preferences model, UI provider registry, HUD text, tray and notifications. It also defines the plugin ABI. |
-| | `tessera-ui-tables` | Design values of each system (GNOME HIG, Xfce Greybird, libadwaita, AppKit, Win32). |
+| | `tessera-ui-tables` | Design values of each system (GNOME HIG, Xfce Greybird, libadwaita, Qt, iced, AppKit, Win32). |
 | UI providers | `tessera-ui-gtk-toolkit` | GTK 4 code that the GTK and libadwaita providers share. |
 | | `tessera-ui-gtk` | Plain GTK 4 provider. |
 | | `tessera-ui-adwaita` | libadwaita provider. Tessera loads libadwaita when it runs. |
@@ -111,11 +112,11 @@ The crates of Tessera Pro are in `crates/tessera-pro/`. They are under the Elast
 
 The tiling state is a pure state machine around `tessera_core::model::Session`. `Session` keeps five parts apart. Thus an assumption never replaces an observed fact.
 
-1. **Observed state:** `windows`, `outputs`, `workspaces`, `active_window`, `observed_seq` (`ObsSeq`) and `validity` (`SessionValidity`). Only `Session::observe` writes these fields.
-2. **User intent:** `intent` (`SessionIntent`). It holds the user actions that a later snapshot must show, for example a focus change, a workspace change or a layout change.
+1. **Observed state:** `windows`, `outputs`, `workspaces`, `active_window`, `observed_seq` (`ObsSeq`) and `validity` (`SessionValidity`). `Session::observe` writes these fields.
+2. **User intent:** `intent` (`SessionIntent`). It holds the user actions that a later snapshot must show, for example a focus change or a workspace change.
 3. **Model:** `areas`, one `Area` for each workspace and output. An area holds the window order, the weights, the BSP trees and the focus history. The model also holds `layouts` (`LayoutSlot` to `SlotLayout`) and `natural_sizes`.
-4. **Policy:** `policy: Arc<Policy>`. A configuration reload or a toggle replaces it in one step. It controls margins, gaps, minimum sizes, layout memory and window rules.
-5. **Placements:** The target `Rect` of each window, from one layout path (`compute`). Backend requests, overflow checks and diagnostic output use this result.
+4. **Policy:** `policy: Arc<Policy>`. A configuration reload or a toggle replaces it in one step. It controls margins, gaps, minimum sizes and layout memory.
+5. **Placements:** The target `Rect` of each window, from `Session::placements_for_output`. Backend requests, overflow checks and diagnostic output use this result.
 
 The flow of one tick:
 
@@ -123,7 +124,7 @@ The flow of one tick:
 flowchart TD
     Tick["Backend tick (events + snapshot)"] --> Capture["FrameConciliation::capture"]
     Capture --> Observe["Session::observe"]
-    Observe --> Command["apply_command(&mut Session, Command) -> Vec<Effect>"]
+    Observe --> Command["apply_command(&mut Session, Command) → Result#60;Applied, CoreError#62;"]
     Command --> Plan["FrameConciliation::plan_frames"]
     Plan --> Conciliate["LayoutConciliator::reconcile + Gate"]
     Conciliate --> Decision["Decision (released intents, corrections)"]
@@ -132,8 +133,8 @@ flowchart TD
     Settle -.-> Capture
 ```
 
-- **Commands and effects:** `apply_command` (`crates/tessera-core/src/commands.rs`) receives a `Command` and returns `Vec<Effect>`. `tessera-core` does no I/O. `tessera-app` applies each `Effect` to the backend or the UI.
-- **Observed confirmation:** A move or a resize is `Applied` only when a later snapshot shows the requested geometry.
+- **Commands and effects:** `apply_command` (`crates/tessera-core/src/commands.rs`) receives a `Command` and returns `Result<Applied, CoreError>`. On success, `Applied` holds the `Effect` values. `tessera-core` does no I/O. `tessera-app` applies each `Effect` to the backend or the UI.
+- **Observed confirmation:** A move or a resize is `Applied` only when the adapter reads the requested geometry from the session.
 
 ## LayoutConciliator
 
@@ -155,8 +156,8 @@ flowchart TD
 - **Planned placements:** It keeps the last placements of each output on the active workspace. A workspace change clears them. When you disconnect an output, its placements go away.
 - **Late outcomes:** Outcomes that arrive after the last snapshot wait in `unobserved_outcomes`. `capture` gives them to `LayoutConciliator::settle` before it reads the new snapshot.
 - **One executor:** `App::reconcile_at` gets `held_windows()` (pointer drags and drops), calls `FrameConciliation::reconcile` and executes each correction. This is the only path in `tessera-app` that sends geometry requests to the backend.
-- **Window limit:** `LimitIconified` records the windows that Tessera minimized because of the window limit. Tessera minimizes such a window only one time. Thus, when the user restores the window from the taskbar, Tessera does not minimize it again.
-- **Relayout debt:** `owe(RelayoutCause)` records the first reason for a relayout. `take_owed()` pays it on the next tick.
+- **Window limit:** `LimitIconified` records the windows that Tessera minimized because of the window limit. Tessera minimizes such a window only one time while the window stays over the limit. Thus, when the user restores the window from the taskbar, Tessera does not minimize it again.
+- **Relayout debt:** `owe(RelayoutCause)` records the first reason for a relayout. `take_owed()` pays it.
 
 ## Window decorations
 
@@ -164,33 +165,33 @@ flowchart TD
 
 - **Recovery without state:** When Tessera first sees a window, `DecorationPolicy` asks the backend to restore it if it is not tiled. The window holds its own restore data. Thus a new controller restores windows that a crashed controller left without title bars.
 - **Partial restore:** When a window is full screen or on another workspace, the adapter can return `OperationResult::Partial`. Tessera completes the restore when the window comes back.
-- **Timing:** After Tessera hides decorations, it waits `HIDE_SETTLE` (500 ms) before the next change. After failures, the wait starts at `RETRY_BASE` (1 s) and doubles a maximum of `RETRY_MAX_SHIFT` (6) times (`crates/tessera-core/src/timing.rs`).
-- **Restore at exit:** When Tessera stops, or when you change the setting, `restore_all` restores all windows in one pass.
+- **Timing:** After Tessera hides decorations, it waits until the session shows the change, but not longer than `HIDE_SETTLE` (500 ms). After failures, the wait starts at `RETRY_BASE` (1 s) and doubles a maximum of `RETRY_MAX_SHIFT` (6) times (`crates/tessera-core/src/timing.rs`).
+- **Restore at exit:** When Tessera stops, or when you change the setting, `restore_all` restores all windows.
 
 ## Overflow and window limit
 
 `crates/tessera-core/src/overflow.rs` and `crates/tessera-core/src/window_limit.rs` handle windows that do not fit:
 
 - **Learned minimum sizes (`LearnedMinimum`):** When the window manager keeps a window larger than its target, Tessera records the accepted size. The layout then uses it as the minimum.
-- **Overflow actions (`OverflowPolicy`):** When the minimum sizes do not fit in the output, Tessera uses `MoveToOutput`, `Float`, `ShrinkNeighbors` or `Minimize`.
+- **Overflow actions (`OverflowPolicy`):** When the minimum sizes do not fit in the output, Tessera uses one of these actions: `MoveToOutput`, `Float`, `ShrinkNeighbors` or `Minimize`.
 - **Window limit:** When `window_max_count` is not zero, Tessera minimizes the windows over the limit. `window_limit_range` keeps the main panes. `new_windows_to_main` decides which end of the order the oldest window is on.
 
 ## Window rules
 
 `should_float` (`crates/tessera-core/src/rules/float.rs`) decides if a window floats. Read [[Rules|rules]] for the user view.
 
-- Rules match an `IdentityField` (for example `WmClass`, `BundleId`, `ProcessName`, `AppUserModelId`, `AppId`) with case-insensitive `*` patterns.
+- Rules match an `IdentityField` (for example `WmClass`, `BundleId`, `ProcessName`, `AppUserModelId`, `AppId`) with `*` patterns. These patterns are case-sensitive. The patterns of the `id` key ignore case.
 - `window_titles` entries are regular expressions. They are case-sensitive and not anchored.
 
 ## Controller loop
 
 `crates/tessera-app/src/runtime/` runs the controller:
 
-- **Tick order (`poller.rs`):**
+- **Tick order (`poller/tick.rs`):**
   1. Read the pending `SignalIntent` (reload or stop).
   2. Apply the backend events. When `next_deadline()` is due, use `tick_fresh()`. An inventory read failure counts as a failed poll.
-  3. Count the failures in sequence. At `BACKEND_FAILURE_LIMIT` (10), `stop_after_backend_failure` restores the decorations and the original frames, tells the service manager, and stops the loop.
-  4. Run the queued tray actions (`TrayAction`).
+  3. Count the failures in sequence. At `BACKEND_FAILURE_LIMIT` (10), `stop_arranging` turns tiling off and Tessera shows a notice. When a service manager supervises Tessera, the loop then stops and the service manager starts Tessera again.
+  4. Run the queued tray actions (`TrayAction`), then the queued MCP jobs.
   5. Show the queued HUD messages and announcements.
   6. Update the tray menu and handle quit or relaunch.
 - **Wake state (`wakeup/machine.rs`):** `WakeState` decides when the loop sleeps or runs a tick. `HEARTBEAT` (1 s) is the longest sleep, so the watchdog continues. `next_wake` ignores a deadline at or before the start of the tick. Thus a past deadline does not cause a busy loop.
@@ -200,10 +201,10 @@ flowchart TD
 
 The backend integration uses ports and adapters. Read [[Adding a backend|adding-a-backend]] for the steps.
 
-- **Static registration:** `backend_registry()` (`crates/tessera-app/src/platform/entry.rs`) puts the adapters of the target OS into a `BackendRegistry`. There are no backend plugins. One adapter serves a session. An unknown or unavailable backend causes an error. Tessera does not silently use another backend.
+- **Static registration:** `backend_registry()` (`crates/tessera-app/src/platform/entry.rs`) puts the adapters of the target OS into a `BackendRegistry`. There are no backend plugins. One adapter serves a session. When the user requests an unknown or unavailable backend, selection fails. Tessera does not silently use another backend.
 - **Factory:** Each adapter implements `BackendFactory` (`crates/tessera-backend/src/registry.rs`). `probe()` examines the session without changes and returns an available `OperationSet`, a degraded set, or an `UnavailableReason`. `open()` returns a `Box<dyn SessionDriver>`.
-- **Facets:** `SessionDriver` (`crates/tessera-backend/src/session.rs`) requires only `snapshot()`, `events()` and `screen_space()`. All other capabilities are optional facets that return `None` by default. A missing operation returns an `UnsupportedReason`. It never returns a false success.
-- **Event queue:** `EventQueue` (`crates/tessera-backend/src/events/queue.rs`) holds a maximum of `EVENT_QUEUE_LIMIT` (4096) events. When it is full, it drops events in a fixed order and `ResyncTracker` asks for a full snapshot.
+- **Facets:** `SessionDriver` (`crates/tessera-backend/src/session.rs`) requires only `snapshot()`, `events()`, `tick_fresh()` and `screen_space()`. All other capabilities are optional facets that return `None` by default. A missing operation returns an `UnsupportedReason`. It never returns a false success.
+- **Event queue:** `EventQueue` (`crates/tessera-backend/src/events/queue.rs`) starts to drop events at `EVENT_QUEUE_LIMIT` (4096). Its `Eviction` policy decides which event goes first. After a loss, `ResyncTracker` asks for a full snapshot.
 - **Backoff:** `tessera_core::backoff::Backoff` uses `FREE_FAILURES = 3`, `BASE_COOLDOWN = 100ms` and `MAX_COOLDOWN = 5s`. Time comes in as an `Instant` parameter.
 - **Conformance:** Each adapter runs the shared contract suite. The suite tests only the operations that `probe()` declares.
 
@@ -221,7 +222,7 @@ On Linux, the `tessera` binary links no GUI toolkit. It loads `libtessera_ui_plu
 ## Boundaries
 
 - **Environment:** `clippy.toml` forbids `std::env::var`, `var_os`, `vars`, `vars_os` and `home_dir`. The lint is on at the root of each crate that is not an adapter. The platform seam (`crates/tessera-app/src/platform*`) reads the environment and passes the values down.
-- **Platform code:** Only `crates/tessera-app/src/platform*`, the backend adapters and the UI providers contain OS conditions. Neutral crates get `tessera_ui::Platform` as a value.
+- **Platform code:** Only `crates/tessera-app/src/platform*`, the backend adapters and the UI providers contain OS conditions. The `AGENTS.md` of a crate names each exception. Neutral crates get `tessera_ui::Platform` as a value.
 - **Unsafe code:** `tessera-core`, `tessera-config`, `tessera-backend`, `tessera-i18n` and `tessera-control` forbid or deny `unsafe`. In `tessera-ui`, only the plugin module uses `unsafe`.
-- **Errors:** Ports and adapters use typed `thiserror` errors. Only `tessera-app` converts them to `AppError` and translates them.
-- **Text:** Each user-visible string is in `crates/tessera-i18n/i18n/<locale>/tessera.ftl`, in all 10 languages. `cargo nextest run --locked -p tessera-i18n --test locale_parity` checks this.
+- **Errors:** Ports and adapters use typed `thiserror` errors. `tessera-app` converts them to `AppError` and translates them.
+- **Text:** Core translation catalogs live in `crates/tessera-i18n/i18n/<locale>/tessera.ftl` for all 10 languages. `cargo nextest run --locked -p tessera-i18n --test locale_parity` checks parity between these catalogs.

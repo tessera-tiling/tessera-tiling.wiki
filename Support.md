@@ -4,7 +4,7 @@
 
 Tessera works on five desktop profiles. Each profile has a backend that moves the windows and an interface for Preferences and the tray.
 
-The free core works on all five profiles. Some [[Tessera Pro|tessera-pro]] features are not on all profiles. See the table at the end of this page.
+The free core and the [[Tessera Pro|tessera-pro]] features work on all five profiles.
 
 ## The five profiles
 
@@ -16,7 +16,7 @@ The free core works on all five profiles. Some [[Tessera Pro|tessera-pro]] featu
 | `macos` | macOS | The Accessibility permission. AppKit interface. | Verified | [[macOS|profile-macos]] |
 | `windows-11` | Windows 11 (`x86_64`, `aarch64`) | Win32. WinUI 3 interface. | Verified | [[Windows|profile-windows]] |
 
-On GNOME and KDE Plasma you install the integration yourself. Tessera never installs a desktop extension automatically:
+On GNOME and KDE Plasma, Tessera installs the integration only with your consent. Click **Install…** in the welcome window, or use a command:
 
 - GNOME: run `tessera gnome-extension install`.
 - KDE Plasma: run `tessera kwin-script install`.
@@ -30,11 +30,11 @@ On GNOME and KDE Plasma you install the integration yourself. Tessera never inst
 | [[Sync|sync]] | Yes | Yes | Yes |
 | [[Context profiles|context-profiles]] | Yes | Yes | Yes |
 | [[Window sessions|window-sessions]] | Yes | Yes | Yes |
-| [[AI agents|ai-agents]] (MCP) | Yes | Yes | No |
+| [[AI agents|ai-agents]] (MCP) | Yes | Yes | Yes |
 
 ## What Tessera can do on your system
 
-Run `tessera --debug-info`. The report shows the backend and the operations that it cannot do. The **About and diagnostics** page of [[Preferences|preferences]] shows the same report. See [[CLI and diagnostics|cli-and-diagnostics]].
+Run `tessera --debug-info`. The report shows the backend and the operations that it cannot do. The **About and diagnostics** page of [[Preferences|preferences]] shows a shorter report. See [[CLI and diagnostics|cli-and-diagnostics]].
 
 Tessera counts a change as done only when the window manager shows the change.
 
@@ -47,7 +47,7 @@ Give this data in your report:
 1. What you did, what you expected and what occurred.
 2. The Tessera version (`tessera --version`), the system and its version, the session type and the window manager.
 3. How you installed Tessera. See [[Installation and channels|install]].
-4. The output of `tessera --debug-info`. You can also click **Copy report** on the **About and diagnostics** page.
+4. The output of `tessera --debug-info`. You can also click **Copy report** in **Help > Report to share** on the **About and diagnostics** page.
 5. For a problem with one window, the output of `tessera debug windows --include-unmanaged --redact-window-titles`.
 
 On macOS, if the terminal does not find `tessera`, run `/Applications/Tessera.app/Contents/MacOS/tessera --debug-info`.

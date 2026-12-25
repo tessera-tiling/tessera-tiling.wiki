@@ -12,6 +12,7 @@
 - [[Rules|rules]]
 - [[Shortcuts|shortcuts]]
 - [[Tray and HUD|tray-and-hud]]
+- [[Accessibility|accessibility]]
 - [[Custom JavaScript layouts|custom-layouts]]
 - [[AI agents|ai-agents]]
 - [[Start at login|start-at-login]]
@@ -33,6 +34,9 @@
 
 - [[Configuration reference|configuration]]
 - [[CLI and diagnostics|cli-and-diagnostics]]
+- [[Shortcuts reference|shortcuts-reference]]
+- [[Settings reference|settings-reference]]
+- [[Commands reference|commands-reference]]
 - [[Upgrading|upgrading]]
 - [[Troubleshooting XFCE|troubleshooting-xfce]]
 - [[FAQ|faq]]

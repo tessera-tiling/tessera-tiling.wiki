@@ -2,7 +2,7 @@
 
 [[Home]] · [[Configuration reference|configuration]] · [[AI agents|ai-agents]] · [[FAQ|faq]]
 
-This page lists the `tessera` command, its flags and its subcommands. Only the start modes (`tessera`, `--preferences`, `--autostart`) open a user interface. All other commands print their result and stop. An unknown flag or subcommand gives a usage error. It does not start Tessera.
+This page lists the `tessera` command, its flags and its subcommands. Only the start modes (`tessera`, `--preferences`, `--autostart`, `--preferences-window`) open a user interface. `layout watch` and `mcp` keep running. An unknown flag or subcommand gives a usage error. It does not start Tessera.
 
 On Windows, `tessera-gui.exe` is the same program without a console window. It accepts only the start modes.
 
@@ -14,20 +14,24 @@ Most commands are core commands. They are free. These commands or actions need [
 - `profile use` and `profile auto`
 - `session save`, `session restore` and `session rename`
 - `sync set-folder`, `sync now` and `sync resolve`
-- `license`, `layout new`, `layout check` and `layout watch`
+- `layout new`, `layout check` and `layout watch`
 
-When Pro is not active, Tessera refuses these commands with "This feature requires Tessera Pro. Activate a license key to use it." A build without Tessera Pro refuses them with "this build of Tessera does not include this command".
+When Pro is not active, Tessera refuses these commands with "This feature requires Tessera Pro. Activate a license key to use it." A build without Tessera Pro refuses them with "this build of Tessera does not include this command". The `license` commands work without an active license.
+
+The exit status is 0 for success and 1 for an error. It is 4 when a command needs Pro, and 5 when `session restore` cannot put all windows in place.
+
+For each command with its options and its description, see [[Commands reference|commands-reference]].
 
 ## Start Tessera
 
 ```sh
-tessera [--preferences | --autostart]
+tessera [--preferences | --autostart | --preferences-window]
 ```
 
 | Command | What it does |
 |---|---|
 | `tessera` or `tessera --preferences` | Starts Tessera and opens the **Preferences** window. When Tessera already runs, it shows the Preferences window of the running Tessera. |
-| `tessera --autostart` | Starts Tessera without a window. The login entry uses this mode. |
+| `tessera --autostart` | Starts Tessera without a window. The login entry uses this mode. Only the welcome window can open, if you did not answer it yet. |
 | `tessera --preferences-window` | Opens only the Preferences window, as a client of the running Tessera. Tessera itself uses this mode when its interface cannot show the window. |
 
 When the last flag of these three is in the command, it is the flag that applies.
@@ -40,7 +44,15 @@ When the last flag of these three is in the command, it is the flag that applies
 | `-V`, `--version` | Shows the version and stops. You cannot use it with other flags. |
 | `-v`, `--verbose`, `--log` | Changes the log level from `info` to `debug`. `RUST_LOG` has priority over this flag. |
 
-Tessera writes its log to standard error. Thus, `--json` output on standard output stays clean. On macOS and Windows, Tessera also writes the log to a file. Read [[macOS|profile-macos]] and [[Windows|profile-windows]].
+Tessera writes its log to standard error. Thus, `--json` output on standard output stays clean. Tessera also writes the log to a file. It does not write the file when you start it in a terminal.
+
+| System | Log file |
+|---|---|
+| Linux | `$XDG_STATE_HOME/tessera/logs/tessera.log`. Usually this is `~/.local/state/tessera/logs/tessera.log`. |
+| macOS | `~/Library/Logs/Tessera/tessera.log` |
+| Windows | `%LOCALAPPDATA%\Tessera\Logs\tessera.log` |
+
+To open the folder, click **Open the log folder** on the **About and diagnostics** page of [[Preferences|preferences]]. Read the log before you share it. It can have personal data.
 
 ## Settings for one run
 
@@ -68,11 +80,11 @@ Shows a report about the environment. Use it before you report a problem. Each l
 | `tessera` | The version |
 | `desktop`, `session-type` | The desktop and the session type that Tessera found |
 | `ui-provider` | The interface that Tessera uses |
-| `ui-plugin` | Each Linux interface plugin and its state |
-| `backend-status` | The backend that Tessera selected, or why no backend is available |
+| `ui-plugin` | Each Linux interface plugin that Tessera loaded |
+| `backend-status` | Shows only when the backend is experimental |
 | `capabilities`, `unavailable-operations` | What the backend can do, and what it cannot do |
 | `config` | The path of `tessera.yml` and its state: missing, loaded or invalid |
-| `monitors`, `windows` | The monitors and the windows that Tessera sees |
+| `monitors`, `windows` | The monitors, and the windows that Tessera manages |
 
 Add `--include-apps` to show the open applications. Add `--json` to get JSON output.
 
@@ -85,7 +97,7 @@ tessera debug apps [--include-unmanaged] [--json]
 
 - `debug windows` lists the windows that the backend sees, with their id, class, position and size, and management state.
 - `debug apps` lists the open applications and the values that identify them. Use these values to write [[Rules|rules]].
-- `--include-unmanaged` also lists the windows that Tessera does not tile, with the reason.
+- `--include-unmanaged` also lists the windows that Tessera does not tile. `debug windows` gives the reason.
 - `--redact-window-titles` hides the window titles. Use it before you share the output.
 
 ### `config doctor` and `config diff`
@@ -101,6 +113,8 @@ tessera config diff [--json]
 ## Control the running Tessera
 
 These commands send a request to the running Tessera. Tessera must run.
+
+On macOS, the commands `do`, `layout suggest`, `profile`, `session` and `sync` cannot reach the running Tessera in this version. Use the menu bar icon, the shortcuts and Preferences there.
 
 ### `do`
 
@@ -124,7 +138,7 @@ Shows the layout that Tessera suggests for each monitor. `--output` selects one 
 tessera profile list | status | use <name> | auto [--json]
 ```
 
-`list` and `status` show the context profiles. `use` and `auto` select a profile and need [[Tessera Pro|tessera-pro]]. Read [[Context profiles|context-profiles]].
+`list` and `status` show the context profiles. `use` selects a profile. `auto` lets the conditions select the profile again. Both need [[Tessera Pro|tessera-pro]]. Read [[Context profiles|context-profiles]].
 
 ### `session`
 
@@ -158,7 +172,7 @@ A Pro build adds these commands:
 |---|---|
 | `tessera license activate <file>` | Activates a license key from a file. Use `-` to read the key from standard input. |
 | `tessera license status` | Shows the license state. |
-| `tessera license deactivate` | Releases the seat of this computer. The key file stays. |
+| `tessera license deactivate` | Asks the license service to release the seat of this computer. The key file stays. |
 | `tessera license remove` | Deletes the key file. The seat stays in use until you deactivate it or its lease ends. |
 | `tessera layout new <slug>` | Makes a new custom JavaScript layout. |
 | `tessera layout check <file>` | Checks a custom layout. |
@@ -193,11 +207,11 @@ These commands install, remove or check the integration for GNOME Shell or KWin.
 tessera mcp
 ```
 
-Connects standard input and standard output to the MCP socket of the running Tessera. An AI client uses this command. It is available on Linux and macOS, and it needs Tessera Pro. The socket is `$XDG_RUNTIME_DIR/tessera/mcp.sock` on Linux and `$TMPDIR/tessera/mcp.sock` on macOS. Read [[AI agents|ai-agents]].
+Connects standard input and standard output to the MCP server of the running Tessera. An AI client uses this command. It needs Tessera Pro. The server uses the socket `$XDG_RUNTIME_DIR/tessera/mcp.sock` on Linux, the socket `$TMPDIR/tessera/mcp.sock` on macOS and a named pipe on Windows. Read [[AI agents|ai-agents]].
 
 ## Shell completions and manual page
 
-The packages include these files:
+The Linux packages include these files:
 
 | File | For |
 |---|---|
@@ -212,7 +226,7 @@ The packages include these files:
 |---|---|
 | `TESSERA_LANG` | Sets the interface language. It has priority over the **Language** preference and the system language. `auto` is the same as no value. |
 | `TESSERA_UI` | Selects the interface, for example `adwaita`, `gtk`, `qt` or `winui`. It has priority over the `ui-style` setting. |
-| `TESSERA_UI_PLUGIN_DIR` | Linux only. The folder of the interface plugins. Tessera ignores it when it runs with elevated rights. The default folder is `/usr/lib/tessera`. |
+| `TESSERA_UI_PLUGIN_DIR` | Linux only. The folder of the interface plugins. Tessera ignores it when it runs with elevated rights. The path must be absolute. The default folder is `/usr/lib/tessera`. |
 | `RUST_LOG` | A `tracing` filter, for example `RUST_LOG=tessera_app=debug`. It has priority over `--verbose`. |
 | `TESSERA_OPERATION_TRACE_DIR` | A folder. Tessera writes timing traces of window operations into it. |
 | `TESSERA_OPERATION_TRACE_NAME` | The name part of the trace file when `TESSERA_OPERATION_TRACE_DIR` is set. |

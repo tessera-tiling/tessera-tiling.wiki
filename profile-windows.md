@@ -27,7 +27,7 @@ There are two programs:
 
 ## Security warnings at install
 
-Tessera asks for no extra permission and installs no system integration.
+The `.msi` installs Tessera for all users, so Windows asks for administrator permission. Tessera itself asks for no extra permission and installs no system integration.
 
 The Windows files have no Authenticode signature. Thus, Windows SmartScreen shows a warning the first time that you run or install them. Do these steps:
 
@@ -37,13 +37,12 @@ The Windows files have no Authenticode signature. Thus, Windows SmartScreen show
 
 ## What this profile does not do
 
-- It has no MCP server. The **AI agents** page and `tessera mcp` are not available on Windows. The other [[Tessera Pro|tessera-pro]] features are available.
 - `tessera service` has only one command on Windows: `tessera service restart`. It stops the running Tessera and starts a new one. To start Tessera when you log in, use **Start at login**.
 - It has no system sandbox for custom JavaScript layouts. The layout worker starts with an empty environment, and Tessera stops it when it runs too long. Read [[Custom JavaScript layouts|custom-layouts]].
 
 ## Core and Pro
 
-Tiling, the built-in layouts, rules, shortcuts, the tray and the HUD are core features. They are free. These features need [[Tessera Pro|tessera-pro]]: custom JavaScript layouts, AI agents (MCP), context profiles, window sessions, config sync, layout presets, and the license and its seats.
+Tiling, the built-in layouts, rules, shortcuts, the tray and the HUD are core features. They are free. These features need [[Tessera Pro|tessera-pro]]: custom JavaScript layouts, AI agents (MCP), context profiles, window sessions, config sync and layout presets.
 
 ## Where files are
 
@@ -56,7 +55,7 @@ Tiling, the built-in layouts, rules, shortcuts, the tray and the HUD are core fe
 Tessera selects the configuration file in this order:
 
 1. When `XDG_CONFIG_HOME` is set to an absolute path: `%XDG_CONFIG_HOME%\tessera\tessera.yml`.
-2. When `%HOME%\.config\tessera\tessera.yml` exists: that file.
+2. When `%USERPROFILE%\.config\tessera\tessera.yml` exists: that file.
 3. Else: `%APPDATA%\Tessera\tessera.yml`.
 
 When the files of step 2 and step 3 both exist, Tessera does not start. It shows the two paths. Set `XDG_CONFIG_HOME`, or remove one of the files. Tessera does not copy or move a configuration file.

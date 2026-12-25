@@ -2,11 +2,13 @@
 
 [[Home]] · [[User guide|user-guide]] · [[Installation and channels|install]] · [[Preferences|preferences]] · [[Platform support|Support]]
 
-Tessera can start when you log in. It then runs in the background with `tessera --autostart`. No window opens. Only one Tessera runs in a session.
+Tessera can start when you log in. It then runs in the background with `tessera --autostart`. No window opens, but the welcome window can open if you did not answer it yet. Only one Tessera runs in a session.
 
 Start at login is a free core feature. It needs no [[Tessera Pro|tessera-pro]] license.
 
 ## Turn on start at login
+
+On a new installation, the welcome window has the check box **Open Tessera when I log in**. See [[Installation and channels|install]]. You can change the setting later:
 
 1. Open [[Preferences|preferences]].
 2. Open the **Application** page.
@@ -30,7 +32,7 @@ tessera service start     # starts Tessera now
 tessera service status    # shows the status. Add --json for JSON output.
 ```
 
-The other commands are `stop`, `disable`, `uninstall`, `reload` and `restart`. Tessera changes the systemd state only when you run one of these commands or change **Start at login**. `install` does not replace a unit that you changed.
+The other commands are `stop`, `disable`, `uninstall`, `reload` and `restart`. Tessera changes the systemd state only when you run one of these commands or change **Start at login**. `install` rewrites a unit that Tessera recognizes as its own, so it can overwrite your edits.
 
 In the Flatpak, the **Start at login** control is not available. Preferences shows "Start at login cannot be set from inside the Flatpak sandbox."
 
@@ -60,4 +62,4 @@ See [[Windows|profile-windows]].
 
 ## If start at login fails
 
-Tessera shows "start at login could not be changed". Look at the log for the cause. See [[CLI and diagnostics|cli-and-diagnostics]].
+Tessera shows `start at login could not be changed` and the cause. The switch goes back to its old position. See [[CLI and diagnostics|cli-and-diagnostics]].

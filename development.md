@@ -10,7 +10,7 @@ This page tells you how to build Tessera from source, run the tests, read the lo
 
 | Platform | What you must install |
 |---|---|
-| Linux, GTK and libadwaita | GTK 4.18 or later with development headers, libadwaita, `pkg-config`, a C toolchain and D-Bus. Tests that open a window also need `xvfb-run` and `dbus-run-session`. |
+| Linux, GTK and libadwaita | GTK 4.18 or later with development headers, libadwaita, `pkg-config`, a C toolchain, D-Bus and libxkbcommon. Tests that open a window also need `xvfb-run` and `dbus-run-session`. |
 | Linux, Qt | Qt 6 with Qt Quick Controls, Kirigami and Kirigami Addons, a C++ compiler and CMake. |
 | macOS | Xcode Command Line Tools on Apple silicon. |
 | Windows | The MSVC build tools. |
@@ -54,7 +54,7 @@ cargo test --workspace --doc --locked
 
 Obey these rules:
 
-- A test that opens a window must run under a private X server and a private session bus. Use `xvfb-run -a dbus-run-session -- cargo nextest run --locked …`. Never run it on your own display or your own session bus.
+- On Linux, a test that opens a window must run under a private X server and a private session bus. Use `xvfb-run -a dbus-run-session -- cargo nextest run --locked …`. Never run it on your own display or your own session bus.
 - A test that cannot find a tool did not run. A skipped test is not a pass.
 - On macOS, a test that needs the Accessibility permission must run from a signed test bundle. The section "macOS Accessibility" in the repository `AGENTS.md` gives the procedure. Do not run such a test as a bare `cargo` binary. Each bare run adds an entry in System Settings that you must remove by hand.
 
@@ -63,8 +63,8 @@ The Linux job in `.github/workflows/ci.yml` runs these commands:
 ```sh
 cargo fmt --all --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
-xvfb-run -a dbus-run-session -- cargo nextest run --profile tier3 --workspace --all-targets --locked
-xvfb-run -a dbus-run-session -- cargo test --workspace --doc --locked
+xvfb-run -a dbus-run-session -- cargo nextest run --profile tier3 --workspace --all-targets --locked --no-fail-fast
+xvfb-run -a dbus-run-session -- cargo test --workspace --doc --locked --no-fail-fast
 ```
 
 ## Logs and diagnostics
@@ -86,15 +86,15 @@ All text that a user can see comes from the Fluent catalogs in `crates/tessera-i
 3. Add the id to all 10 catalogs.
 4. Run `cargo nextest run --locked -p tessera-i18n --test locale_parity`.
 
-`tessera-core` returns typed error codes and never text. The presentation crates map each code to a catalog id.
+`tessera-core` returns typed error codes and never translated text. The presentation crates map each code to a catalog id.
 
 ## Code rules
 
 The repository `AGENTS.md` holds the full list. These rules apply most often:
 
-- **Platform code.** A platform `cfg` is permitted only in `crates/tessera-app/src/platform.rs`, in `crates/tessera-app/src/platform/` and in the adapter crates (`tessera-backend-<name>`, `tessera-ui-<name>`). Tests and build scripts are exempt.
-- **Environment.** Only the composition root reads the process environment. `clippy.toml` forbids `std::env::var`, `var_os`, `vars`, `vars_os` and `home_dir` in other code.
-- **Errors.** Each port and adapter returns its own `thiserror` enum. Only `tessera-app` uses `AppError`. Do not add `Result<_, String>` in crate `src/` code.
+- **Platform code.** A platform `cfg` is permitted only in `crates/tessera-app/src/platform.rs`, in `crates/tessera-app/src/platform/` and in the adapter crates (`tessera-backend-<name>`, `tessera-ui-<name>`). Tests and build scripts are exempt. For any other file, write the reason in the `AGENTS.md` of its crate.
+- **Environment.** Only the composition root reads the process environment. Tests, build scripts and a toolkit crate that reads its own variable are exempt. `clippy.toml` forbids `std::env::var`, `var_os`, `vars`, `vars_os` and `home_dir` in other code.
+- **Errors.** Each port and adapter returns its own `thiserror` enum and never `AppError`. Do not add `Result<_, String>` in crate `src/` code.
 - **Dependencies.** Add a dependency only when you need it. `.cargo/config.toml` sets `global-min-publish-age = "3 days"`, so Cargo does not use a release younger than 3 days. Run `cargo deny check` after you add a dependency. `deny.toml` bans `serde_yaml` and `global-hotkey`.
 - **Signatures.** When you change a signature, change every caller, fixture and export in the same commit. Do not add shims or aliases.
 

@@ -2,7 +2,7 @@
 
 [[Home]] · [[Layouts|layouts]] · [[Preferences|preferences]] · [[Configuration reference|configuration]] · [[CLI and diagnostics|cli-and-diagnostics]]
 
-Tessera can suggest a layout that fits the shape of each monitor. A suggestion changes nothing. The layout changes only when you click **Apply**.
+Tessera can suggest a layout that fits the shape of each monitor. A suggestion changes nothing. The layout changes only when you click **Use** or run `tessera layout suggest --apply`.
 
 This is a free core feature. It needs no [[Tessera Pro|tessera-pro]] license.
 
@@ -32,13 +32,13 @@ Tessera puts each monitor in a class. The class comes from the aspect ratio of t
 | Standard | From 1:1 to less than 2:1, and not large | None |
 | **Ultrawide** | From 2:1 to less than 3:1. Example: 21:9. | `centered` |
 | **Super ultrawide** | 3:1 or wider. Example: 32:9. | `adaptive-columns` |
-| **Large** | Less than 2:1, and a reported width of 650 mm or more | `centered` |
+| **Large** | From 1:1 to less than 2:1, and a reported width of 650 mm or more | `centered` |
 
 A 16:9 or 16:10 monitor is standard, unless the system reports a width of 650 mm or more. An estimated width never makes a monitor large. See [[Layouts|layouts]] for `centered` and `adaptive-columns`.
 
 ## Measured or estimated width
 
-The **Layouts** page of Preferences shows each monitor with its class and its width. The width is measured when the system reports the physical size of the monitor. If not, Tessera estimates the width at 96 pixels per inch.
+The **Layouts** page of Preferences shows each monitor with its width. It also shows the class of each monitor that is not standard. The width is measured when the system reports the physical size of the monitor. If not, Tessera estimates the width at 96 pixels per inch.
 
 Tessera does not use a reported size in these conditions:
 
@@ -57,9 +57,9 @@ Tessera then estimates the width. The `adaptive-columns` layout uses the same wi
 
 ## Apply or dismiss a suggestion
 
-- On the **Layouts** page of Preferences, a message shows "Suggested layout for *monitor*: *layout*". Click **Apply** or **Dismiss**.
-- **Apply** selects the layout for the monitor. Tessera then keeps the layout as your choice.
-- **Dismiss** stops the suggestion for this monitor and this class. If the monitor changes class, Tessera can suggest a layout again.
+- On the **Layouts** page of Preferences, a message shows "Try *layout* on *monitor*" and gives the reason, for example "The monitor is in portrait.". Click **Use**, or click the close button (×).
+- **Use** selects the layout for the monitor. Tessera then keeps the layout as your choice.
+- The close button stops the suggestion for this monitor and this class. If the monitor changes class, Tessera can suggest a layout again.
 - Once in each session, a notice tells you that a suggestion is waiting in Preferences. Tessera does not show this notice in presentation mode.
 
 ## Turn off suggestions
@@ -79,4 +79,6 @@ tessera layout suggest --output <key> --apply
 
 `tessera layout suggest` prints one line for each monitor: the class, the width (measured or estimated), and the suggested layout. When there is no suggestion, the line gives the reason. For example: "no suggestion, the current layout suits this shape".
 
-`--apply` applies the suggestion for the monitor that `--output` names. Without `--output`, it applies the suggestions for all monitors. If no suggestion is waiting, the command fails with "No layout suggestion is waiting for this monitor.". This command does not need Tessera Pro.
+Tessera must run when you use this command. The command does not work on macOS.
+
+For `--output`, use the [[name of the monitor|configuration#names-of-monitors]] at the start of its line, for example `del-a0b1-0012ab34` or `port-dp-1`. The port alone, such as `DP-1`, does not work. `--apply` applies the suggestion for the monitor that `--output` names. Without `--output`, it applies the suggestions for all monitors. If there is no pending suggestion to apply, `--apply` fails with "no pending layout suggestion". This command does not need Tessera Pro.

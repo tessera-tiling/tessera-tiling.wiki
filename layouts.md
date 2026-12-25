@@ -13,25 +13,25 @@ The **Key** column shows the name in `tessera.yml`. The **Name** column shows th
 | `tall` | **Main on left** | The main window is on the left. The other windows stack on the right. | ![Animation of the `tall` layout: four windows are added one at a time and the main window is highlighted](images/layouts/tall.svg) |
 | `tall-right` | **Main on right** | The main window is on the right. The other windows stack on the left. | ![Animation of the `tall-right` layout: four windows are added one at a time and the main window is highlighted](images/layouts/tall-right.svg) |
 | `wide` | **Main on top** | The main window is on top. The other windows are in a row below it. | ![Animation of the `wide` layout: four windows are added one at a time and the main window is highlighted](images/layouts/wide.svg) |
-| `two-pane` | **Two panes** | Two windows are side by side. The other windows stay behind the second window. | ![Animation of the `two-pane` layout: four windows are added one at a time and the main window is highlighted](images/layouts/two-pane.svg) |
-| `two-pane-right` | **Two panes on right** | The main window is on the right. All other windows share the left side. | ![Animation of the `two-pane-right` layout: four windows are added one at a time and the main window is highlighted](images/layouts/two-pane-right.svg) |
+| `two-pane` | **Two panes** | The main window is on the left, or on top on a portrait monitor. All other windows share the other side. | ![Animation of the `two-pane` layout: four windows are added one at a time and the main window is highlighted](images/layouts/two-pane.svg) |
+| `two-pane-right` | **Two panes on right** | The main window is on the right, or on top on a portrait monitor. All other windows share the other side. | ![Animation of the `two-pane-right` layout: four windows are added one at a time and the main window is highlighted](images/layouts/two-pane-right.svg) |
 | `3column-left` | **Three columns on left** | The main window is in the left column. The other windows share two columns. | ![Animation of the `3column-left` layout: four windows are added one at a time and the main window is highlighted](images/layouts/three-column-left.svg) |
 | `middle-wide` | **Main in center** | The main window is in the middle. The other windows are in columns on the two sides. | ![Animation of the `middle-wide` layout: four windows are added one at a time and the main window is highlighted](images/layouts/middle-wide.svg) |
 | `3column-right` | **Three columns on right** | The main window is in the right column. The other windows share two columns. | ![Animation of the `3column-right` layout: four windows are added one at a time and the main window is highlighted](images/layouts/three-column-right.svg) |
-| `4column-left` | **Four columns on left** | Four columns. The main window is on the left. | ![Animation of the `4column-left` layout: four windows are added one at a time and the main window is highlighted](images/layouts/four-column-left.svg) |
-| `4column-right` | **Four columns on right** | Four columns. The main window is on the right. | ![Animation of the `4column-right` layout: four windows are added one at a time and the main window is highlighted](images/layouts/four-column-right.svg) |
+| `4column-left` | **Four columns on left** | Four columns whose widths can vary. The main window is in the second one. | ![Animation of the `4column-left` layout: four windows are added one at a time and the main window is highlighted](images/layouts/four-column-left.svg) |
+| `4column-right` | **Four columns on right** | Four columns whose widths can vary. The main window is in the third one. | ![Animation of the `4column-right` layout: four windows are added one at a time and the main window is highlighted](images/layouts/four-column-right.svg) |
 | `maximized` | **Maximized** | One window at a time covers the whole screen. | ![Animation of the `maximized` layout: four windows are added one at a time and the main window is highlighted](images/layouts/maximized.svg) |
-| `column` | **Columns** | The windows are side by side, in equal columns. | ![Animation of the `column` layout: four windows are added one at a time and the main window is highlighted](images/layouts/column.svg) |
-| `row` | **Rows** | The windows are stacked, in equal rows. | ![Animation of the `row` layout: four windows are added one at a time and the main window is highlighted](images/layouts/row.svg) |
-| `floating` | **Floating** | Tessera does not move or resize windows in this layout. | ![Animation of the `floating` layout: four windows are added one at a time and the main window is highlighted](images/layouts/floating.svg) |
+| `column` | **Columns** | The windows are side by side. The main pane sets the width of the first ones, and the others share the rest. | ![Animation of the `column` layout: four windows are added one at a time and the main window is highlighted](images/layouts/column.svg) |
+| `row` | **Rows** | The windows are stacked. The main pane sets the height of the first ones, and the others share the rest. | ![Animation of the `row` layout: four windows are added one at a time and the main window is highlighted](images/layouts/row.svg) |
+| `floating` | **Floating** | Tessera does not move or resize windows in this layout. | ![Animation of the `floating` layout: three windows are added one at a time and the first window is highlighted](images/layouts/floating.svg) |
 | `widescreen-tall` | **Main on left (ultrawide)** | The main windows are full-height columns on the left. The other windows stack on the right. | ![Animation of the `widescreen-tall` layout: four windows are added one at a time and the main window is highlighted](images/layouts/widescreen-tall.svg) |
 | `widescreen-tall-right` | **Main on right (ultrawide)** | The main windows are full-height columns on the right. The other windows stack on the left. | ![Animation of the `widescreen-tall-right` layout: four windows are added one at a time and the main window is highlighted](images/layouts/widescreen-tall-right.svg) |
 | `bsp` | **Binary split** | Each new window divides the space of the previous window in two. | ![Animation of the `bsp` layout: four windows are added one at a time and the main window is highlighted](images/layouts/bsp.svg) |
-| `grid` | **Grid** | Each window gets an equal part of the screen. | ![Animation of the `grid` layout: four windows are added one at a time and the main window is highlighted](images/layouts/grid.svg) |
+| `grid` | **Grid** | The windows are in rows and columns. The rows can have different numbers of windows. | ![Animation of the `grid` layout: four windows are added one at a time and the main window is highlighted](images/layouts/grid.svg) |
 | `centered` | **Centered** | One window is in the center. With more windows, the main area is in the middle. | ![Animation of the `centered` layout: four windows are added one at a time and the main window is highlighted](images/layouts/centered.svg) |
 | `adaptive-columns` | **Adaptive columns** | The number of columns follows the physical width of the monitor. | ![Animation of the `adaptive-columns` layout: four windows are added one at a time and the main window is highlighted](images/layouts/adaptive-columns.svg) |
 
-Each animation shows four windows that open one after the other. The highlighted window is the main window. In a layout without a main pane, the highlighted window is the focused window.
+Each animation shows windows that open one after the other. If the layout has a main window, the animation highlights it.
 
 ## Main pane
 
@@ -48,7 +48,7 @@ Use these [[shortcuts|shortcuts]] to change the main pane:
 | Focus main window | mod1+M |
 | Swap with main window | mod1+Enter |
 
-The main pane count and size that you set with these shortcuts apply to this session only. Tessera does not write them to `tessera.yml`.
+Tessera saves the main pane count and size that you set with these shortcuts. They come back after a restart. In Preferences, **Windows in main pane** and **Main pane size** on the **Layouts** page set the same values. The four-column layouts do not use the size.
 
 ## Layouts with settings
 
@@ -59,19 +59,25 @@ The main pane count and size that you set with these shortcuts apply to this ses
 ## Select a layout
 
 - **Your cycle**: the list of layouts that the cycle shortcuts go through. The default cycle is `tall`, `wide`, `maximized`, `column`. Press mod1+Space to go to the next layout. Press mod2+Space to go to the previous layout.
-- **Direct shortcuts**: mod1+A, mod1+S, mod1+D and mod1+F select `tall`, `wide`, `maximized` and `column`. To add a shortcut for another layout, use the action `select-<key>-layout`, for example `select-bsp-layout`. See [[Shortcuts|shortcuts]].
+- **Direct shortcuts**: mod1+A, mod1+S, mod1+D and mod1+F select `tall`, `wide`, `maximized` and `column`. See [[Shortcuts|shortcuts]].
 - **Tray menu**: open the **Layout** submenu. See [[Tray and HUD|tray-and-hud]].
-- **Preferences**: open the **Layouts** page. See [[Preferences|preferences]].
+- **Preferences**: open the **Layouts** page. Select a layout in **Your cycle** and click **Use on *place***. See [[Preferences|preferences]].
+
+To add a layout to the cycle, click **+ Add layout…** on the **Layouts** page. To change the order, drag a layout or use **Move…**. To take a layout out, click **Remove *layout* from the cycle**.
 
 The default layout is `tall`. In `tessera.yml`, the key `layouts` sets the cycle. The value `fullscreen` loads as `maximized`.
 
 ## One layout for each workspace
 
-With `per-workspace-layouts: true`, Tessera keeps a different layout, main pane size and main pane count for each workspace and monitor. This is the default.
+With `per-workspace-layouts: true`, Tessera keeps a different layout, main pane size and main pane count for each workspace. This is the default. To keep them for each monitor too, set `independent-layouts-per-output: true`. On the **Layouts** page, the section **Where to use** has both settings.
+
+Tessera cannot see the Spaces of macOS or the virtual desktops of Windows. There, it cannot keep a layout for each workspace.
 
 ## Window limit
 
-The key `window-max-count` sets the maximum number of organized windows on a workspace. On the **Layouts** page, the section **When windows do not fit** sets what Tessera does with extra windows (**When limit is reached**, key `overflow-policy`):
+The key `window-max-count` (**Maximum windows**) sets the maximum number of organized windows on each monitor. Tessera minimizes the other windows. The default is 0, which sets no limit.
+
+A window can also need more space than the layout has. On the **Layouts** page, the section **When windows do not fit** sets what Tessera does with this window (**When limit is reached**, key `overflow-policy`):
 
 | Choice | Key value |
 |---|---|
@@ -80,7 +86,7 @@ The key `window-max-count` sets the maximum number of organized windows on a wor
 | **Shrink the neighbors** | `shrink-neighbors` |
 | **Minimize** | `minimize` |
 
-Turn on **Notify when limit is reached** (`overflow-hud-warning`) to get a notice. See [[Tray and HUD|tray-and-hud]].
+Tessera shows a notice when it moves, floats or minimizes the window. To get a notice for **Shrink the neighbors** too, turn on **Notify when limit is reached** (`overflow-hud-warning`). See [[Tray and HUD|tray-and-hud]].
 
 ## Animations for developers
 
@@ -93,4 +99,4 @@ cargo run -p tessera-ui --example generate_layout_svgs
 cp crates/tessera-ui/assets/layouts/*.svg ../wiki/images/layouts/
 ```
 
-The test `crates/tessera-ui/tests/layout_svgs.rs` compares the files in `crates/` with the generator output. In the `homepage` repository, `node scripts/check-wiki.mjs` compares `wiki/images/layouts/` with `src/assets/app/layouts/`.
+The test `crates/tessera-ui/tests/ui_c/layout_svgs.rs` checks the output of the generator. In the `homepage` repository, `node scripts/check-wiki.mjs` compares `wiki/images/layouts/` with `src/assets/app/layouts/`.

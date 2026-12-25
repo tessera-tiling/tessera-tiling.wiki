@@ -14,20 +14,20 @@ Tessera has a tray icon and a Preferences window. It works on XFCE (X11), GNOME 
 
 The free core has these features:
 
-- 20 built-in [[layouts|layouts]] and [[layout suggestions|layout-suggestions]]
-- [[Rules|rules]] for floating windows and workspaces
-- [[Shortcuts|shortcuts]] that you can change
-- [[Preferences|preferences]] with search, the [[tray menu and notices|tray-and-hud]] and a [[YAML configuration file|configuration]]
-- [[Command line and diagnostics|cli-and-diagnostics]]
+- 20 built-in [[layouts|layouts]] and [[layout suggestions|layout-suggestions]].
+- [[Rules|rules]] for floating windows and workspaces.
+- [[Shortcuts|shortcuts]] that you can change.
+- The [[Preferences|preferences]] window with search, the [[tray menu and notices|tray-and-hud]] and a [[YAML configuration file|configuration]].
+- [[Command line and diagnostics|cli-and-diagnostics]].
 
 [[Tessera Pro|tessera-pro]] adds these features, for one payment:
 
-- [[Custom JavaScript layouts|custom-layouts]]
-- Layout presets
-- [[AI agents|ai-agents]] through an MCP server (Linux and macOS)
-- [[Context profiles|context-profiles]]
-- [[Window sessions|window-sessions]]
-- [[Sync|sync]] between computers
+- [[Custom JavaScript layouts|custom-layouts]].
+- Layout presets.
+- [[AI agents|ai-agents]] through an MCP server.
+- [[Context profiles|context-profiles]].
+- [[Window sessions|window-sessions]].
+- [[Sync|sync]] between computers.
 
 ![Layouts page, GNOME (Wayland), light theme](images/screenshots/gnome-wayland/light/preferences-layouts.png)
 
@@ -35,29 +35,30 @@ The free core has these features:
 
 ## Start here
 
-- [[Installation and channels|install]]: download, install and check Tessera.
-- [[User guide|user-guide]]: an overview of the daily use.
-- [[Start at login|start-at-login]]: start Tessera when you log in.
-- [[Upgrading|upgrading]]: update Tessera.
+- [[Installation and channels|install]]: Download, install and check Tessera.
+- [[User guide|user-guide]]: An overview of the daily use.
+- [[Start at login|start-at-login]]: Start Tessera when you log in.
+- [[Upgrading|upgrading]]: Update Tessera.
 
 ## Configure Tessera
 
-- [[Preferences|preferences]]: the pages of the settings window.
-- [[Layouts|layouts]]: the 20 built-in layouts.
-- [[Layout suggestions|layout-suggestions]]: a layout for the shape of each monitor.
-- [[Rules|rules]]: what Tessera does with a window when it opens.
-- [[Shortcuts|shortcuts]]: the actions and their keys.
-- [[Tray and HUD|tray-and-hud]]: the tray menu and the notices.
-- [[Configuration reference|configuration]]: the keys of `tessera.yml`.
+- [[Preferences|preferences]]: The pages of the settings window.
+- [[Layouts|layouts]]: The 20 built-in layouts.
+- [[Layout suggestions|layout-suggestions]]: A layout for the shape of each monitor.
+- [[Rules|rules]]: What Tessera does with a window when it opens.
+- [[Shortcuts|shortcuts]]: The actions and their keys.
+- [[Tray and HUD|tray-and-hud]]: The tray menu and the notices.
+- [[Accessibility|accessibility]]: Keyboard, screen reader, contrast and motion.
+- [[Configuration reference|configuration]]: The keys of `tessera.yml`.
 
 ## Tessera Pro
 
-- [[Tessera Pro|tessera-pro]]: buy, activate and recover a key.
-- [[Custom JavaScript layouts|custom-layouts]]: write your own layouts.
-- [[AI agents|ai-agents]]: let an AI agent read or arrange windows.
-- [[Context profiles|context-profiles]]: change settings for a monitor, a time, an application or a network.
-- [[Window sessions|window-sessions]]: save and restore your windows.
-- [[Sync|sync]]: the same settings on more than one computer.
+- [[Tessera Pro|tessera-pro]]: Buy, activate and recover a key.
+- [[Custom JavaScript layouts|custom-layouts]]: Write your own layouts.
+- [[AI agents|ai-agents]]: Let an AI agent read or arrange windows.
+- [[Context profiles|context-profiles]]: Change settings for a monitor, a time, an application or a network.
+- [[Window sessions|window-sessions]]: Save and restore your windows.
+- [[Sync|sync]]: The same settings on more than one computer.
 
 ## Your system
 
@@ -69,10 +70,10 @@ The free core has these features:
 
 ## Problems
 
-- [[FAQ|faq]]: short answers.
+- [[FAQ|faq]]: Short answers.
 - [[CLI and diagnostics|cli-and-diagnostics]]: `tessera --debug-info` and the other commands.
-- [[Troubleshooting XFCE|troubleshooting-xfce]]: problems on XFCE.
-- [[Platform support|Support]]: report a problem.
+- [[Troubleshooting XFCE|troubleshooting-xfce]]: Problems on XFCE.
+- [[Platform support|Support]]: Report a problem.
 - [[Comparison|comparison]]: Tessera and other tiling tools.
 
 ## Contribute

@@ -11,21 +11,35 @@ Tiling stays free on all systems. Layouts, rules, shortcuts and the tray menu ne
 | Feature | Systems |
 |---|---|
 | [[Custom JavaScript layouts|custom-layouts]] | Linux, macOS, Windows |
-| [[MCP server for AI agents|ai-agents]] | Linux, macOS |
+| [[MCP server for AI agents|ai-agents]] | Linux, macOS, Windows |
 | Named layout presets | Linux, macOS, Windows |
 | [[Sync between machines|sync]] | Linux, macOS, Windows |
 | [[Context profiles|context-profiles]] | Linux, macOS, Windows |
 | [[Window sessions|window-sessions]] | Linux, macOS, Windows |
 
+A layout preset keeps a layout, the main pane size and the main pane count under a name. On macOS, an authorized [[AI agent|ai-agents]] can use the MCP tools `save_preset` and `apply_preset`. On Linux and Windows, run these actions with [[tessera do|cli-and-diagnostics#do]]:
+
+- `save-preset-<name>` saves the current layout as a preset.
+- `apply-preset-<name>` uses the preset.
+- `delete-preset-<name>` deletes the preset. This also works without Pro.
+
 ## Without a license
 
-Tessera keeps your data. Your custom layout files, layout choices, presets and settings stay where they are.
+Without a license, Tessera shows no Pro items. In the **Pro** group of [[Preferences|preferences]], you see only **Activate**. This page lists the features of Pro. The other Pro pages, their search results, the custom layouts on the **Layouts** page and the Pro entries of the tray menu are not there.
 
-- A Pro control shows **Requires Pro**.
-- A Pro action stops with "This feature requires Tessera Pro. Activate a license key to use it."
-- A workspace that uses a custom layout keeps the choice. Tessera shows "Custom layout suspended: it requires Tessera Pro".
-- You can always turn off a Pro feature, and you can always delete a preset.
+- A shortcut, a command or an AI agent that asks for a Pro action gets the answer "This feature requires Tessera Pro. Activate a license key to use it."
 - `tessera sync status` and `tessera sync disable` work without a license.
+
+When you activate a key, the Pro items appear in the open window. You do not have to start Tessera again.
+
+### When Pro stops
+
+Pro stops when you deactivate this computer, when you remove the license, or when the license service ends the license, for example after a refund. Then:
+
+- Tessera shows "Tessera Pro is no longer active."
+- The Pro items go away. If a Pro page is open, **Activate** takes its place.
+- Sync and the MCP server stop. The base configuration replaces the active context profile, and a built-in layout replaces a custom layout.
+- Tessera deletes nothing. Your custom layout files, presets, profiles, window sessions, sync folder and settings stay saved. They are available again when Pro is active.
 
 ## Buy a key
 
@@ -65,6 +79,8 @@ tessera license deactivate
 tessera license remove
 ```
 
+On macOS, the running Tessera does not learn of a key that you activate with this command. Activate the key in Preferences, or start Tessera again.
+
 `activate -` reads the key from standard input. The command reads a maximum of 4096 bytes. Tessera removes spaces and line breaks at the start and at the end of the key. If Tessera refuses a key, the message gives the reason.
 
 ## Seats and leases
@@ -84,7 +100,7 @@ Tessera keeps the key in the file `license.key` in its state folder. Tessera nev
 | macOS | `~/Library/Application Support/Tessera/license.key` |
 | Windows | `%LOCALAPPDATA%\Tessera\license.key` |
 
-`tessera license status` shows the status of the running Tessera. If the running Tessera reads a different file, or has a different status, the command shows a warning. This can occur when Tessera starts with a different `XDG_STATE_HOME`, for example as a systemd user service.
+`tessera license status` shows the status of the running Tessera when it can contact it. If no instance answers, including on macOS, the command checks the local license state. If the running Tessera reads a different file, or has a different status, the command shows a warning. This can occur when Tessera starts with a different `XDG_STATE_HOME`, for example as a systemd user service.
 
 ## The source code
 

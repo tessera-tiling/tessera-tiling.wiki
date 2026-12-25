@@ -10,32 +10,44 @@ Tessera shows an icon in the tray. On macOS, the tray is the menu bar. On Window
 
 *Tray menu. Profile: macOS. Theme: light.*
 
-The tray menu and the notices are free core features. Three menu items show [[Tessera Pro|tessera-pro]] features: custom layouts, **Profile** and **Restore session**. Without a license, the **Profile** and **Restore session** submenus show **Requires Pro**.
+The tray menu and the notices are free core features. Three menu items show [[Tessera Pro|tessera-pro]] features: custom layouts, **Profile** and **Restore session**. Without a license, the tray menu does not show them.
 
 Click the icon to open the menu. The menu shows these items, in this order:
 
 1. **State line**: the organization state and the current layout, for example "Organization active · Main on left". When organization is off, the line starts with "Organization disabled".
 2. **Arrange windows**: a check box. It turns window organization on or off.
-3. **Layout: *layout***: a submenu with the layouts of your cycle and your custom layouts. Click a layout to use it. When Tessera knows the current workspace or monitor, the title is "Layout in *place*". Without a Pro license, a custom layout shows "Requires Pro".
-4. **Profile**: a submenu with **Automatic** and the names of your [[context profiles|context-profiles]]. Tessera shows this submenu only when context profiles are available.
+3. **Layout: *layout***: a submenu with the layouts of your cycle and your custom layouts. Click a layout to use it. When Tessera knows the current workspace or monitor, the title is "Layout in *place*". Without a Pro license, the submenu has only built-in layouts.
+4. **Profile**: a submenu with **Automatic** and the names of your [[context profiles|context-profiles]]. Tessera shows this submenu only when Pro is active.
 5. **Reorganize windows now**: arranges all windows again.
-6. **Restore session**: a submenu with your saved [[window sessions|window-sessions]]. Tessera shows this submenu only when the system supports window sessions.
-7. **Preferences…**: opens [[Preferences|preferences]].
-8. **Help**: a submenu with these items:
+6. **Put my windows back**: puts each window that Tessera moved back to its position and size from before Tessera, and turns organization off. See [Put your windows back](#put-your-windows-back).
+7. **Restore session**: a submenu with your saved [[window sessions|window-sessions]]. Tessera shows this submenu only when Pro is active and the system supports window sessions.
+8. **Shortcuts on screen**: shows your shortcuts on top of your windows. See [[Shortcuts|shortcuts]].
+9. **Preferences…**: opens [[Preferences|preferences]].
+10. **Help**: a submenu with these items:
    - **About & Diagnostics**: opens the **About and diagnostics** page in Preferences.
    - **Copy report**: copies the diagnostic report to the clipboard.
    - **Restore layouts from config…**: asks "Restore layouts?". Then it replaces the layouts in use with the layouts in `tessera.yml`.
    - **Restart Tessera**: starts Tessera again.
-9. **Quit Tessera**: stops Tessera. Before it stops, Tessera puts windows back to their frames and decorations from before Tessera.
+11. **Quit Tessera**: stops Tessera. Before it stops, Tessera puts the windows back in the same way. Organization is on again at the next start, if it was on.
 
 The tooltip of the icon shows the same state, for example "Tessera: Organization active, layout Main on left".
+
+### Put your windows back
+
+**Put my windows back** returns each window that Tessera moved to the position and size that it had before. Tessera does not move a window that only you moved. If a window was on a monitor that is not connected now, it goes to the nearest monitor.
+
+The command also turns organization off. To turn it on again, click **Arrange again** in the notice, or select **Arrange windows** in the tray menu.
+
+You can also run `tessera do restore-window-positions`, but not on macOS. To give the command a shortcut, open the **Shortcuts** page of [[Preferences|preferences]] and look in the group **Session**. The command has no default shortcut.
+
+The command also works after a crash or a restart of Tessera. Tessera then finds a window by its application and its last position and size. If you moved a window while Tessera did not run, Tessera uses the new place as the original place. Tessera stores these positions only on this computer, without window titles.
 
 ### Accessibility permission on macOS
 
 Tessera cannot move windows without the Accessibility permission. When the permission is missing:
 
 - The state line shows "Organizing paused: Accessibility permission missing".
-- The **Arrange windows** item opens the permission settings when you click it.
+- The menu shows **Give permission…** in the place of **Arrange windows**. Click it to open the **Permissions** page of Preferences.
 
 See [[macOS|profile-macos]].
 
@@ -48,6 +60,8 @@ Without the icon, use [[shortcuts|shortcuts]], or run `tessera --preferences` to
 ### The menu on Linux
 
 On Linux, the panel shows the icon through the StatusNotifierItem service. On GNOME, the Tessera Shell extension shows the indicator in the top bar. See [[GNOME (Wayland)|profile-gnome-wayland]].
+
+On GNOME and KDE Plasma, Tessera needs its integration to arrange windows. While it is missing, old or off, the menu shows another item in the place of **Arrange windows**. This item is **Install the integration…**, **Update the integration…** or **Turn on the integration…**. See [[Areas and windows|preferences#areas-and-windows]].
 
 ![Tray menu on XFCE, light theme](images/screenshots/xfce-x11/light/tray-menu.png)
 
@@ -81,7 +95,7 @@ Open the **Application** page of [[Preferences|preferences]]. Go to the **Notice
 | **Show notices in** | System notifications | Selects system notifications or the HUD. | `notification-style` (`system` or `hud`) |
 | **Display duration** | 1200 ms | Sets how long the HUD stays on screen. The range is 600 to 5000 ms. | `hud-duration-ms` |
 | **When switching layouts** | On | Shows the name of the new layout. | `enables-layout-hud` |
-| **When switching workspaces** | On | Shows the name of the workspace when you change workspaces. | `enables-layout-hud-on-space-change` |
+| **When switching workspaces** | On | Shows the layout of the workspace when you change workspaces. | `enables-layout-hud-on-space-change` |
 | **Include window count** | Off | Adds the number of organized windows. | `enables-window-count-hud` |
 | **Test notice** | | Shows a sample notice now, in the place you selected. | |
 
@@ -91,13 +105,18 @@ Tessera also shows a notice for these events:
 
 - The window manager adjusts or rejects the size that Tessera requests.
 - Tessera cannot place a window.
-- A workspace reaches its window limit (`window-max-count`). See [[Layouts|layouts]].
+- Tessera moves, floats or minimizes a window to make room. Shrinking neighboring windows shows a notice only when `overflow-hud-warning` is on. See [[Layouts|layouts#window-limit]].
 - A window cannot fit its size limits and floats.
 - The number of connected [[AI agents|ai-agents]] changes.
 - The [[context profile|context-profiles]] changes.
 - A [[window session|window-sessions]] is restored.
 - A [[layout suggestion|layout-suggestions]] is ready.
 - On macOS, the Accessibility permission is removed or granted.
+- Tessera cannot save the window sizes and layouts.
+- The system refuses a shortcut, or Tessera ignores a setting in `tessera.yml`.
+- The first arrangement of the windows fails.
+
+In presentation mode, Tessera shows no notices. To turn this mode on or off, assign a [[shortcut|shortcuts]] to `toggle-presentation-mode`. On Linux and Windows, you can also run `tessera do toggle-presentation-mode`.
 
 ![On-screen notice on GNOME, light theme](images/screenshots/gnome-wayland/light/on-screen-notice.png)
 
