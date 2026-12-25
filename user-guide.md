@@ -23,10 +23,10 @@ The free core has all the functions on this page: layouts, rules, shortcuts, mon
 
 ## The first start
 
-1. Do the step for your system, if one is necessary. See "Before the first start" on [[Installation and channels|install]].
+1. Read "Before the first start" on [[Installation and channels|install]] for your system.
 2. Run `tessera --debug-info`. Make sure that the report shows your session and your monitors. See [[CLI and diagnostics|cli-and-diagnostics]].
 3. Start Tessera from the application menu, or run `tessera --preferences`. On GNOME, use the command, because the application menu does not show Tessera.
-4. On a new installation, answer the welcome window. Tessera moves no window before you click **Arrange my windows**.
+4. On a new installation, follow the welcome steps for your system. Tessera moves no window before you click **Arrange my windows**.
 5. To start Tessera when you log in, see [[Start at login|start-at-login]].
 
 ## Layouts
@@ -59,7 +59,7 @@ A floating window keeps its position and size. It has no place in the layout, so
 
 ## Monitors and workspaces
 
-Tessera arranges each monitor in its usable area, without the panels and docks. Each workspace can have its own layout. On GNOME, KDE Plasma and XFCE, rules can open an application on a workspace. See [[Rules|rules]] and [[Configuration reference|configuration]].
+Tessera arranges each monitor in its usable area, without the panels and docks. On GNOME, KDE Plasma and XFCE, each workspace can have its own layout, and rules can open an application on a workspace. See [[Rules|rules]] and [[Configuration reference|configuration]].
 
 ### When a monitor comes back
 
@@ -73,7 +73,7 @@ To turn this off, open **Areas and windows** in Preferences and turn off **Bring
 
 ## Settings
 
-[[Preferences|preferences]] has all settings. To find a setting, type in the **Search** field, or press Ctrl+K. Preferences writes each valid change to `tessera.yml` immediately. See [[Configuration reference|configuration]] for the keys and the file paths.
+[[Preferences|preferences]] has all settings. To find a setting, use the **Search** field or press **Ctrl+K** (**Command+K** on macOS). On KDE Plasma, widen Preferences to show the search field. Preferences writes each valid change to `tessera.yml` immediately. See [[Configuration reference|configuration]] for the keys and the file paths.
 
 ## The tray menu and notices
 

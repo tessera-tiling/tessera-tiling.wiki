@@ -22,13 +22,13 @@ On Windows, Tessera uses the first of these folders that applies:
 2. `%HOME%\.config\tessera`, if a `tessera.yml` file is already there.
 3. `%APPDATA%\Tessera`.
 
-If a `tessera.yml` file is in folder 2 and in folder 3, Tessera does not start. Keep one file and remove the other.
+If folder 1 does not apply and a `tessera.yml` file is in both folders 2 and 3, Tessera does not start. Keep one file and remove the other.
 
 Rules for the file:
 
 - If the file does not exist, Tessera uses the default values.
 - Tessera keeps keys that it does not know. It does not remove them when it saves the file.
-- If a value is not valid, Tessera uses the default value. It reports the value under **Issues** on the page **About and diagnostics**. Tessera does not change the value in the file.
+- Tessera can replace an invalid value with a default, limit it to the allowed range, or skip an invalid entry. It reports these issues under **Issues** on the page **About and diagnostics**. Tessera does not change the value in the file when it reads it.
 - If a value has the wrong type, for example text in place of a number, Tessera cannot read the file.
 - [[Custom JavaScript layouts|custom-layouts]] are in the folder `layouts` next to `tessera.yml`.
 
@@ -60,7 +60,7 @@ After you edit the file, do one of these steps:
 | `tiling-enabled` | boolean | `true` | Turns automatic tiling on or off. |
 | `window-max-count` | integer | `0` | The maximum number of tiled windows on each monitor. Tessera minimizes the other windows. `0` sets no limit. |
 | `overflow-policy` | choice | `move-to-output` | What Tessera does with a window that does not fit: `move-to-output`, `float`, `shrink-neighbors` or `minimize`. See [[Layouts|layouts]]. |
-| `overflow-hud-warning` | boolean | `false` | Shows a notice also for `shrink-neighbors`. The other policies always show a notice. |
+| `overflow-hud-warning` | boolean | `false` | Shows a notice also for `shrink-neighbors`. The other policies show a notice regardless of this setting. Presentation mode suppresses all these notices. |
 | `window-margins` | boolean | `false` | Puts gaps between tiled windows. |
 | `window-margin-size` | integer | `0` | The size of the gaps, in pixels. |
 | `smart-window-margins` | boolean | `false` | Uses the gaps only when more than one tiled window shows. |
@@ -108,7 +108,7 @@ These keys are on the [[Rules|rules]] page.
 
 ## Names of monitors
 
-Tessera writes a name for each monitor in its files. If the monitor reports its data, the name comes from the monitor and not from the port. The monitor then keeps its settings when you connect it to another port.
+Tessera writes a name for each monitor in its files. It uses the monitor’s reported data when available. If connected monitors report the same data, Tessera adds the port to distinguish them. It uses the port alone when the monitor reports no data.
 
 | Name | When Tessera uses it |
 |---|---|
@@ -123,7 +123,7 @@ Names that an earlier version wrote, such as `DP-1`, stay valid. Tessera reads s
 
 The next save writes an entry with the new name. The old entry stays in the file, but it has no more effect for that monitor. If you edit the file by hand, edit the entry with the new name.
 
-When you connect a monitor that reports its data to another port, its layout and its windows go with it.
+A monitor keeps its layout when you move it to another port and its name stays the same. If `return-windows-with-monitor` is on, Tessera also returns the windows it recorded when the monitor left.
 
 Tessera makes the name from the same data on Linux and Windows. The name of one monitor can still be different on two computers:
 

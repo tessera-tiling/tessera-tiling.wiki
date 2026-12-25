@@ -32,7 +32,7 @@ tessera service start     # starts Tessera now
 tessera service status    # shows the status. Add --json for JSON output.
 ```
 
-The other commands are `stop`, `disable`, `uninstall`, `reload` and `restart`. Tessera changes the systemd state only when you run one of these commands or change **Start at login**. `install` writes the unit again and removes your changes to it.
+The other commands are `stop`, `disable`, `uninstall`, `reload` and `restart`. Tessera changes the systemd state only when you run one of these commands or change **Start at login**. `install` rewrites a unit that Tessera recognizes as its own, so it can overwrite your edits.
 
 In the Flatpak, the **Start at login** control is not available. Preferences shows "Start at login cannot be set from inside the Flatpak sandbox."
 

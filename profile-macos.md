@@ -4,7 +4,7 @@
 
 This page describes the `macos` profile: macOS on Apple silicon (arm64). The macOS backend is verified, not experimental.
 
-> **Read this before you install.** A release without a Developer ID signature has an ad-hoc signature and is not notarized. The release notes tell you which signature a release has. macOS blocks an ad-hoc signed app the first time you open it. Choose **Open Anyway** in System Settings > Privacy & Security ([Apple's steps](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac)). Then give Tessera its permission. "What Tessera accesses" on this page tells you how, and what Tessera does with it.
+> **Read this before you install.** A release without a Developer ID signature has an ad-hoc signature and is not notarized. The release notes tell you which signature a release has. If macOS blocks Tessera, follow [Apple's steps for opening an app from an unknown developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac). Then give Tessera its permission. "What Tessera accesses" on this page tells you how, and what Tessera does with it.
 
 ## What you need
 
@@ -50,7 +50,7 @@ Tessera also reads the identifier, process number and program name of apps, the 
 - **Rules:** Tessera compares titles with your rules. A title that you put in a rule is saved in `tessera.yml`.
 - **Screen:** Preferences and the notices of Tessera can show a title.
 - **Log and debug report:** Tessera does not write the titles of your windows to its log. If a title pattern in one of your rules is not valid or contains `*`, the log can contain that pattern. `tessera --debug-info` contains no titles and no patterns. Both can contain app names. `tessera debug windows` prints titles in your terminal. Add `--redact-window-titles` before you share its output.
-- **Window sessions (Pro):** A saved session contains its name, the apps, and the monitor, workspace, position and state of their windows, not the titles. It contains a title pattern only if you write one in the file. Tessera can open the apps of a session when you restore it. Read [[Window sessions|window-sessions]].
+- **Window sessions (Pro):** A saved session contains its name, the apps, and the monitor, position and state of their windows. Tessera cannot save or restore which Space a window belongs to. The session contains a title pattern only if you write one in the file. Tessera can open the apps of a session when you restore it. Read [[Window sessions|window-sessions]].
 - **Sync (Pro):** Sync is off until you choose a folder. It copies your shared settings, your floating rules with their title patterns, your custom layouts, your saved window sessions and the name of your computer to that folder. A saved session names the apps that you had open. If a cloud service copies the folder, the service gets all of this too. Read [[Sync|sync]].
 - **AI agents (Pro):** Access for agents is off by default. If you turn it on, an agent can get the app, position, size and state of each window, but not its title. Title patterns in rules are hidden. The agent can send this data to its own service. An agent can only read, unless you also allow it to change windows and settings. Read [[AI agents|ai-agents]].
 
@@ -60,15 +60,13 @@ Tessera itself uses the network for two things: to look for a new version, which
 
 When you open Tessera without the permission, Preferences opens on the **Permissions** page. On a new installation, click **Give permission…** in the welcome window to open this page. Click **Open System Settings** there. Then, on macOS 27.3 or newer:
 
-1. In **System & App Protection Override**, click **+** and choose Tessera.
-2. Click **Bypass System Protections**.
-3. Confirm the five warnings.
-4. Click **Allow System & App Protection Override**, type your password and click **Modify Settings**.
-5. Go back to Preferences. The page shows "Permission granted".
+1. In **System & App Protection Override**, grant Tessera permission.
+2. Approve the change in System Settings.
+3. Go back to Preferences. The page shows "Permission granted".
 
 On macOS 27.0 to 27.2, turn on Tessera under **Device Control and Data Access**.
 
-If you click **Choose Apps** instead, Tessera can arrange only the apps that you choose. It may not tell you that it cannot arrange the others.
+If Preferences shows **Windows unreadable**, remove Tessera from the permission list, reopen it and grant access again.
 
 Tessera checks the permission again while it runs. When you remove the permission, Tessera cannot move, resize, focus, minimize or pick windows. It also cannot read monitor changes.
 
@@ -114,18 +112,17 @@ At start, Tessera moves a configuration folder of an older version from `~/.conf
 - **Install:** Open the `.dmg` file and move `Tessera.app` to `/Applications`. Open the app, then allow it as this page tells you.
 - **First start:** On a new installation, Tessera opens the welcome window. Click **Give permission…** there if the permission is missing. No window moves before you click **Arrange my windows**. At later starts from Finder, Tessera opens Preferences. When it starts at login, it shows only the menu bar icon. If the permission is missing, the menu of the icon says so.
 - **Command line:** The `tessera` command is `/Applications/Tessera.app/Contents/MacOS/tessera`. To put it on your `PATH`, write that folder into `/etc/paths.d/tessera`, then open a new terminal.
-- **Update:** Quit Tessera from its menu bar icon. Replace the app in `/Applications`. Give the permission again.
-- **Remove:** Turn off **Start at login**. Quit Tessera from the menu bar icon. In the list of the permission, select Tessera and click **−**. Move `Tessera.app` to the Trash. If you made the file `/etc/paths.d/tessera`, delete it. Then run these commands:
+- **Update:** Quit Tessera from its menu bar icon. Replace the app in `/Applications`. If Tessera asks for permission again, follow the steps in "After an update".
+- **Remove:** Turn off **Start at login**. If you installed the LaunchAgent, run `tessera service uninstall` before moving the app to the Trash. Quit Tessera from the menu bar icon. In the list of the permission, select Tessera and click **−**. Move `Tessera.app` to the Trash. If you made the file `/etc/paths.d/tessera`, delete it. Then run this command:
 
   ```sh
   rm -r ~/Library/Application\ Support/Tessera
-  rm -f ~/Library/LaunchAgents/app.tesseratiling.Tessera.plist
   ```
 
 ## Problems
 
-- Tessera does not move windows. The permission is missing or not current, or you chose only some apps with **Choose Apps**. Do the steps in "After an update".
+- Tessera does not move windows. Check its permission in System Settings. Grant access again if needed.
 - Preferences shows "Windows unreadable". Tessera has the permission, but it cannot read the windows of other apps. Do the steps in "After an update".
-- A window that you drop changes its size and then moves back. This is the window tiling of macOS. In **System Settings > Desktop & Dock**, turn off edge tiling, Option-drag tiling and Stage Manager.
+- A window that you drop changes its size and then moves back. macOS tiling can cause this. If it does, turn off edge tiling, Option-drag tiling and Stage Manager in **System Settings > Desktop & Dock**.
 - Tessera stopped after a crash. The login item does not start Tessera again. Run `tessera service install`, then `tessera service start`. These commands set up a LaunchAgent that starts Tessera again after a crash. It does not start Tessera after you quit it.
 - Run `tessera --debug-info` before you report a problem.

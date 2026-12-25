@@ -14,7 +14,7 @@ This page describes the `gnome-wayland` profile: Linux with GNOME Shell on Wayla
 | Session | Wayland |
 | GNOME Shell | Version 51. The extension declares only this version. |
 | Integration | The Tessera extension for GNOME Shell. Tessera installs it with your consent. |
-| Interface package | `tessera-ui-gtk`, with GTK 4.18 or newer and libadwaita 1.5 or newer |
+| Interface package | `tessera-ui-gtk`, with GTK 4.18 or newer. The Adwaita interface also needs libadwaita 1.5 or newer. |
 
 ## How Tessera works with GNOME Shell
 
@@ -56,7 +56,7 @@ When the extension is not installed, Tessera does not tile. It tells you that th
 
 ## User interface
 
-On GNOME, Tessera opens the libadwaita interface. The interface comes from the `tessera-ui-gtk` package.
+On GNOME, Tessera uses the Adwaita interface when available and falls back to plain GTK. Both come from the `tessera-ui-gtk` package.
 
 ## What this profile does not do
 

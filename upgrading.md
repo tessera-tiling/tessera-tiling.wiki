@@ -53,7 +53,7 @@ The XDG variables now only tell Tessera which old folder to move.
 
 **If the move fails.** Tessera stops and shows `The configuration could not be moved to its new folder`. The entries that Tessera did not move stay in the old folder. Correct the cause, for example a permission. Then start Tessera again.
 
-After each update on macOS, give the Accessibility permission again. See [[Installation and channels|install]].
+If Tessera asks for permission after an update, follow [[Give the permission|profile-macos#give-the-permission]].
 
 ## Windows
 

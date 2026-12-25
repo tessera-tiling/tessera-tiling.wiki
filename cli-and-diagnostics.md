@@ -2,7 +2,7 @@
 
 [[Home]] · [[Configuration reference|configuration]] · [[AI agents|ai-agents]] · [[FAQ|faq]]
 
-This page lists the `tessera` command, its flags and its subcommands. Only the start modes (`tessera`, `--preferences`, `--autostart`, `--preferences-window`) open a user interface. All other commands print their result and stop, except `layout watch` and `mcp`, which continue to run. An unknown flag or subcommand gives a usage error. It does not start Tessera.
+This page lists the `tessera` command, its flags and its subcommands. Only the start modes (`tessera`, `--preferences`, `--autostart`, `--preferences-window`) open a user interface. `layout watch` and `mcp` keep running. An unknown flag or subcommand gives a usage error. It does not start Tessera.
 
 On Windows, `tessera-gui.exe` is the same program without a console window. It accepts only the start modes.
 
@@ -25,7 +25,7 @@ For each command with its options and its description, see [[Commands reference|
 ## Start Tessera
 
 ```sh
-tessera [--preferences | --autostart]
+tessera [--preferences | --autostart | --preferences-window]
 ```
 
 | Command | What it does |
@@ -172,7 +172,7 @@ A Pro build adds these commands:
 |---|---|
 | `tessera license activate <file>` | Activates a license key from a file. Use `-` to read the key from standard input. |
 | `tessera license status` | Shows the license state. |
-| `tessera license deactivate` | Releases the seat of this computer. The seat counts until its lease ends, up to 30 days. The key file stays. |
+| `tessera license deactivate` | Asks the license service to release the seat of this computer. The key file stays. |
 | `tessera license remove` | Deletes the key file. The seat stays in use until you deactivate it or its lease ends. |
 | `tessera layout new <slug>` | Makes a new custom JavaScript layout. |
 | `tessera layout check <file>` | Checks a custom layout. |

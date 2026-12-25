@@ -70,7 +70,7 @@ Each other capability is a facet. The facet traits are in `crates/tessera-backen
 
 | Module | Traits |
 |---|---|
-| `geometry.rs` | `GeometryRequest`, `GeometrySubmit`, `WindowMinimize`, `WindowMaximize`. A geometry result has a `GeometryStatus`: `Applied`, `Clamped` or `Rejected`. |
+| `geometry.rs` | `GeometryRequest`, `GeometrySubmit`, `WindowMinimize`, `WindowMaximize`. A geometry result has a `GeometryStatus`: `Applied`, `Clamped`, `Rejected` or `Suppressed`. |
 | `focus.rs` | `WindowFocusRead`, `WindowFocusRequest` |
 | `workspace.rs` | `WorkspaceEnumeration`, `WorkspaceActivation`, `WindowWorkspaceMove`, `WindowSticky` |
 | `outputs.rs` | `OutputEnumeration`, `OutputGeometry`, `PointerPosition` |

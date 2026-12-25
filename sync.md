@@ -23,11 +23,11 @@ Tessera keeps the folder path only on this computer.
 
 A new computer takes the settings of the folder for each setting that still has its built-in value. A setting that you changed on this computer stays, and Tessera shares it. If you changed the same setting on two computers, Tessera shows a conflict.
 
-Under **Computers**, the **Sync** page shows each computer with its name, its system and the time of its last change. `tessera sync status` shows the same data.
+Under **Computers**, the **Sync** page shows each computer with its name, its system and the time of its last change. On Linux and Windows, `tessera sync status` shows this information in the terminal.
 
 ## Turn off sync
 
-Click **Turn off**, or run `tessera sync disable`. The commands `tessera sync disable` and `tessera sync status` also work without Pro.
+Click **Turn off**. On Linux and Windows, you can also run `tessera sync disable`. The commands `tessera sync disable` and `tessera sync status` also work without Pro.
 
 ## What Tessera syncs
 
@@ -60,7 +60,7 @@ Tessera reads the settings of the other computers at these times:
 - When Tessera starts.
 - When Tessera loads the configuration again.
 - Every 60 seconds.
-- When you click **Sync now**, or run `tessera sync now`.
+- When you click **Sync now**. On Linux and Windows, you can also run `tessera sync now`.
 
 Tessera writes the settings of this computer after you save a change to a shared setting.
 

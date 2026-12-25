@@ -18,7 +18,7 @@ To open Preferences, do one of these steps:
 
 ## The pages
 
-The sidebar puts the pages in groups. When you cannot use a control on your system, the control is off and the page tells you why.
+The sidebar puts the pages in groups. Preferences hides some controls and sections when they are unavailable. When it shows a disabled control, it can explain why you cannot use it.
 
 | Group | Page | What you set |
 |---|---|---|
@@ -31,7 +31,7 @@ The sidebar puts the pages in groups. When you cannot use a control on your syst
 | Input | **Mouse** | Focus with the pointer, and window drag. |
 | Pro | **Activate** | Enter a Tessera Pro license key. See [[Tessera Pro|tessera-pro]]. |
 | Pro | **Sync** | A folder to sync the configuration. See [[Sync|sync]]. |
-| Pro | **AI agents** | The MCP server for AI agents. See [[AI agents|ai-agents]]. |
+| Pro | **AI Agents** | The MCP server for AI agents. See [[AI agents|ai-agents]]. |
 | Pro | **Window sessions** | Save and restore window sessions. See [[Window sessions|window-sessions]]. |
 | Pro | **Context profiles** | Settings that change with the monitors, the time, the application or the network. See [[Context profiles|context-profiles]]. |
 | | **About and diagnostics** | Version, health, system capabilities and the diagnostic report. |
@@ -127,7 +127,7 @@ Some rows show a badge:
 
 ## Narrow windows
 
-On a screen that is 680 pixels wide or less, Preferences uses a compact layout. A **Section** list replaces the sidebar.
+When the Preferences window is 680 logical pixels wide or less, it uses a compact layout. A **Section** list replaces the sidebar.
 
 ## Language
 

@@ -89,7 +89,7 @@ Run `tessera debug windows --include-unmanaged --redact-window-titles` and find 
 | `false` | `modal` | The window is a modal dialog. This is the expected result. |
 | `false` | `fixed_size` | The application does not let you change the window size. This is the expected result. |
 | `false` | `transient` | The window belongs to another window, for example a dialog. This is the expected result. |
-| `true` | `-`, and `PLACEMENT` is `floating` | A rule makes the window float. Remove the rule. |
+| `true` | `-`, and `PLACEMENT` is `floating` | Tessera manages the window as floating. Check your floating rules and the **Float small windows** setting. |
 
 The command does not show that you made a window float with `toggle-float` (default `mod1+T`). Use `toggle-float` again to put the window back in the layout.
 
@@ -149,7 +149,7 @@ TESSERA_UI=gtk tessera --debug-info        # Plain GTK. It follows the desktop t
 TESSERA_UI=adwaita tessera --debug-info    # libadwaita 1.5 or newer
 ```
 
-On a screen that is 680 pixels wide or less, the Preferences window uses a compact layout without the side bar. You can change only the height of the window.
+When the Preferences window is 680 logical pixels wide or less, it uses a compact layout without the sidebar. You can change only the height of the window.
 
 ## Core and Pro
 

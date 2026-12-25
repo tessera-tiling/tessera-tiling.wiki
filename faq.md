@@ -30,10 +30,10 @@ From [pkg.tesseratiling.app](https://pkg.tesseratiling.app/). See [[Installation
 Check the signature of `SHA256SUMS`, then check your file against `SHA256SUMS`. See "Check a download" on [[Installation and channels|install]].
 
 **macOS does not open Tessera.**
-The release has no Apple notarization. Click **Open Anyway** in **System Settings > Privacy & Security**. Tessera needs macOS 27 or newer. See [[Installation and channels|install]] and [[macOS|profile-macos]].
+The release has no Apple notarization. Tessera needs macOS 27 or newer. If macOS blocks Tessera, follow the first-open steps. See [[Installation and channels|install]] and [[macOS|profile-macos]].
 
 **After an update on macOS, Tessera does not move windows.**
-Give the permission again after each update. See [[macOS|profile-macos]] and [[Upgrading|upgrading]].
+If Tessera asks for permission again after an update, remove it from the permission list and grant access again. See [[macOS|profile-macos]] and [[Upgrading|upgrading]].
 
 **Why does macOS show five warnings for Tessera?**
 They tell you what the permission allows, not what Tessera does. macOS shows the same warnings for each app that asks for this permission. See "What Tessera accesses" on [[macOS|profile-macos]].
@@ -59,7 +59,7 @@ Another application can use the same keys. The **Shortcuts** page of Preferences
 Make a rule with **Keep floating**. See [[Rules|rules]].
 
 **How do I get my windows back as they were before?**
-Select **Put my windows back** in the tray menu, or run `tessera do restore-window-positions`. This also turns organization off. See [[Tray and HUD|tray-and-hud]].
+Select **Put my windows back** in the tray menu. On Linux and Windows, you can also run `tessera do restore-window-positions`. This also turns organization off. See [[Tray and HUD|tray-and-hud]].
 
 **How do I add my own layout?**
 Write a JavaScript layout. This needs Tessera Pro. See [[Custom JavaScript layouts|custom-layouts]].

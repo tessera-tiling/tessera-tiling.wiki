@@ -4,7 +4,7 @@
 
 A context profile changes some settings while its conditions are true. A condition can be the connected monitors, the time, the application in focus or the network. When the conditions stop, Tessera goes back to your base configuration. Context profiles are a [[Tessera Pro|tessera-pro]] feature on Linux, macOS and Windows.
 
-A profile changes the settings in memory only. It does not write to `tessera.yml`. A change of profile does not close or reorder windows. It can minimize windows only when the profile sets a lower `window-max-count`. Tessera arranges the windows again one time.
+A profile changes the settings in memory only. It does not write to `tessera.yml`. A change of profile does not close or reorder windows. A lower `window-max-count` can minimize windows. A change that leaves too little room can also minimize windows if the overflow policy calls for it. Tessera arranges the windows again one time.
 
 Without Pro, Tessera reads, checks and lists your profiles, but it applies none of them.
 

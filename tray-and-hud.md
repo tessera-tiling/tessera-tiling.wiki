@@ -105,7 +105,7 @@ Tessera also shows a notice for these events:
 
 - The window manager adjusts or rejects the size that Tessera requests.
 - Tessera cannot place a window.
-- The windows do not fit on a monitor. See [[Layouts|layouts#window-limit]].
+- Tessera moves, floats or minimizes a window to make room. Shrinking neighboring windows shows a notice only when `overflow-hud-warning` is on. See [[Layouts|layouts#window-limit]].
 - A window cannot fit its size limits and floats.
 - The number of connected [[AI agents|ai-agents]] changes.
 - The [[context profile|context-profiles]] changes.
@@ -116,7 +116,7 @@ Tessera also shows a notice for these events:
 - The system refuses a shortcut, or Tessera ignores a setting in `tessera.yml`.
 - The first arrangement of the windows fails.
 
-In presentation mode, Tessera shows no notices. Run `tessera do toggle-presentation-mode` to turn this mode on or off, or give the action a [[shortcut|shortcuts]].
+In presentation mode, Tessera shows no notices. To turn this mode on or off, assign a [[shortcut|shortcuts]] to `toggle-presentation-mode`. On Linux and Windows, you can also run `tessera do toggle-presentation-mode`.
 
 ![On-screen notice on GNOME, light theme](images/screenshots/gnome-wayland/light/on-screen-notice.png)
 

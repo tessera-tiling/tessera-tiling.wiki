@@ -81,4 +81,4 @@ tessera layout suggest --output <key> --apply
 
 Tessera must run when you use this command. The command does not work on macOS.
 
-For `--output`, use the [[name of the monitor|configuration#names-of-monitors]] at the start of its line, for example `del-a0b1-0012ab34` or `port-dp-1`. The port alone, such as `DP-1`, does not work. `--apply` applies the suggestion for the monitor that `--output` names. Without `--output`, it applies the suggestions for all monitors. If no suggestion is waiting, the command fails with "no pending layout suggestion". This command does not need Tessera Pro.
+For `--output`, use the [[name of the monitor|configuration#names-of-monitors]] at the start of its line, for example `del-a0b1-0012ab34` or `port-dp-1`. The port alone, such as `DP-1`, does not work. `--apply` applies the suggestion for the monitor that `--output` names. Without `--output`, it applies the suggestions for all monitors. If there is no pending suggestion to apply, `--apply` fails with "no pending layout suggestion". This command does not need Tessera Pro.

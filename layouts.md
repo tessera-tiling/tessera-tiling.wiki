@@ -18,8 +18,8 @@ The **Key** column shows the name in `tessera.yml`. The **Name** column shows th
 | `3column-left` | **Three columns on left** | The main window is in the left column. The other windows share two columns. | ![Animation of the `3column-left` layout: four windows are added one at a time and the main window is highlighted](images/layouts/three-column-left.svg) |
 | `middle-wide` | **Main in center** | The main window is in the middle. The other windows are in columns on the two sides. | ![Animation of the `middle-wide` layout: four windows are added one at a time and the main window is highlighted](images/layouts/middle-wide.svg) |
 | `3column-right` | **Three columns on right** | The main window is in the right column. The other windows share two columns. | ![Animation of the `3column-right` layout: four windows are added one at a time and the main window is highlighted](images/layouts/three-column-right.svg) |
-| `4column-left` | **Four columns on left** | Four equal columns. The main window is in the second one. | ![Animation of the `4column-left` layout: four windows are added one at a time and the main window is highlighted](images/layouts/four-column-left.svg) |
-| `4column-right` | **Four columns on right** | Four equal columns. The main window is in the third one. | ![Animation of the `4column-right` layout: four windows are added one at a time and the main window is highlighted](images/layouts/four-column-right.svg) |
+| `4column-left` | **Four columns on left** | Four columns whose widths can vary. The main window is in the second one. | ![Animation of the `4column-left` layout: four windows are added one at a time and the main window is highlighted](images/layouts/four-column-left.svg) |
+| `4column-right` | **Four columns on right** | Four columns whose widths can vary. The main window is in the third one. | ![Animation of the `4column-right` layout: four windows are added one at a time and the main window is highlighted](images/layouts/four-column-right.svg) |
 | `maximized` | **Maximized** | One window at a time covers the whole screen. | ![Animation of the `maximized` layout: four windows are added one at a time and the main window is highlighted](images/layouts/maximized.svg) |
 | `column` | **Columns** | The windows are side by side. The main pane sets the width of the first ones, and the others share the rest. | ![Animation of the `column` layout: four windows are added one at a time and the main window is highlighted](images/layouts/column.svg) |
 | `row` | **Rows** | The windows are stacked. The main pane sets the height of the first ones, and the others share the rest. | ![Animation of the `row` layout: four windows are added one at a time and the main window is highlighted](images/layouts/row.svg) |
@@ -31,7 +31,7 @@ The **Key** column shows the name in `tessera.yml`. The **Name** column shows th
 | `centered` | **Centered** | One window is in the center. With more windows, the main area is in the middle. | ![Animation of the `centered` layout: four windows are added one at a time and the main window is highlighted](images/layouts/centered.svg) |
 | `adaptive-columns` | **Adaptive columns** | The number of columns follows the physical width of the monitor. | ![Animation of the `adaptive-columns` layout: four windows are added one at a time and the main window is highlighted](images/layouts/adaptive-columns.svg) |
 
-Each animation shows windows that open one after the other. The highlighted window is the main window.
+Each animation shows windows that open one after the other. If the layout has a main window, the animation highlights it.
 
 ## Main pane
 

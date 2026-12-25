@@ -41,7 +41,7 @@ The subjects are **Windows**, **Layouts**, **Workspaces and monitors** and **Tes
 
 | Subject | **See** | **Change** |
 |---|---|---|
-| **Windows** | The open windows, without titles. | Focus, swap, float, pin and zoom windows. |
+| **Windows** | The open windows, without titles. | Focus, swap, float and zoom windows. Pinning windows requires workspace support. |
 | **Layouts** | The current layout and the presets. | Select a layout or a preset, and change sizes. |
 | **Workspaces and monitors** | The workspaces and the monitors. | Move windows between them. |
 | **Tessera settings** | Your rules and preferences. | Make rules and presets that stay saved. Turn tiling and presentation mode on or off. |

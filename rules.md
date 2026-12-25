@@ -94,7 +94,7 @@ Each entry in `floating` can use these keys, except `workspace`. An entry in `wo
 | `float-placement` | The first position and size of a floating window. The values are percentages of the work area: `x_percent` and `y_percent` (0 to 100), `width_percent` and `height_percent` (10 to 100). |
 | `workspace` | Only in `workspace-assignments`. The workspace number. The first workspace is `0`. |
 
-`identity` takes one or more of these keys: `wm_class` (X11), `app_id` (Wayland), `bundle_id` (macOS), `process_name` and `app_user_model_id` (Windows). Identity values are case-sensitive. If an entry has more than one of these keys, or also an `id`, one match is enough.
+`identity` takes one or more of these keys: `wm_class` or `wm_instance` (X11), `app_id` (Wayland), `bundle_id` (macOS), `process_name` or `app_user_model_id` (Windows). Identity values are case-sensitive. If an entry has more than one of these keys, or also an `id`, one match is enough.
 
 Preferences writes title rules as regular expressions that match the literal text. If an old file has a `*` glob in a title, Tessera shows a warning. It does not change the title.
 

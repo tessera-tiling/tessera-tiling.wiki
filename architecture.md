@@ -124,7 +124,7 @@ The flow of one tick:
 flowchart TD
     Tick["Backend tick (events + snapshot)"] --> Capture["FrameConciliation::capture"]
     Capture --> Observe["Session::observe"]
-    Observe --> Command["apply_command(&mut Session, Command) -> Applied"]
+    Observe --> Command["apply_command(&mut Session, Command) → Result#60;Applied, CoreError#62;"]
     Command --> Plan["FrameConciliation::plan_frames"]
     Plan --> Conciliate["LayoutConciliator::reconcile + Gate"]
     Conciliate --> Decision["Decision (released intents, corrections)"]
@@ -133,7 +133,7 @@ flowchart TD
     Settle -.-> Capture
 ```
 
-- **Commands and effects:** `apply_command` (`crates/tessera-core/src/commands.rs`) receives a `Command` and returns `Applied`, which holds the `Effect` values. `tessera-core` does no I/O. `tessera-app` applies each `Effect` to the backend or the UI.
+- **Commands and effects:** `apply_command` (`crates/tessera-core/src/commands.rs`) receives a `Command` and returns `Result<Applied, CoreError>`. On success, `Applied` holds the `Effect` values. `tessera-core` does no I/O. `tessera-app` applies each `Effect` to the backend or the UI.
 - **Observed confirmation:** A move or a resize is `Applied` only when the adapter reads the requested geometry from the session.
 
 ## LayoutConciliator
@@ -225,4 +225,4 @@ On Linux, the `tessera` binary links no GUI toolkit. It loads `libtessera_ui_plu
 - **Platform code:** Only `crates/tessera-app/src/platform*`, the backend adapters and the UI providers contain OS conditions. The `AGENTS.md` of a crate names each exception. Neutral crates get `tessera_ui::Platform` as a value.
 - **Unsafe code:** `tessera-core`, `tessera-config`, `tessera-backend`, `tessera-i18n` and `tessera-control` forbid or deny `unsafe`. In `tessera-ui`, only the plugin module uses `unsafe`.
 - **Errors:** Ports and adapters use typed `thiserror` errors. `tessera-app` converts them to `AppError` and translates them.
-- **Text:** Each user-visible string of the core is in `crates/tessera-i18n/i18n/<locale>/tessera.ftl`, in all 10 languages. `cargo nextest run --locked -p tessera-i18n --test locale_parity` checks this.
+- **Text:** Core translation catalogs live in `crates/tessera-i18n/i18n/<locale>/tessera.ftl` for all 10 languages. `cargo nextest run --locked -p tessera-i18n --test locale_parity` checks parity between these catalogs.

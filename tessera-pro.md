@@ -17,7 +17,7 @@ Tiling stays free on all systems. Layouts, rules, shortcuts and the tray menu ne
 | [[Context profiles|context-profiles]] | Linux, macOS, Windows |
 | [[Window sessions|window-sessions]] | Linux, macOS, Windows |
 
-A layout preset keeps a layout, the main pane size and the main pane count under a name. To use presets, run these actions with [[tessera do|cli-and-diagnostics#do]], which does not work on macOS:
+A layout preset keeps a layout, the main pane size and the main pane count under a name. On macOS, an authorized [[AI agent|ai-agents]] can use the MCP tools `save_preset` and `apply_preset`. On Linux and Windows, run these actions with [[tessera do|cli-and-diagnostics#do]]:
 
 - `save-preset-<name>` saves the current layout as a preset.
 - `apply-preset-<name>` uses the preset.
@@ -100,7 +100,7 @@ Tessera keeps the key in the file `license.key` in its state folder. Tessera nev
 | macOS | `~/Library/Application Support/Tessera/license.key` |
 | Windows | `%LOCALAPPDATA%\Tessera\license.key` |
 
-`tessera license status` shows the status of the running Tessera. If the running Tessera reads a different file, or has a different status, the command shows a warning. This can occur when Tessera starts with a different `XDG_STATE_HOME`, for example as a systemd user service.
+`tessera license status` shows the status of the running Tessera when it can contact it. If no instance answers, including on macOS, the command checks the local license state. If the running Tessera reads a different file, or has a different status, the command shows a warning. This can occur when Tessera starts with a different `XDG_STATE_HOME`, for example as a systemd user service.
 
 ## The source code
 

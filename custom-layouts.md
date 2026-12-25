@@ -37,7 +37,7 @@ The file name without `.js` is the layout key. For example, `two-columns.js` has
 gapplication action app.tesseratiling.Tessera select-custom-two-columns
 ```
 
-Use only lowercase ASCII letters, digits and hyphens in the file name for this action.
+Use only ASCII letters, digits and hyphens in the file name for the Linux application action. The tray menu and `tessera do select-custom-<key>` also accept keys with underscores where those routes are available.
 
 The layout cycle can have only built-in layouts.
 
@@ -47,7 +47,7 @@ The layout cycle can have only built-in layouts.
 |---|---|
 | `tessera layout new <name>` | Makes the file `<name>.js` in the layouts folder. The name can use `a-z`, `0-9`, `_` and `-`. The command never replaces a file. |
 | `tessera layout check <file>` | Runs the layout with 1 to 8 windows on a 1920x1080 screen. On success, it prints "OK: *file* (8 window counts verified)". |
-| `tessera layout watch <file>` | Checks the file each time it changes. If the file has no error, it tells Tessera to load the layout again. On macOS, it only checks the file. |
+| `tessera layout watch <file>` | Checks the file each time it changes. If the file has no error, it tells Tessera to load the layout again. On macOS, it reports an error when it tries to reload Tessera. |
 
 These commands need a Pro license.
 
@@ -111,7 +111,7 @@ Tessera keeps the state that your functions return, also when the worker starts 
 
 ## Complete example
 
-This layout puts one window on the full work area. With more windows, the first window takes the left column. The other windows stack in the right column, with a gap of one pixel.
+This layout puts one window on the full work area. With more windows, the first window takes the left column. The other windows stack in the right column. A one-pixel gap separates the columns.
 
 ```js
 function layout() {

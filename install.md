@@ -44,16 +44,18 @@ curl -fsSL https://pkg.tesseratiling.app/tessera.gpg \
 echo "deb [signed-by=/usr/share/keyrings/tessera.gpg] https://pkg.tesseratiling.app/apt stable main" \
   | sudo tee /etc/apt/sources.list.d/tessera.list
 sudo apt update
-sudo apt install tessera tessera-ui-gtk
 ```
+
+On GNOME or XFCE, run `sudo apt install tessera tessera-ui-gtk`. On KDE Plasma, run `sudo apt install tessera tessera-ui-qt`.
 
 Fedora (DNF):
 
 ```sh
 sudo curl -fsSL https://pkg.tesseratiling.app/tessera.repo \
   -o /etc/yum.repos.d/tessera.repo
-sudo dnf install tessera tessera-ui-gtk
 ```
+
+On GNOME or XFCE, run `sudo dnf install tessera tessera-ui-gtk`. On KDE Plasma, run `sudo dnf install tessera tessera-ui-qt`.
 
 Arch Linux (AUR): the package base `tessera-tiling-bin` makes three packages from the release files. They are `tessera-tiling-bin`, `tessera-tiling-ui-gtk-bin` and `tessera-tiling-ui-qt-bin`.
 
@@ -69,8 +71,8 @@ Each Linux release has native packages and three portable files for each archite
 
 | File | Install |
 |---|---|
-| `tessera_<version>_<arch>.deb`, `tessera-ui-gtk_*.deb`, `tessera-ui-qt_*.deb` | `sudo apt install ./tessera_*.deb ./tessera-ui-gtk_*.deb` |
-| `tessera-<version>-*.rpm`, `tessera-ui-gtk-*.rpm`, `tessera-ui-qt-*.rpm` | `sudo dnf install ./tessera-[0-9]*.rpm ./tessera-ui-gtk-*.rpm` |
+| `tessera_<version>_<arch>.deb`, `tessera-ui-gtk_*.deb`, `tessera-ui-qt_*.deb` | GNOME or XFCE: `sudo apt install ./tessera_*.deb ./tessera-ui-gtk_*.deb`. KDE Plasma: `sudo apt install ./tessera_*.deb ./tessera-ui-qt_*.deb`. |
+| `tessera-<version>-*.rpm`, `tessera-ui-gtk-*.rpm`, `tessera-ui-qt-*.rpm` | GNOME or XFCE: `sudo dnf install ./tessera-[0-9]*.rpm ./tessera-ui-gtk-*.rpm`. KDE Plasma: `sudo dnf install ./tessera-[0-9]*.rpm ./tessera-ui-qt-*.rpm`. |
 | `tessera-<version>-linux-<arch>.tar.gz` | unpack, then run `./tessera-<version>-linux-<arch>/tessera` |
 | `tessera-<version>-linux-<arch>.AppImage` | `chmod +x` the file and run it |
 | `tessera-<version>-linux-<arch>.flatpak` | `flatpak install --user ./tessera-<version>-linux-<arch>.flatpak`, then `flatpak run app.tesseratiling.Tessera` |
@@ -108,12 +110,11 @@ The Flatpak needs the `org.gnome.Platform//51` runtime from Flathub. If you need
 
 ## macOS
 
-> **Read this before you install.** The macOS release has an ad-hoc signature. Apple does not notarize it, unless the release notes say so. The first time you open Tessera, macOS blocks it. This applies to the `.dmg`, the `.zip` and the Homebrew cask.
+> **Read this before you install.** The macOS release has an ad-hoc signature. Apple does not notarize it, unless the release notes say so. This applies to the `.dmg`, the `.zip` and the Homebrew cask.
 >
-> 1. Open Tessera one time. macOS refuses it.
-> 2. Open **System Settings > Privacy & Security**. In **Security**, click **Open Anyway** for Tessera. See Apple's guide [Open a Mac app from an unknown developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
-> 3. Give Tessera its permission in **Privacy & Security > System & App Protection Override**. On macOS 27.0 to 27.2, the name is **Device Control and Data Access**. Without this permission, Tessera cannot move windows. macOS shows strong warnings. "What Tessera accesses" on [[macOS|profile-macos]] tells you what Tessera does with the permission, and the steps.
-> 4. After each update, give the permission again. The ad-hoc signature changes with each version, so macOS ignores the old permission. Remove Tessera from the list of the permission, then add it again.
+> 1. Open Tessera. If macOS blocks it, follow Apple's guide [Open a Mac app from an unknown developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac).
+> 2. Give Tessera permission to arrange windows. See [[macOS|profile-macos#give-the-permission]].
+> 3. If Tessera asks for permission after an update, remove it from the permission list, reopen Tessera and grant access again.
 
 Install with Homebrew:
 
@@ -195,8 +196,8 @@ TESSERA_UI_PLUGIN_DIR="$PWD/target/debug" target/debug/tessera-official
 
 Some systems need one more step:
 
-- **GNOME (Wayland)**: Tessera needs its GNOME Shell extension. Click **Install…** in the welcome window, then log out and log in again. See [[GNOME (Wayland)|profile-gnome-wayland]].
-- **KDE Plasma (Wayland)**: Tessera needs its KWin script. Click **Install…** in the welcome window. See [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]].
+- **GNOME (Wayland)**: Tessera needs its GNOME Shell extension. Run `tessera --preferences`. Click **Install…** in **Welcome to Tessera** and confirm with **Install**. Then log out and log in again. See [[GNOME (Wayland)|profile-gnome-wayland]].
+- **KDE Plasma (Wayland)**: Tessera needs its KWin script. Start Tessera, click **Install…** in **Welcome to Tessera** and confirm with **Install**. See [[KDE Plasma (Wayland)|profile-kde-plasma-wayland]].
 - **macOS**: give Tessera its permission. See [[macOS|profile-macos]].
 - **XFCE (X11)** and **Windows 11**: no step is necessary.
 
